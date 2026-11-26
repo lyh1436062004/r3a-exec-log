@@ -1,0 +1,11 @@
+{
+  "cases": 4062,
+  "records_by_length": {
+    "medium": 2033,
+    "long": 2029
+  },
+  "unique_user_uuids": 20,
+  "exact_uuid_question_gold_groups": 2289,
+  "groups_in_both_lengths": 1773,
+  "groups_on_both_sides_of_historical_split": 916
+}

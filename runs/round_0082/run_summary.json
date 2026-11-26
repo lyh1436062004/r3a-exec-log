@@ -1,0 +1,16 @@
+{
+  "round": "round_0082",
+  "task": "Reconstruct A2 method and propose a discriminating experiment, audit independent data coverage",
+  "date": "2026-11-26",
+  "new_paid_calls": 0,
+  "changed_research_project_files": [],
+  "outputs": [
+    "research_restart.md",
+    "audit_pool.py",
+    "pool_counts.json",
+    "project_git_status_short.txt",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

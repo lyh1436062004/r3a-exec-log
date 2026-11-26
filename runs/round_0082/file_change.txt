@@ -1,0 +1,7 @@
+A	runs/round_0082/research_restart.md
+A	runs/round_0082/audit_pool.py
+A	runs/round_0082/pool_counts.json
+A	runs/round_0082/project_git_status_short.txt
+A	runs/round_0082/run_summary.json
+A	runs/round_0082/file_change.txt
+A	runs/round_0082/diff.txt
