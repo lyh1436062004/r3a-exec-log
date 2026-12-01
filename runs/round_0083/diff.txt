@@ -1,0 +1,1 @@
+﻿ratings.csv template (empty columns) -> filled; full content in reviewer_B_ratings.csv
