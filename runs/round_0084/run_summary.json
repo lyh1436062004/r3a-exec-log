@@ -1,0 +1,32 @@
+﻿{
+    "round":  "round_0084",
+    "task":  "Reviewer B re-check of borderline cases B07 B09 B15 B21 B23; labels unchanged, wording refined",
+    "new_paid_calls":  0,
+    "reviewer":  "B",
+    "rechecked":  [
+                      "B07",
+                      "B09",
+                      "B15",
+                      "B21",
+                      "B23"
+                  ],
+    "label_changes":  [
+
+                      ],
+    "label_counts":  {
+                         "A":  15,
+                         "C":  6,
+                         "K":  5,
+                         "U":  0
+                     },
+    "changed_research_project_files":  [
+                                           "outputs/stale_adaptation_flash_v1/reviewer_B/ratings.csv"
+                                       ],
+    "outputs":  [
+                    "reviewer_B_ratings.csv",
+                    "project_git_status_short.txt",
+                    "run_summary.json",
+                    "file_change.txt",
+                    "diff.txt"
+                ]
+}
