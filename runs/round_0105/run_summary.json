@@ -1,0 +1,16 @@
+{
+  "round": "round_0105",
+  "date": "2026-12-08",
+  "task": "Curate recent surveys and research on agent memory",
+  "surveys": 4,
+  "research_papers": 4,
+  "changed_research_project_files": [
+    "research-sessions/2026-12-08-agent-memory/READING.md"
+  ],
+  "outputs": [
+    "READING.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
