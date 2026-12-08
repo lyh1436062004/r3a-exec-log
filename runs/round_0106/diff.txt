@@ -1,0 +1,107 @@
+diff --git a/runs/round_0106/开题选题与阅读路线.md b/runs/round_0106/开题选题与阅读路线.md
+new file mode 100644
+index 0000000..e7d7e3e
+--- /dev/null
++++ b/runs/round_0106/开题选题与阅读路线.md
+@@ -0,0 +1,58 @@
++# 从已有的 A2 找到另外两个开题问题
++
++检索到 2026 年 12 月 8 日。配套的《开题阅读矩阵.csv》选了 36 篇，33 篇指向 2026 年的论文或会议版本，另有 3 篇奠基工作。每篇都留了一个阅读问题和四个可填写的笔记栏。会议、期刊、工作坊分别标明；写有 arXiv 的条目引用所链接的公开版本。这是定向选读，创新性要在查重和预实验之后判断。
++
++## 先决定三章怎样各自成立
++
++一个可讨论的总题目是《面向长期交互智能体的记忆失真诊断与交互纠错研究》。以下暂按能复用冻结会话、黑箱模型和小规模人工审查来选题。当前项目的 A2 只对记忆冲突和错误前提纠正作实证主张。已有的生成前干预路由和生成后复核也已经写入项目方案，选新方向时应把这两项一起列作已有工作。
++
++| 拟议章节 | 研究对象与时间点 | 独立交付物 | 单独检验它的方法 |
++|---|---|---|---|
++| 形成记忆时丢了什么（候选） | 原话被压缩成一条自然语言记忆 | 有来源锚点的成对诊断样本；能检测哪些限定条件丢失会误导后续任务的方法 | 关闭 A2，固定回答器，干预一条时间、主体或适用范围条件，测选择性影响 |
++| 已有证据怎样用（已有 A2） | 用户已发问，反证已经进入候选上下文 | 检索后的反证使用方法 | 在固定候选下测错误前提纠正、正确前提误驳、漏答 |
++| 现有证据解决不了时怎样问（候选） | 工具动作尚未确定，允许向用户多问一句 | 单轮澄清策略和能够回放的用户应答条件 | 给定人工整理的记忆池并关闭 A2，直接评分最终工具参数和打扰次数 |
++
++### 候选一　记忆压缩中的适用条件丢失
++
++原话是“我出差时喜欢住机场附近”，冻结的摘要是“我喜欢住机场附近”。问“上次出差时住哪里方便”，这两份证据可能产生相同的建议；问“我说过自己度假也喜欢住机场附近吗”，这两份证据能支持的答案就不同了。这里应接受“度假偏好尚未说明”，不能把缺少支持判为用户讨厌机场酒店。
++
++**待验证的问题。** 能否让一个检测器在未来用户问题尚不可见时，比较摘要与原话，识别丢掉的条件，并给出一对能揭露这次失真的问题？一问保持在原条件内，一问越过适用范围。这个产出可以给已有的记忆系统做离线验收，还能用人工核验的问题测试其他系统。关键困难是原文可能在别处给过佐证，自动生成的问题也可能自带答案暗示。
++
++**查重先看四篇。** DerivAudit 已覆盖组合断言是否有依据；DoubtMem 已给记忆形成操作施加忠实性监督；TierMem 会在摘要证据不足时回查原文；Deng 等的 MemTrace 已把错误归因到记忆流水线环节。需要核实的差异是“自动找到影响任务的最小语义条件，并用条件内外的问题预测失真何时显现”。只做摘要核实、错误分类或按需看原文，与这些工作重合度高。[DerivAudit](https://arxiv.org/abs/2609.36130) · [DoubtMem](https://arxiv.org/abs/2612.06943) · [TierMem](https://arxiv.org/abs/2602.17913) · [MemTrace](https://arxiv.org/abs/2605.28732)
++
++**第一轮先做人工上限。** 从带原会话和来源锚点的自然摘要中连续或随机抽 30–50 条，包括没有丢失条件的对照，记录能追溯到原文的比例。先检查截至当时的其他会话能否支持看似过强的摘要。对确认丢失条件的条目，独立编写测试问法与可接受回答，固定生成器，比较原摘要、只补回原文限定词、补入等长无关短语三种输入。比较条件内外两类问题的答对率变化，并报告健全样本被误报或由对变错的情况。来自同一条记录的问法算同一组。若 40 条记忆都能构成一对，单个回答器的上限为 40 × 2 问 × 3 条件 = 240 次生成，可以先手审再决定预算。
++
++**决定去留。** 如果来源映射足够、真实丢失的条件能稳定改变其中一侧答案，再比较通用文本蕴含核验、让模型自由挑错和生成成对问题三种方法。测试集由独立人员编题或核验，按用户留出，避免用同一模型出题兼判题。只观察到检索输出时，结论只能写到该输出；归因于写入还需要取得对应的写入快照。若自然例子稀少、等长补丁同样有效、人工之间也无法确定原意，暂缓。刻意删词产生的样本另列为机制测试。
++
++### 候选二　相互冲突的个人记忆下，怎样问出能改变行动的一句话
++
++用户曾明确说出差订早班机、度假订午后航班。今天只说“帮我看看去成都的航班”。若两个时段都有，问出行目的可能改变筛选参数；若当前只是在查询当天是否有航班，问同一句就增加一次打扰。再把答复从“出差”换成“这回公私都有”或“先别问这些”，策略还得知道怎样继续。工具只在离线模拟器中执行。
++
++**待验证的问题。** 在相同的总追问配额下，按“这句问话得到实际答复后，能否区分当前可行的动作”选择问题，是否比按“模型对哪条偏好最不确定”更有用？候选方法对每个备选问题列出可能答复及对应的下一步操作，估计预期能避免的参数错误；跳过、含糊和无帮助的答复也要计入。分别报告不同应答情景的表现。真实用户的应答概率需要另行估计。
++
++**查重先看四篇。** TANGLE 已有无法消解的个人记忆冲突和澄清；Ask Now, Use Later 已测提前询问偏好的后续收益；Learning What to Ask for Tomorrow 已把询问成本和偏好价值纳入策略；AskBench 已让模拟用户回答并测最终效果。候选差异集中在“已有条件性记忆、当前操作的关键参数、用户只回答一部分”这一组合。还应检索主动偏好获取、交互式信息检索和对话式推荐中的问题选择，检查能否由已有方法直接覆盖。[TANGLE](https://arxiv.org/abs/2608.13921) · [Ask Now, Use Later](https://aclanthology.org/2026.emnlp-main.1505/) · [主动偏好获取](https://arxiv.org/abs/2610.31107) · [AskBench](https://aclanthology.org/2026.findings-acl.845/)
++
++**第一轮试验。** 先写 20–30 个订票、订餐或日程情景，每个配一个“知道缺失信息会改变动作”和一个“知道后也不改变动作”的版本。提前写好用户事实、可接受工具参数、可安全延后的操作，以及完整答复、部分答复、跳过三套响应规则。候选问题都进入同一个脚本化应答过程，策略看不到隐含事实或测试标签。比较直接执行、简单规则“两个可行动作不同才问”、低置信度追问、按行动影响追问；始终追问给出额外打扰的参照。在同一总配额下报最终动作正确率、每十次询问多完成几个任务、可直接完成却被打扰的比例。按场景分组评估。
++
++**决定去留。** 若简单规则已达到人工已知最佳问题的表现，或效果只出现在用户每问必答的设置中，收回相应的方法主张。若部分作答条件下仍有收益，换任务领域并用真人撰写的答复复核，再考虑扩大。脚本试验只能证明给定应答模型下的效果。
++
++## 用阅读广度给自己留出换题空间
++
++| 方向 | 两篇入口 | 看完要做的决定 |
++|---|---|---|
++| 未来意图与主动行动 | [Pro-Memory](https://arxiv.org/abs/2611.05731) · [TriggerBench](https://arxiv.org/abs/2606.23459) | 问题从回答提问变为选择行动时机。你是否想研究该提醒却遗漏、已取消却仍提醒所造成的不同代价？ |
++| 经验与技能记忆 | [Memp](https://aclanthology.org/2026.findings-acl.866/) · [When Agent Skills Go Stale](https://arxiv.org/abs/2611.22525) | 若喜欢系统和工具任务，可研究跨任务迁移。先做一个能自动判定成败的小环境。技能抽取、加适用条件、局部修复分别已有先例。 |
++| 多人记忆归属 | [GroupMemBench](https://arxiv.org/abs/2605.14498) · [Tracing False Speaker Links](https://aclanthology.org/2026.nora-1.10/) | 从“事实是否正确”扩到“这是谁的观点、谁听到过、答给谁”。先确认能获得说话人、听众与事实归属的独立标注。 |
++| 用户撤回与衍生信息 | [Beyond Source Records](https://arxiv.org/abs/2612.06827) · [TimlMemBench](https://aclanthology.org/2026.findings-emnlp.507/) | 撤回源信息后，摘要或计划可能保留痕迹。已有工作同时测撤回遵循与任务连续性，不能只把这两项拼成新题。 |
++
++## 十个阅读日的安排
++
++| 时间 | 读什么 | 产出 |
++|---|---|---|
++| 第 1–2 天 | 两篇综述各看分类图、评测表和局限；各分支扫摘要与一张实验表 | 从矩阵选三个愿意研究的问题，每题举一个具体失败例 |
++| 第 3–5 天 | 每个问题精读最接近的方法和评测各一篇，优先看任务定义、基线和失败样例 | 每题填一张卡，写出“别人已经完整做了什么”及一个仍有区别的可测假设 |
++| 第 6–7 天 | 查这些论文引用的奠基工作，以及后来引用它们、提出相反结果的论文；检索近义词和相邻领域 | 查重表列出数据、输入、可用信号、决策、评价指标五项；区别只剩提示词或新数据集的降级 |
++| 第 8–9 天 | 看数据样例、评分程序和样本划分；分别手工推演 10 个案例 | 丢掉拿不到来源、真实性无法裁决或没有可执行评价的题，保留能说清怎样失败的两题 |
++| 第 10 天 | 把最接近的三篇与自己的计划并排 | 给导师一页纸：已有 A2 的证据范围、两个候选问题、各自最近的强基线、资源需求和放弃条件 |
++
++可复制的检索词：`agent memory AND (qualification OR scope loss OR compositional validity)`、`memory summarization AND (contrast set OR counterfactual evaluation OR source grounding)`、`clarifying question selection AND (value of information OR nonresponse OR partial feedback)`、`conversational recommendation AND (question cost OR noisy user OR preference elicitation)`。检索时先沿近邻论文的参考文献找前作，再查引用过它的新作。读完一篇若不能据它修改自己的问题、实验或去留判断，先放入参考栏。
+diff --git a/runs/round_0106/开题阅读矩阵.csv b/runs/round_0106/开题阅读矩阵.csv
+new file mode 100644
+index 0000000..f287080
+--- /dev/null
++++ b/runs/round_0106/开题阅读矩阵.csv
+@@ -0,0 +1,37 @@
++﻿"阅读方向","建议读法","论文","出版或所链接版本","原文","带着什么问题读","最接近我的做法","仍需确认的差别","能推翻想法的实验","我的决定"
++"全景","精读","A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents","TMLR 2026；8 月修订","https://arxiv.org/html/2602.06052v4","看表 4。哪些基准给目标能力单独出题，哪些只是偶然涉及？","","","",""
++"全景","浏览","LLM Agent Memory: A Survey from a Unified Representation–Management Perspective","AACL–IJCNLP 2026 主会","https://aclanthology.org/2026.aacl-long.169/","按表示与构建、更新、查询定位干预发生的环节。","","","",""
++"全景","浏览","From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms","ACL 2026 Findings","https://aclanthology.org/2026.findings-acl.2069/","保存经历、反思经历、跨轨迹提炼经验分别需要什么数据？","","","",""
++"记忆形成与失真","精读","Memory Is a Derivation: The Distributed-Evidence Paradox in Long-Term Agents","arXiv 2026-09","https://arxiv.org/abs/2609.36130","一条摘要的分句各有依据，组合后的断言就一定有依据吗？找一个论文里的反例。","","","",""
++"记忆形成与失真","精读","DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction","arXiv 2026-12","https://arxiv.org/abs/2612.06943","核对监督信号与错误首次写入的操作如何对应；界定哪些写入改进已有直接先例。","","","",""
++"记忆形成与失真","查重","MemTrace: Tracing and Attributing Errors in Large Language Model Memory Systems","arXiv 2605.28732","https://arxiv.org/abs/2605.28732","它能把错误定位到哪一级？与针对单条语义条件的反事实干预比较。","","","",""
++"记忆形成与失真","查重","Memory Echo in Single-Agent Long-Term Memory: Lifecycle Evaluation and Provenance-Guided Mitigation","arXiv 2026-10","https://arxiv.org/abs/2610.17763","同源信息重复出现怎样增加它的影响？核对作者对独立证据的定义。","","","",""
++"记忆形成与失真","浏览","Useful Memories Become Faulty When Continuously Updated by LLMs","arXiv 2605.12978","https://arxiv.org/abs/2605.12978","经验在第几次更新后变得有害？看保留原始轨迹的对照。","","","",""
++"记忆形成与失真","精读","From Lossy to Verified: A Provenance-Aware Tiered Memory for Agents","arXiv 2026-02","https://arxiv.org/abs/2602.17913","作者何时回到原文？摘要语气肯定、含义却被扩大的例子能否触发回查？","","","",""
++"记忆形成与失真","查重","From Relevant Memories to Sufficient Evidence: Rethinking Memory Utilization in LLM Agents","arXiv 2026-10","https://arxiv.org/abs/2610.22668","找它判断证据不足、继而补证的规则，为新方法选强对照。","","","",""
++"记忆形成与失真","查重","When Stale Constraints Go Unchecked: Budgeted Verification Failures in Inherited Agent Memory","arXiv 2026-08","https://arxiv.org/abs/2608.25553","有限核查名额该分给哪个出处？区分事后知道关键来源的上界与可部署策略。","","","",""
++"交互澄清","精读","When Personal Memory Has No Single Answer: Evaluating LLM Agents under Irreducible Conflict","arXiv 2026-08","https://arxiv.org/abs/2608.13921","看一个两条记录都真实的例子，写下模型还缺哪个条件。","","","",""
++"交互澄清","精读","Ask Now, Use Later: Benchmarking the Proactivity Gap in Long-Lived LLM Agents","EMNLP 2026 主会","https://aclanthology.org/2026.emnlp-main.1505/","什么偏好在本轮用不上，却值得提前问？作者怎样测后续收益？","","","",""
++"交互澄清","精读","Learning What to Ask for Tomorrow: Active Preference Acquisition for Long-Term Personalized Web Agents","arXiv 2026-10","https://arxiv.org/abs/2610.31107","精读效用函数与用户回答假设。为什么预计复用多次的偏好值得更早问？","","","",""
++"交互澄清","精读","When and What to Ask: AskBench and Rubric-Guided RLVR for LLM Clarification","ACL 2026 Findings","https://aclanthology.org/2026.findings-acl.845/","作者怎样让用户模拟器答复追问，并衡量问完后的结果？","","","",""
++"交互澄清","查重","Remember, Verify, or Ask? Evaluating Memory Decisions at Reuse Time","NORA 2026 Workshop","https://aclanthology.org/2026.nora-1.2/","区分选对动作标签和执行后确实帮到用户。","","","",""
++"交互澄清","浏览","Learning Personalized Agents from Human Feedback","arXiv 2026-02","https://arxiv.org/abs/2602.16173","事前问询与事后收到用户反馈各能修复哪类错误？","","","",""
++"未来意图与行动","精读","Prospective Memory for Proactive LLM Agents","arXiv 2026-11","https://arxiv.org/abs/2611.05731","从一个延迟意图追到触发时刻，记录方法如何判断继续等还是现在行动。","","","",""
++"未来意图与行动","浏览","TriggerBench: Investigating Prospective Memory for Large Language Models","arXiv 2026-06","https://arxiv.org/abs/2606.23459","把问题改写成没有显式提问的事件，指标如何处理没有行动的正确答案？","","","",""
++"未来意图与行动","查重","Capture Is Easy, Forgetting Is Hard: Benchmarking Prospective Memory in Conversational Agents","REALM 2026 Workshop","https://aclanthology.org/2026.realm-1.43/","谁有权结束一条待办约束？留意过度提醒的负例。","","","",""
++"未来意图与行动","浏览","DC-Bench: Does Agent Memory Keep What Decisions Depend On?","arXiv 2026-12","https://arxiv.org/abs/2612.01503","保持当前观察相同，怎样改变一条历史，使正确动作翻转？","","","",""
++"经验与技能","精读","Memp: Exploring Agent Procedural Memory","ACL 2026 Findings","https://aclanthology.org/2026.findings-acl.866/","系统把轨迹的什么部分抽成技能，又怎样维护它？","","","",""
++"经验与技能","浏览","How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior","ACL 2026 主会","https://aclanthology.org/2026.acl-long.27/","看旧任务经验让新任务由对变错的样例，和确实能迁移的样例比较。","","","",""
++"经验与技能","查重","When Not to Imitate: Boundary-Aware Skill Memory for Reliable Tool-Use LLM Agents","EMNLP 2026 Findings","https://arxiv.org/abs/2608.22339","把适用条件、风险、恢复信息写进技能已经有人做，读它的消融。","","","",""
++"经验与技能","查重","When Agent Skills Go Stale: Runtime Behavior and Selective Maintenance in Evolving Environments","arXiv 2026-11","https://arxiv.org/abs/2611.22525","工具环境变化后，哪些旧步骤可继续沿用，作者如何定位要修的部分？","","","",""
++"经验与技能","浏览","From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents","arXiv 2026-12","https://arxiv.org/abs/2612.01715","把提供、读取、执行、产生收益分开，检查同一技能挽救和破坏的任务。","","","",""
++"多人、来源与撤回","精读","GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations","arXiv 2026-05","https://arxiv.org/abs/2605.14498","谁说了这句话、谁知道这件事、现在回答给谁，这三种标注能否分开？","","","",""
++"多人、来源与撤回","查重","SpeakerMem-R1: Speaker-Centered Dual-Track Memory for Multi-Party Dialogue","arXiv 2026-09","https://arxiv.org/abs/2609.26780","检查说话人原话与从对话推断的人物状态怎样分别保存。","","","",""
++"多人、来源与撤回","浏览","Tracing False Speaker Links Through Retrieval and Answering","NORA 2026 Workshop","https://aclanthology.org/2026.nora-1.10/","跟一个说话人索引错误走到最终回答，记录中间还能纠正的环节。","","","",""
++"多人、来源与撤回","查重","Beyond Source Records: Benchmarking Memory Control in LLM Agents","arXiv 2026-12","https://arxiv.org/abs/2612.06827","源记录撤回后，衍生摘要、计划、任务输出还有什么残留？","","","",""
++"已有工作边界","查重","TimlMemBench: A Diagnostic Benchmark for Governed Use of Long-Term Memory in Dialogue Agents","EMNLP 2026 Findings","https://aclanthology.org/2026.findings-emnlp.507/","固定记忆池和从原始会话开始评测各自回答什么问题？","","","",""
++"已有工作边界","查重","Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents","AACL–IJCNLP 2026 主会","https://aclanthology.org/2026.aacl-long.246/","标出作者干预的系统位置，检查拟议章节是否过度复用 A2 的方法和证据。","","","",""
++"已有工作边界","浏览","What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation","arXiv 2610.00366","https://arxiv.org/abs/2610.00366","了解固定读取协议后，写入时的保留预算能否单独评估。","","","",""
++"奠基工作","选读","Generative Agents: Interactive Simulacra of Human Behavior","UIST 2023","https://arxiv.org/abs/2304.03442","沿一条经历看记忆、反思、计划怎样共同影响行动。","","","",""
++"奠基工作","选读","Reflexion: Language Agents with Verbal Reinforcement Learning","NeurIPS 2023","https://arxiv.org/abs/2303.11366","比较通过文字反思积累经验和更新模型参数两种学习方式。","","","",""
++"奠基工作","选读","LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory","ICLR 2025","https://arxiv.org/abs/2410.10813","用熟悉的基准对照新论文分别新增了什么问题和观察量。","","","",""
