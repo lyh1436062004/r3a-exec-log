@@ -1,0 +1,52 @@
+{
+  "round": "round_0111",
+  "date": "2026-12-10",
+  "task": "Check whether MemoryAgentBench evaluates the same post-retrieval evidence-use intervention as A2",
+  "sources": {
+    "conference": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fd1eff9dd295df50a41f2521942fa31d-Abstract.html",
+    "preprint_v4": "https://arxiv.org/html/2507.05257v4",
+    "project_scope": "research_questions_更新版_20260617.md"
+  },
+  "checked": [
+    "FactConsolidation task construction in section 3.1",
+    "Answer prompts in figure 5",
+    "RAG configuration in appendix F.2",
+    "Overwrite prompt ablation in appendix K and table 19",
+    "Long-context baseline identity in table 3"
+  ],
+  "findings": [
+    "FactConsolidation tests current-state answers under conflicting old and new records. The newer value is signaled by a larger serial number.",
+    "The benchmark instructs the answering model to prioritize later facts and compares prompt-only overwrite rules on the GPT-4.1-mini long-context baseline.",
+    "A2 R3a targets the relation between a returned evidence span and a specific user premise with the candidate set held fixed. It distinguishes explicit refutation from insufficient evidence.",
+    "The nearest planned A2 comparison is R3b temporal supersession. Use the benchmark as a diagnostic and a prompt-only baseline when the retrieved evidence is controlled."
+  ],
+  "table_19_percent": {
+    "baseline": [
+      36,
+      5,
+      20.5
+    ],
+    "prefer_later": [
+      40,
+      4,
+      22
+    ],
+    "explicit_negation": [
+      28,
+      4,
+      16
+    ]
+  },
+  "project_file_changes": 0,
+  "new_model_requests": 0,
+  "output_files": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  }
+}

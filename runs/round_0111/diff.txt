@@ -1,0 +1,1 @@
+Read-only comparison of MemoryAgentBench and A2. Added reference checks and a concise statement of the shared use-time conflict problem and the distinct A2 test condition.
