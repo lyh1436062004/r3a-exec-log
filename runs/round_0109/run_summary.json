@@ -1,0 +1,47 @@
+{
+  "round": "round_0109",
+  "date": "2026-12-10",
+  "task": "Localize figures and preserve the source page layout with navigable Chinese contents in eight thesis paper translations",
+  "revised_pdfs": 8,
+  "source_body_pages": 295,
+  "added_contents_pages": 11,
+  "localized_figures": 30,
+  "verified_table_blocks": 71,
+  "clickable_contents_entries": 403,
+  "bookmarks_including_contents": 411,
+  "figures": {
+    "translated": [
+      "diagram labels",
+      "legends",
+      "chart axes",
+      "dialogues",
+      "prompt examples"
+    ],
+    "retained": [
+      "source UI screenshot pixels",
+      "data values",
+      "proper names",
+      "machine identifiers"
+    ]
+  },
+  "body_layout": "Original page and column geometry. Always-On Agents uses its original four contents pages.",
+  "proofs": [
+    "Visual review of all 30 localized figures",
+    "Reopened eight installed PDFs and checked hashes, page sizes, captions, contents links and bookmarks"
+  ],
+  "source_pdfs_and_note_files": "Verified after installation",
+  "translation_model": "deepseek-flash",
+  "zotero": "Paused by user",
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "artifacts": [
+    "layout_audit.json",
+    "papers_manifest.json",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

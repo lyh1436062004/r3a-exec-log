@@ -1,0 +1,63 @@
+From Storage to Experience/From-Storage-to-Experience_2605.06716_全文详细翻译.pdf
+- SHA-256 0f01f3581a4c72c9a3def7c7dc4e24517e69df5913f001816e7248d5254ee5ed
++ SHA-256 7403788dc7c521287d00faef95429420a3f4027de1e884cae43b1987c3a9ddb2
+- 33 pages in previous translation
++ 32 pages, including 1 added contents pages
++ 31 pages retain source geometry, 4 figures localized, 3 numbered table captions checked
++ 29 contents entries and 30 bookmarks
+
+Memory for Autonomous LLM Agents/Memory-for-Autonomous-LLM-Agents_2603.07670_全文详细翻译.pdf
+- SHA-256 d08bd20b0a4a8380d35b9043da0ef264041b390022cb1e1cab853596ccb36db6
++ SHA-256 558ee96ec364c6c4909e9e6b30826240b5fd9c637667726864f634e463fa4698
+- 20 pages in previous translation
++ 17 pages, including 2 added contents pages
++ 15 pages retain source geometry, 0 figures localized, 2 numbered table captions checked
++ 60 contents entries and 61 bookmarks
+
+Always-On Agents/Always-On-Agents_2606.30306_全文详细翻译.pdf
+- SHA-256 13343eebd0cd1975fb9cb9af579bd4ebef352c950c383436eb0f03181bff387a
++ SHA-256 b11209a1880674641826fc45e629935e3085f53b60ec74c71c6ebcd2e272e633
+- 99 pages in previous translation
++ 136 pages, including 0 added contents pages
++ 136 pages retain source geometry, 7 figures localized, 22 numbered table captions checked
++ 123 contents entries and 124 bookmarks
+
+From Human Memory to AI Memory/From-Human-Memory-to-AI-Memory_2504.15965_全文详细翻译.pdf
+- SHA-256 1bb09609b6f64acdf85c99312dd38e25053c943fad8e17dec0f99ede0d4b7d34
++ SHA-256 cb1e27e6e14f8edd1d7b546e9bae14fc4bf7bb4d92243e504c681fe1a8998310
+- 22 pages in previous translation
++ 27 pages, including 1 added contents pages
++ 26 pages retain source geometry, 1 figures localized, 3 numbered table captions checked
++ 29 contents entries and 30 bookmarks
+
+A Survey on Long-Term Memory Security in LLM Agents/Long-Term-Memory-Security-in-LLM-Agents_2604.16548_全文详细翻译.pdf
+- SHA-256 21caef5e0cbb945f60b3afd314131508b56d80b3767d10f9469540c2025abe2c
++ SHA-256 f0eeefbef1b567d10cefcd73f2b677339c1709b17a748c4fee567257a222c8a8
+- 26 pages in previous translation
++ 23 pages, including 1 added contents pages
++ 22 pages retain source geometry, 3 figures localized, 4 numbered table captions checked
++ 22 contents entries and 23 bookmarks
+
+Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions/MemoryAgentBench_ICLR2026_全文详细翻译.pdf
+- SHA-256 394cc8e5b83bec086f36713899dc718784641ef71eaa569d5acfa0ca22b2c6b2
++ SHA-256 a38d5c0809810effc71eb5297c472d66dd61239bdeb2b1bae649cdd3d228ed1a
+- 36 pages in previous translation
++ 35 pages, including 2 added contents pages
++ 33 pages retain source geometry, 5 figures localized, 19 numbered table captions checked
++ 70 contents entries and 71 bookmarks
+
+MemGov/MemGov_2026.aacl-long.246_全文详细翻译.pdf
+- SHA-256 b0af400c6f57b083c2ec685e98369c88801bde726e03959e0e1a5bb1bee65bd6
++ SHA-256 9ba73fde4e5253d33d90208288530d4f339bcafff6e66288e9247d14bafb0e36
+- 26 pages in previous translation
++ 20 pages, including 2 added contents pages
++ 18 pages retain source geometry, 6 figures localized, 9 numbered table captions checked
++ 38 contents entries and 39 bookmarks
+
+DC-Bench/DC-Bench_2612.01503_全文详细翻译.pdf
+- SHA-256 f79b7dbf53590c0d5d6b26bd9dc5c64e61f848ce6336eaa766c5a25568d60129
++ SHA-256 665ad9147c1069e9b5af8df037965999687ff130e545b62c139ab0a89b541974
+- 19 pages in previous translation
++ 16 pages, including 2 added contents pages
++ 14 pages retain source geometry, 4 figures localized, 9 numbered table captions checked
++ 32 contents entries and 33 bookmarks
