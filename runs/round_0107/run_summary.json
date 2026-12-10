@@ -1,0 +1,25 @@
+{
+  "round": "round_0107",
+  "date": "2026-12-10",
+  "task": "Organize eight thesis papers and their Chinese translations and blank Markdown notes",
+  "local_document_folders": 8,
+  "verified_original_pdfs": 8,
+  "verified_translated_pdfs": 8,
+  "blank_markdown_notes": 8,
+  "original_pdf_pages": 295.0,
+  "translated_pdf_pages": 279.0,
+  "translation_model": "deepseek-flash",
+  "translation_prompt_tokens": 292852.0,
+  "translation_completion_tokens": 197807.0,
+  "zotero": {
+    "collection": "2026.12",
+    "state": "paused at user request",
+    "library_writes": 0
+  },
+  "repo_artifacts": [
+    "papers_manifest.json",
+    "file_change.txt",
+    "diff.txt",
+    "run_summary.json"
+  ]
+}
