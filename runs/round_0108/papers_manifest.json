@@ -1,0 +1,242 @@
+[
+  {
+    "id": "storage-experience",
+    "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+    "folder": "From Storage to Experience",
+    "doi": "10.18653/v1/2026.findings-acl.2069",
+    "source": "https://arxiv.org/pdf/2605.06716v1",
+    "record": "https://aclanthology.org/2026.findings-acl.2069/",
+    "version": "arXiv 2605.06716v1",
+    "original": {
+      "name": "2605.06716v1.pdf",
+      "pages": 31,
+      "bytes": 1152256,
+      "sha256": "7d682f57992ca059e499a655b4d90b0f3233cfd57dc0992e122b052d17a9b714"
+    },
+    "chinese_translation": {
+      "name": "From-Storage-to-Experience_2605.06716_全文详细翻译.pdf",
+      "pages": 33,
+      "bytes": 4524210,
+      "sha256": "0f01f3581a4c72c9a3def7c7dc4e24517e69df5913f001816e7248d5254ee5ed",
+      "translated_blocks": 250
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 4,
+      "table_blocks": 3
+    }
+  },
+  {
+    "id": "autonomous-memory",
+    "title": "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",
+    "folder": "Memory for Autonomous LLM Agents",
+    "doi": "10.48550/arXiv.2603.07670",
+    "source": "https://arxiv.org/pdf/2603.07670v1",
+    "record": "https://arxiv.org/abs/2603.07670",
+    "version": "arXiv 2603.07670v1",
+    "original": {
+      "name": "2603.07670v1.pdf",
+      "pages": 15,
+      "bytes": 313563,
+      "sha256": "ca7d6c5dfb712921da92542454e07af2a09751d61811e76a29066e89dd57cc51"
+    },
+    "chinese_translation": {
+      "name": "Memory-for-Autonomous-LLM-Agents_2603.07670_全文详细翻译.pdf",
+      "pages": 20,
+      "bytes": 3204447,
+      "sha256": "d08bd20b0a4a8380d35b9043da0ef264041b390022cb1e1cab853596ccb36db6",
+      "translated_blocks": 280
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 0,
+      "table_blocks": 2
+    }
+  },
+  {
+    "id": "always-on",
+    "title": "Always-On Agents: A Survey of Persistent Memory, State, and Governance in LLM Agents",
+    "folder": "Always-On Agents",
+    "doi": "10.48550/arXiv.2606.30306",
+    "source": "https://arxiv.org/pdf/2606.30306v1",
+    "record": "https://arxiv.org/abs/2606.30306",
+    "version": "arXiv 2606.30306v1",
+    "original": {
+      "name": "2606.30306v1.pdf",
+      "pages": 136,
+      "bytes": 2701419,
+      "sha256": "d4f1c08fd999f508ef610fe9779588ae9f3ce2c95c65eab359924b25b567f116"
+    },
+    "chinese_translation": {
+      "name": "Always-On-Agents_2606.30306_全文详细翻译.pdf",
+      "pages": 99,
+      "bytes": 8656533,
+      "sha256": "13343eebd0cd1975fb9cb9af579bd4ebef352c950c383436eb0f03181bff387a",
+      "translated_blocks": 1049
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 7,
+      "table_blocks": 22
+    }
+  },
+  {
+    "id": "human-ai-memory",
+    "title": "From Human Memory to AI Memory: A Survey on Memory Mechanisms in the Era of LLMs",
+    "folder": "From Human Memory to AI Memory",
+    "doi": "10.48550/arXiv.2504.15965",
+    "source": "https://arxiv.org/pdf/2504.15965v2",
+    "record": "https://arxiv.org/abs/2504.15965",
+    "version": "arXiv 2504.15965v2",
+    "original": {
+      "name": "2504.15965v2.pdf",
+      "pages": 26,
+      "bytes": 1240733,
+      "sha256": "0b869b8a3fd1530ee4fe83174b7fe16c9288baa7b65eacfbdaa4a49e19ac82e5"
+    },
+    "chinese_translation": {
+      "name": "From-Human-Memory-to-AI-Memory_2504.15965_全文详细翻译.pdf",
+      "pages": 22,
+      "bytes": 3016291,
+      "sha256": "1bb09609b6f64acdf85c99312dd38e25053c943fad8e17dec0f99ede0d4b7d34",
+      "translated_blocks": 204
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 1,
+      "table_blocks": 3
+    }
+  },
+  {
+    "id": "memory-security",
+    "title": "A Survey on Long-Term Memory Security in LLM Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle",
+    "folder": "A Survey on Long-Term Memory Security in LLM Agents",
+    "doi": "10.18653/2026.emnlp-main.2296",
+    "source": "https://arxiv.org/pdf/2604.16548v7",
+    "record": "https://aclanthology.org/2026.emnlp-main.2296/",
+    "version": "arXiv 2604.16548v7",
+    "original": {
+      "name": "2604.16548v7.pdf",
+      "pages": 22,
+      "bytes": 2082792,
+      "sha256": "8d1a33b6d444b7168095ff01be288dd0a8aa45376753c0298cba82d5156cf7d1"
+    },
+    "chinese_translation": {
+      "name": "Long-Term-Memory-Security-in-LLM-Agents_2604.16548_全文详细翻译.pdf",
+      "pages": 26,
+      "bytes": 5385267,
+      "sha256": "21caef5e0cbb945f60b3afd314131508b56d80b3767d10f9469540c2025abe2c",
+      "translated_blocks": 190
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 3,
+      "table_blocks": 4
+    }
+  },
+  {
+    "id": "memoryagentbench",
+    "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "folder": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "doi": null,
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fd1eff9dd295df50a41f2521942fa31d-Paper-Conference.pdf",
+    "record": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fd1eff9dd295df50a41f2521942fa31d-Abstract.html",
+    "version": "ICLR 2026 会议论文",
+    "original": {
+      "name": "MemoryAgentBench_ICLR2026.pdf",
+      "pages": 33,
+      "bytes": 1895106,
+      "sha256": "04bcddc5f46273c8a8e1887b91dc4949cf9ee12fdb6995149445b794ba35a630"
+    },
+    "chinese_translation": {
+      "name": "MemoryAgentBench_ICLR2026_全文详细翻译.pdf",
+      "pages": 36,
+      "bytes": 6641986,
+      "sha256": "394cc8e5b83bec086f36713899dc718784641ef71eaa569d5acfa0ca22b2c6b2",
+      "translated_blocks": 443
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 5,
+      "table_blocks": 19
+    }
+  },
+  {
+    "id": "memgov",
+    "title": "Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents",
+    "folder": "MemGov",
+    "doi": "10.18653/2026.aacl-long.246",
+    "source": "https://aclanthology.org/2026.aacl-long.246.pdf",
+    "record": "https://aclanthology.org/2026.aacl-long.246/",
+    "version": "AACL–IJCNLP 2026",
+    "original": {
+      "name": "2026.aacl-long.246.pdf",
+      "pages": 18,
+      "bytes": 1235799,
+      "sha256": "e49814c97d2b4a315f3e3221fd098caeda347289303a78f678b13573f126d068"
+    },
+    "chinese_translation": {
+      "name": "MemGov_2026.aacl-long.246_全文详细翻译.pdf",
+      "pages": 26,
+      "bytes": 3748463,
+      "sha256": "b0af400c6f57b083c2ec685e98369c88801bde726e03959e0e1a5bb1bee65bd6",
+      "translated_blocks": 288
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 6,
+      "table_blocks": 9
+    }
+  },
+  {
+    "id": "dc-bench",
+    "title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?",
+    "folder": "DC-Bench",
+    "doi": "10.48550/arXiv.2612.01503",
+    "source": "https://arxiv.org/pdf/2612.01503v1",
+    "record": "https://arxiv.org/abs/2612.01503",
+    "version": "arXiv 2612.01503v1",
+    "original": {
+      "name": "2612.01503v1.pdf",
+      "pages": 14,
+      "bytes": 1150877,
+      "sha256": "de71b96bffd1ef8d4ef14e97c7f605ea95cd8b07460495969633ccbff4f32b88"
+    },
+    "chinese_translation": {
+      "name": "DC-Bench_2612.01503_全文详细翻译.pdf",
+      "pages": 19,
+      "bytes": 2940368,
+      "sha256": "f79b7dbf53590c0d5d6b26bd9dc5c64e61f848ce6336eaa766c5a25568d60129",
+      "translated_blocks": 298
+    },
+    "notes": {
+      "name": "笔记.md",
+      "bytes": 0
+    },
+    "visuals": {
+      "graphics": 4,
+      "table_blocks": 9
+    }
+  }
+]

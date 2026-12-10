@@ -1,0 +1,33 @@
+{
+  "round": "round_0108",
+  "date": "2026-12-10",
+  "task": "Repair and verify figures and tables in all eight translated thesis PDFs",
+  "revised_pdfs": 8,
+  "figures": 30.0,
+  "table_blocks": 71.0,
+  "restored_security_table_one": {
+    "columns": 4,
+    "data_rows": 13,
+    "symbols_checked": 39,
+    "translated_page": 2
+  },
+  "restored_security_figure_one": {
+    "original_page": 4,
+    "translated_page": 4
+  },
+  "zotero": "import remains paused",
+  "model_for_new_passages": "deepseek-flash",
+  "verification": [
+    "checked original PDF checksums and blank notes",
+    "matched printed captions and source crops",
+    "rendered and visually reviewed figures, tables, and continuing rows",
+    "compared final installed checksums"
+  ],
+  "archived_files": [
+    "visual_audit.json",
+    "papers_manifest.json",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
