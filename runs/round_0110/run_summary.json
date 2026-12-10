@@ -1,0 +1,46 @@
+{
+  "round": "round_0110",
+  "date": "2026-12-10",
+  "task": "Interpret the long-term memory security survey for A2 post-retrieval evidence use",
+  "source_versions": {
+    "survey": "https://arxiv.org/html/2604.16548v7",
+    "survey_published": "https://aclanthology.org/2026.emnlp-main.2296/",
+    "retrieval_admissibility": "https://arxiv.org/abs/2610.07309v1",
+    "MemGov": "https://aclanthology.org/2026.aacl-long.246/",
+    "CoMMA": "https://aclanthology.org/2026.aacl-long.88/"
+  },
+  "survey_pdf_pages_consulted": {
+    "lifecycle_integrity": 3,
+    "three_decisions": 9,
+    "provenance_visibility": 10,
+    "legitimate_utility_and_paired_history": 12,
+    "evidence_table": 22
+  },
+  "local_records_consulted": [
+    "research_questions_更新版_20260617.md",
+    "research-sessions/2026-12-08-thesis-topics/开题选题与阅读路线.md",
+    "outputs/stale_gate_adapt_replay_v1/RESULTS.md",
+    "outputs/halumem_kiro_e3_v1/RESULTS.md",
+    "outputs/longmemeval_visibility_flash_v1/RESULTS.md",
+    "outputs/halumem_evpv_recap_pilot_v1/RESULTS.md"
+  ],
+  "research_implications": [
+    "The survey places entry eligibility, joint compatibility, and action authorization at distinct decisions between retrieval and action. A2 studies the evidence role for a specific premise in a fixed retrieval set.",
+    "Trace retrieved entries through exact prompt visibility and the answer claim. Verify the quoted evidence and same entity, time, and scope. Preserve an unresolved evidence state.",
+    "Assess premise correction and false rebuttal jointly with correct answers, hallucination and omission. HaluMem E3 shows that suppressing claims can transfer errors into omissions.",
+    "Measure the effect of evidence-role indication at identical evidence text, order and comparable budget. Test on source-held-out cases beyond the already completed selected STALE cases.",
+    "Retrieval admissibility, MemGov and CoMMA are direct prior art. Survey evidence motivates the experiment and defines its scope."
+  ],
+  "project_changes": 0,
+  "model_requests": 0,
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

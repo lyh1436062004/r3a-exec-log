@@ -1,0 +1,1 @@
+Project scope: literature analysis and interpretation of existing runs. Repository artifacts: source versions, evidence boundaries and the proposed controlled comparison.
