@@ -1,0 +1,31 @@
+{
+  "round": "round_0112",
+  "date": "2026-12-11",
+  "task": "Clarify the meaning of authority in the Always-On Agents survey and its Chinese translation",
+  "source": "https://arxiv.org/html/2606.30306v1",
+  "verified_sections": {
+    "introduction_page": 5,
+    "authority_definition_pages": [
+      19,
+      20
+    ],
+    "state_record_page": 34
+  },
+  "interpretation": [
+    "The introduction describes stored state becoming consequential when it guides later choices.",
+    "The authority axis asks what current, revocable grant or policy permits a persistent record to influence a particular action.",
+    "Provenance identifies the origin of the record. Scope bounds permitted use. A recovered historical grant may describe the past after its authorization has expired or been revoked.",
+    "A2 evaluates evidence eligibility for a specific premise. The survey also addresses authorization of consequential actions."
+  ],
+  "project_files_modified": 0,
+  "artifacts": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  }
+}
