@@ -1,0 +1,1 @@
+Added a source-checked explanation of the selective forgetting task, results, measurement boundary, and comparison with A2 to the execution log.

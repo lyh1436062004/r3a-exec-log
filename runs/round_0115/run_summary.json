@@ -1,0 +1,57 @@
+{
+  "round": "round_0115",
+  "date": "2026-12-11",
+  "task": "Explain selective forgetting and its FactConsolidation evaluation in MemoryAgentBench",
+  "sources": {
+    "iclr_pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fd1eff9dd295df50a41f2521942fa31d-Paper-Conference.pdf",
+    "arxiv_full_text": "https://arxiv.org/html/2507.05257v4"
+  },
+  "checked_original_pages": {
+    "figure_1": 2,
+    "construction": 6,
+    "table_3": 8,
+    "table_5": 10,
+    "appendix_B4": 20,
+    "appendix_K": 32,
+    "table_19": 33
+  },
+  "design": "Sequentially ingest numbered conflicting MQuAKE edit pairs, with the updated fact numbered higher. Query the final state with single-hop and multi-hop questions and score answers using substring exact match.",
+  "matched_headline_results_percent": {
+    "Table_3_single_multi_full": {
+      "GPT-5-mini": [
+        78,
+        28
+      ],
+      "HippoRAG-v2": [
+        54,
+        5
+      ],
+      "Mem0": [
+        18,
+        2
+      ]
+    },
+    "Table_5_o4_mini_multi_6K_32K": [
+      80,
+      14
+    ],
+    "Table_19_GPT_4_1_mini_average_original_prefer_later_explicit_negation": [
+      20.5,
+      22,
+      16
+    ]
+  },
+  "measurement_boundary": "Final-answer accuracy evaluates whether the updated value was used. Candidate traces or state inspection are needed to attribute the outcome to storage, retrieval, or use.",
+  "a2_connection": "Relevant to R3b temporal supersession. A paired test can freeze evidence candidates and analyze instances where both versions are available.",
+  "project_files_modified": 0,
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  }
+}
