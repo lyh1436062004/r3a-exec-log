@@ -1,0 +1,34 @@
+{
+  "round": "round_0113",
+  "date": "2026-12-11",
+  "task": "Explain the human-to-AI memory mapping and eight-quadrant taxonomy in the survey",
+  "source": "https://arxiv.org/html/2504.15965v2",
+  "verified_source_locations": {
+    "parallels": "section 2.2.2, Figure 1, printed page 7",
+    "taxonomy": "section 2.2.3, Table 1, printed page 8"
+  },
+  "mapping": {
+    "sensory": "Encoding external inputs into machine-processable signals",
+    "working": "Dialogue context, reasoning intermediates and inference caches; quadrants I, III, V, VII",
+    "episodic": "Externally retrievable user interactions; quadrant II",
+    "semantic": "Factual and conceptual knowledge encoded in model weights; quadrants IV, VIII",
+    "procedural": "Reusable strategies retained externally or learned into the model; quadrants VI, VIII"
+  },
+  "classification_axes": [
+    "Personal or system",
+    "Non-parametric or parametric",
+    "Short-term or long-term"
+  ],
+  "project_relation": "A2 controls the evidential use of retrieved personal non-parametric long-term memory before it becomes part of the current answering context.",
+  "project_files_modified": 0,
+  "output_files": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  }
+}

@@ -1,0 +1,1 @@
+Added a source-checked explanation of the human-to-AI memory analogy and the object/form/time taxonomy to the execution log.
