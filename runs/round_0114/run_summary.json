@@ -1,0 +1,55 @@
+{
+  "round": "round_0114",
+  "date": "2026-12-11",
+  "task": "Summarize section 5 open challenges and future directions in From Human Memory to AI Memory",
+  "source": "https://arxiv.org/html/2504.15965v2#S5",
+  "original_pdf_pages": [
+    15,
+    16
+  ],
+  "directions": [
+    {
+      "topic": "Multimodal memory",
+      "challenge": "Memory limited to a single modality",
+      "direction": "Preserve and integrate text, images, audio, video and other inputs."
+    },
+    {
+      "topic": "Stream memory",
+      "challenge": "Batch processing adapts slowly to incoming changes",
+      "direction": "Support real-time processing and updating alongside stable offline consolidation."
+    },
+    {
+      "topic": "Comprehensive memory",
+      "challenge": "Specialized memory components provide limited coverage across tasks",
+      "direction": "Integrate interacting memory types with self-organization and continual updating."
+    },
+    {
+      "topic": "Shared memory",
+      "challenge": "Memory is siloed across models and domains",
+      "direction": "Support cross-domain knowledge access and collaboration."
+    },
+    {
+      "topic": "Collective privacy",
+      "challenge": "Aggregated data can enable group profiling or excessive surveillance",
+      "direction": "Protect group interests while preserving data utility."
+    },
+    {
+      "topic": "Automated evolution",
+      "challenge": "Hand-crafted rules constrain scalable adaptation",
+      "direction": "Use personal and system memory to identify bottlenecks and improve strategies over time."
+    }
+  ],
+  "a2_connection": "Interpretive link to the transition from retrieved long-term state to evidence used in the current answer.",
+  "project_files_modified": 0,
+  "new_model_requests": 0,
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_git_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  }
+}

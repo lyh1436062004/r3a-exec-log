@@ -1,0 +1,1 @@
+Added a source-checked summary of the survey’s six research directions and a related A2 interpretation to the execution log.
