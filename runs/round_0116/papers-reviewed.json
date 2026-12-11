@@ -1,0 +1,62 @@
+{
+  "10.48550/arXiv.2602.11243": {
+    "title": "Evaluating Memory Structure in LLM Agents",
+    "source": "https://arxiv.org/html/2602.11243v4#S4.SS4",
+    "checked": "第 4.4 节、图 7 和附录 E 表 8",
+    "finding": "作者概括了该基准上的两个主要失败模式，即未妥善组织记忆和虚构记忆。前者可表现为搬家后遗漏对邻居记录的关联更新。后者有凭空记入三明治消费的实例。"
+  },
+  "10.48550/arXiv.2604.20117": {
+    "title": "To Know is to Construct: Schema-Constrained Generation for Agent Memory",
+    "source": "https://arxiv.org/html/2604.20117v1#S3.SS1",
+    "checked": "图 1、第 3.1 节定义 1 及其后的说明",
+    "finding": "Structural hallucination 指生成的记忆键不在当前有效键集合中。图 1 用 semantic gap 描述相似度检索可能取回情境不相关的已有记录。"
+  },
+  "10.18653/v1/2026.emnlp-main.220": {
+    "title": "HaluMem: Evaluating Hallucinations in Memory Systems of Agents",
+    "source": "https://aclanthology.org/2026.emnlp-main.220.pdf",
+    "checked": "图 1、第 3 节及其脚注 1",
+    "finding": "按提取、更新和问答评测幻觉。图 1 将把用户当前喜欢鹦鹉记成讨厌鹦鹉标作提取阶段的幻觉。"
+  },
+  "10.48550/arXiv.2510.04618": {
+    "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+    "source": "https://arxiv.org/html/2510.04618#S2.SS2",
+    "checked": "摘要、第 2.2 节",
+    "finding": "作者将压缩时丢失细节和反复改写导致上下文退化讨论为 brevity bias 与 context collapse。"
+  },
+  "10.48550/arXiv.2601.03515": {
+    "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
+    "source": "https://arxiv.org/html/2601.03515",
+    "checked": "表 1 和 Answer Refusal 任务说明",
+    "finding": "研究按提取与适应、推理、知识管理三项能力组织多模态记忆任务。拒答任务检查历史记录无法支持答案时模型能否拒答。"
+  },
+  "10.48550/arXiv.2611.21019": {
+    "title": "MemDoctor: Stage-wise Error Attribution and Repair for MLLM Agent Memory",
+    "source": "https://arxiv.org/html/2611.21019",
+    "checked": "表 1",
+    "finding": "在写入、更新、检索、回答四阶段列出九种错误，其中包括写入时的内容失真和回答时的虚假回忆。"
+  },
+  "10.48550/arXiv.2611.34762": {
+    "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
+    "source": "https://arxiv.org/html/2611.34762",
+    "checked": "摘要",
+    "finding": "研究记忆使用时的幻觉，区分忽视记忆、误用记忆和版本混淆。"
+  },
+  "10.48550/arXiv.2605.26667": {
+    "title": "MemFail: Stress-Testing Failure Modes of LLM Memory Systems",
+    "source": "https://arxiv.org/html/2605.26667",
+    "checked": "摘要、第 3 节目录",
+    "finding": "围绕摘要、存储、检索三项操作分析记忆失败。"
+  },
+  "10.48550/arXiv.2605.28009": {
+    "title": "MemGuard: Preventing Memory Contamination in Long-Term Memory-Augmented Large Language Models",
+    "source": "https://arxiv.org/abs/2605.28009",
+    "checked": "摘要",
+    "finding": "讨论不同功能类型的记忆被当成可互换证据所造成的记忆污染。"
+  },
+  "10.18653/v1/2026.emnlp-main.925": {
+    "title": "AgentHallu: Benchmarking Automated Hallucination Attribution of LLM-based Agents",
+    "source": "https://aclanthology.org/2026.emnlp-main.925.pdf",
+    "checked": "摘要",
+    "finding": "一般智能体轨迹按规划、检索、推理、人机交互和工具使用划分幻觉。"
+  }
+}

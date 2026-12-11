@@ -1,0 +1,21 @@
+{
+  "round": "round_0116",
+  "date": "2026-12-11",
+  "task": "核对智能体长期记忆文献中是否存在语义幻觉与结构幻觉的明确二分",
+  "scope": "智能体外部长期记忆的组织、访问和内容保真",
+  "finding": "在所核对的原文中尚未确认此二分。StructMemEval 并列讨论记忆组织失败和虚构记忆。SCG-Mem 明确定义不存在的记忆键为结构幻觉。HaluMem 按操作阶段评测记忆内容错误。",
+  "sources_indexed": 10,
+  "project_files_modified": [],
+  "project_git_status_counts_before": {
+    "modified": 9,
+    "deleted": 29,
+    "untracked_status_entries": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "papers-reviewed.json",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

@@ -1,0 +1,121 @@
+diff --git a/runs/round_0116/SUMMARY.md b/runs/round_0116/SUMMARY.md
+new file mode 100644
+index 0000000..2d279e8
+--- /dev/null
++++ b/runs/round_0116/SUMMARY.md
+@@ -0,0 +1,9 @@
++# 智能体记忆幻觉有“语义”和“结构”的二分吗？
++
++截至 2026 年 12 月 11 日，本次核对的原文里，尚未找到把智能体长期记忆幻觉明确分成“语义幻觉”和“结构幻觉”两类的论文。最接近这一想法的工作分别讨论了记忆怎样组织、访问时生成的键是否存在，以及记忆内容是否忠实于对话。
++
++- **StructMemEval 的两个主要失败模式最接近这个区分。** Shutova 等在第 4.4 节观察到，智能体有时没有组织好记忆，有时会凭空造出记忆。前者的例子是用户搬家后，只更新个人档案，遗漏与旧邻居相关的记录。后者的例子是账本里多出一笔对话中从未发生的三明治消费。作者只将后一种称作幻觉。[第 4.4 节](https://arxiv.org/html/2602.11243v4#S4.SS4)、[附录 E 表 8](https://arxiv.org/html/2602.11243v4#A5)
++- **SCG-Mem 给出了结构幻觉的正式定义。** Zheng 等把生成一个不在当前记忆库有效键集合中的检索键定义为 *structural hallucination*。即使这个键在语义上很合理，它也无法指向现有条目。对于实际存在、但与当前问题不相关的检索结果，图 1 讨论的是 *semantic gap*。[图 1 与第 3.1 节定义 1](https://arxiv.org/html/2604.20117v1#S3.SS1)
++- **HaluMem 给出了记忆内容失真的例子。** 用户已经喜欢上鹦鹉，系统却把当前偏好提取为讨厌鹦鹉。Chen 等把这个例子标在记忆提取阶段，并在整个基准中分别评测提取、更新和问答三项操作。[EMNLP 2026 论文，图 1 与第 3 节](https://aclanthology.org/2026.emnlp-main.220.pdf)
++
++项目笔记《ACE总结》把 ACE 概括为结构侧，把 HaluMem 和 Mem-Gallery 概括为语义侧。这是一种跨论文的归纳。ACE 原文讨论简短化偏差（*brevity bias*）和上下文坍缩（*context collapse*）。Mem-Gallery 按提取与适应、推理、知识管理三项能力组织评测。[ACE 第 2.2 节](https://arxiv.org/html/2510.04618#S2.SS2)、[Mem-Gallery 表 1](https://arxiv.org/html/2601.03515)
+diff --git a/runs/round_0116/file_change.txt b/runs/round_0116/file_change.txt
+new file mode 100644
+index 0000000..998c749
+--- /dev/null
++++ b/runs/round_0116/file_change.txt
+@@ -0,0 +1,5 @@
++A runs/round_0116/SUMMARY.md
++A runs/round_0116/papers-reviewed.json
++A runs/round_0116/run_summary.json
++A runs/round_0116/file_change.txt
++A runs/round_0116/diff.txt
+diff --git a/runs/round_0116/papers-reviewed.json b/runs/round_0116/papers-reviewed.json
+new file mode 100644
+index 0000000..ba7a39d
+--- /dev/null
++++ b/runs/round_0116/papers-reviewed.json
+@@ -0,0 +1,62 @@
++{
++  "10.48550/arXiv.2602.11243": {
++    "title": "Evaluating Memory Structure in LLM Agents",
++    "source": "https://arxiv.org/html/2602.11243v4#S4.SS4",
++    "checked": "第 4.4 节、图 7 和附录 E 表 8",
++    "finding": "作者概括了该基准上的两个主要失败模式，即未妥善组织记忆和虚构记忆。前者可表现为搬家后遗漏对邻居记录的关联更新。后者有凭空记入三明治消费的实例。"
++  },
++  "10.48550/arXiv.2604.20117": {
++    "title": "To Know is to Construct: Schema-Constrained Generation for Agent Memory",
++    "source": "https://arxiv.org/html/2604.20117v1#S3.SS1",
++    "checked": "图 1、第 3.1 节定义 1 及其后的说明",
++    "finding": "Structural hallucination 指生成的记忆键不在当前有效键集合中。图 1 用 semantic gap 描述相似度检索可能取回情境不相关的已有记录。"
++  },
++  "10.18653/v1/2026.emnlp-main.220": {
++    "title": "HaluMem: Evaluating Hallucinations in Memory Systems of Agents",
++    "source": "https://aclanthology.org/2026.emnlp-main.220.pdf",
++    "checked": "图 1、第 3 节及其脚注 1",
++    "finding": "按提取、更新和问答评测幻觉。图 1 将把用户当前喜欢鹦鹉记成讨厌鹦鹉标作提取阶段的幻觉。"
++  },
++  "10.48550/arXiv.2510.04618": {
++    "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
++    "source": "https://arxiv.org/html/2510.04618#S2.SS2",
++    "checked": "摘要、第 2.2 节",
++    "finding": "作者将压缩时丢失细节和反复改写导致上下文退化讨论为 brevity bias 与 context collapse。"
++  },
++  "10.48550/arXiv.2601.03515": {
++    "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
++    "source": "https://arxiv.org/html/2601.03515",
++    "checked": "表 1 和 Answer Refusal 任务说明",
++    "finding": "研究按提取与适应、推理、知识管理三项能力组织多模态记忆任务。拒答任务检查历史记录无法支持答案时模型能否拒答。"
++  },
++  "10.48550/arXiv.2611.21019": {
++    "title": "MemDoctor: Stage-wise Error Attribution and Repair for MLLM Agent Memory",
++    "source": "https://arxiv.org/html/2611.21019",
++    "checked": "表 1",
++    "finding": "在写入、更新、检索、回答四阶段列出九种错误，其中包括写入时的内容失真和回答时的虚假回忆。"
++  },
++  "10.48550/arXiv.2611.34762": {
++    "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
++    "source": "https://arxiv.org/html/2611.34762",
++    "checked": "摘要",
++    "finding": "研究记忆使用时的幻觉，区分忽视记忆、误用记忆和版本混淆。"
++  },
++  "10.48550/arXiv.2605.26667": {
++    "title": "MemFail: Stress-Testing Failure Modes of LLM Memory Systems",
++    "source": "https://arxiv.org/html/2605.26667",
++    "checked": "摘要、第 3 节目录",
++    "finding": "围绕摘要、存储、检索三项操作分析记忆失败。"
++  },
++  "10.48550/arXiv.2605.28009": {
++    "title": "MemGuard: Preventing Memory Contamination in Long-Term Memory-Augmented Large Language Models",
++    "source": "https://arxiv.org/abs/2605.28009",
++    "checked": "摘要",
++    "finding": "讨论不同功能类型的记忆被当成可互换证据所造成的记忆污染。"
++  },
++  "10.18653/v1/2026.emnlp-main.925": {
++    "title": "AgentHallu: Benchmarking Automated Hallucination Attribution of LLM-based Agents",
++    "source": "https://aclanthology.org/2026.emnlp-main.925.pdf",
++    "checked": "摘要",
++    "finding": "一般智能体轨迹按规划、检索、推理、人机交互和工具使用划分幻觉。"
++  }
++}
+diff --git a/runs/round_0116/run_summary.json b/runs/round_0116/run_summary.json
+new file mode 100644
+index 0000000..d1b8703
+--- /dev/null
++++ b/runs/round_0116/run_summary.json
+@@ -0,0 +1,21 @@
++{
++  "round": "round_0116",
++  "date": "2026-12-11",
++  "task": "核对智能体长期记忆文献中是否存在语义幻觉与结构幻觉的明确二分",
++  "scope": "智能体外部长期记忆的组织、访问和内容保真",
++  "finding": "在所核对的原文中尚未确认此二分。StructMemEval 并列讨论记忆组织失败和虚构记忆。SCG-Mem 明确定义不存在的记忆键为结构幻觉。HaluMem 按操作阶段评测记忆内容错误。",
++  "sources_indexed": 10,
++  "project_files_modified": [],
++  "project_git_status_counts_before": {
++    "modified": 9,
++    "deleted": 29,
++    "untracked_status_entries": 171
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "papers-reviewed.json",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
