@@ -1,0 +1,28 @@
+{
+  "round": "round_0123",
+  "date": "2026-12-14",
+  "task": "核查多模态记忆检索的返回结构与图文绑定保留情况",
+  "scope": "对公开代码及论文的静态核查，未执行模型推理。",
+  "source_revisions": {
+    "YuanchenBei/Mem-Gallery": "a93959e1e978a6a7d77798ae92c2ffe41c538c62",
+    "jshmshijh/OmniMemBench": "6c7b8446c40756decc3b8293dafda8c242c3bb34"
+  },
+  "other_sources": [
+    "https://arxiv.org/abs/2609.05518",
+    "https://arxiv.org/abs/2608.26983",
+    "https://arxiv.org/abs/2606.07512",
+    "https://arxiv.org/abs/2507.07957"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
