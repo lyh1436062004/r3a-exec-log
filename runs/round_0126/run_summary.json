@@ -1,0 +1,25 @@
+{
+  "round": "round_0126",
+  "date": "2026-12-15",
+  "task": "评估多模态长期记忆交付中的冲突裁决与互补组合如何分别支撑两篇论文",
+  "scope": "研究问题、独立对照、混合样本与创新边界的设计建议，未运行模型",
+  "sources": [
+    "https://arxiv.org/abs/2602.16493",
+    "https://arxiv.org/abs/2605.15128",
+    "https://arxiv.org/abs/2609.32590",
+    "https://arxiv.org/abs/2608.26983",
+    "https://arxiv.org/abs/2611.40794"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
