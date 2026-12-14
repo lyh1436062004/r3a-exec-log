@@ -1,0 +1,189 @@
+{
+  "round": "round_0118",
+  "date": "2026-12-14",
+  "task": "核查检索后记忆处理研究的类型、实验模态、回答幻觉相关指标和与 A2 的可比性",
+  "scope": "主表为 round_0117 七篇，另附 round_0116 的五篇分类讨论文献",
+  "text_based_method_studies": [
+    "CALM",
+    "MemAdapter",
+    "MemGov",
+    "CoMMA",
+    "Reliable Post-Retrieval Assembly",
+    "What to Admit and How to Present"
+  ],
+  "survey_covering_text_and_multimodal_memory": "Memory in the Age of AI Agents",
+  "raw_image_and_text_post_retrieval_decision_experiments_reported": 0,
+  "locomo_task_protocol": "https://aclanthology.org/2024.acl-long.747.pdf#page=6",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "same_answer_hallucination_reduction_protocol_reported_in_method_studies": 0,
+  "outcome_definition": "C 正确，H 幻觉，O 漏答。转移键首字母表示直接回答，次字母表示干预后。相对缓解率百分数为 100 × (H_before − H_after) / H_before。",
+  "offline_local_counts": {
+    "halumem_medium": {
+      "n": 2033,
+      "baseline": "baseline",
+      "method": "flash_A2",
+      "before_CHO": [
+        1386,
+        492,
+        155
+      ],
+      "after_CHO": [
+        1427,
+        426,
+        180
+      ],
+      "baseline_h_pct": 24.2,
+      "method_h_pct": 20.95,
+      "reduction_pp": 3.25,
+      "relative_reduction_pct": 13.41,
+      "transitions": {
+        "CC": 1277,
+        "CH": 68,
+        "CO": 41,
+        "HC": 115,
+        "HH": 330,
+        "HO": 47,
+        "OC": 35,
+        "OH": 28,
+        "OO": 92
+      }
+    },
+    "halumem_memory_conflict": {
+      "n": 606,
+      "baseline": "baseline",
+      "method": "flash_A2",
+      "before_CHO": [
+        527,
+        61,
+        18
+      ],
+      "after_CHO": [
+        539,
+        36,
+        31
+      ],
+      "baseline_h_pct": 10.07,
+      "method_h_pct": 5.94,
+      "reduction_pp": 4.13,
+      "relative_reduction_pct": 40.98,
+      "transitions": {
+        "CC": 502,
+        "CH": 12,
+        "CO": 13,
+        "HC": 32,
+        "HH": 23,
+        "HO": 6,
+        "OC": 5,
+        "OH": 1,
+        "OO": 12
+      }
+    },
+    "longmemeval_cleaned_s": {
+      "n": 500,
+      "baseline": "B0",
+      "method": "A2-nogate",
+      "before_CHO": [
+        375,
+        83,
+        42
+      ],
+      "after_CHO": [
+        353,
+        63,
+        84
+      ],
+      "baseline_h_pct": 16.6,
+      "method_h_pct": 12.6,
+      "reduction_pp": 4,
+      "relative_reduction_pct": 24.1,
+      "transitions": {
+        "CC": 331,
+        "CH": 16,
+        "CO": 28,
+        "HC": 19,
+        "HH": 42,
+        "HO": 22,
+        "OC": 3,
+        "OH": 5,
+        "OO": 34
+      }
+    },
+    "beam": {
+      "n": 1800,
+      "baseline": "direct",
+      "method": "matrix",
+      "before_CHO": [
+        425,
+        385,
+        990
+      ],
+      "after_CHO": [
+        413,
+        370,
+        1017
+      ],
+      "baseline_h_pct": 21.39,
+      "method_h_pct": 20.56,
+      "reduction_pp": 0.83,
+      "relative_reduction_pct": 3.9,
+      "transitions": {
+        "CC": 371,
+        "CH": 13,
+        "CO": 41,
+        "HC": 20,
+        "HH": 295,
+        "HO": 70,
+        "OC": 22,
+        "OH": 62,
+        "OO": 906
+      }
+    },
+    "longmemeval_development_e1": {
+      "n": 500,
+      "baseline": "direct",
+      "method": "E1",
+      "before_CHO": [
+        375,
+        83,
+        42
+      ],
+      "after_CHO": [
+        389,
+        75,
+        36
+      ],
+      "baseline_h_pct": 16.6,
+      "method_h_pct": 15,
+      "reduction_pp": 1.6,
+      "relative_reduction_pct": 9.64,
+      "transitions": {
+        "CC": 362,
+        "CH": 12,
+        "CO": 1,
+        "HC": 20,
+        "HH": 62,
+        "HO": 1,
+        "OC": 7,
+        "OH": 1,
+        "OO": 34
+      }
+    }
+  },
+  "local_data_notes": [
+    "Memory Conflict 为 HaluMem-Medium 冻结证据池的事后分组，未用题型或标注指导推理。",
+    "LongMemEval 以 B0 为描述性对照，预先指定的主比较是 B2。E1 为开发集变体。",
+    "未发起模型请求。只统计已有结果，未更改记忆库与检索器。"
+  ],
+  "comparison": "CALM 在 LongMemEval-S 的正确率数值较高。现有证据无法判定哪种方法在相同条件下的回答幻觉缓解率更高。"
+}
