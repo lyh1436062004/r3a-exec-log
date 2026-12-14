@@ -1,0 +1,36 @@
+{
+  "round": "round_0120",
+  "date": "2026-12-14",
+  "task": "核查 CrossModalQA、OmniMemBench 和 Mem-Gallery 的证据标注、检索保存接口与固定检索实验可用性",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "sources": [
+    {
+      "paper": "https://arxiv.org/abs/2609.05518",
+      "scope": "论文的标准证据与检索指标定义，未核实有公开逐题检索文件"
+    },
+    {
+      "dataset": "https://huggingface.co/datasets/jshmsjh/OmniMemBench",
+      "repository": "jshmshijh/OmniMemBench",
+      "revision": "6c7b8446c40756decc3b8293dafda8c242c3bb34",
+      "scope": "公开数据卡、论文、格式与评测代码，未取得原始样本正文"
+    },
+    {
+      "dataset": "https://huggingface.co/datasets/Ethan-Bei/Mem-Gallery",
+      "repository": "YuanchenBei/Mem-Gallery",
+      "revision": "a93959e1e978a6a7d77798ae92c2ffe41c538c62",
+      "scope": "论文、代码、数据卡和犬类场景问答抽查"
+    }
+  ],
+  "inference_executed": false,
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
