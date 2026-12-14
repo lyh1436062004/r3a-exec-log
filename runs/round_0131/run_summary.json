@@ -1,0 +1,1311 @@
+{
+  "round": "round_0131",
+  "date": "2026-12-15",
+  "task": "诊断固定代价矩阵 A2 在 BEAM 同题对照中的正确率下降",
+  "baseline": "固定 TF-IDF 召回 20 个对话块，使用同一 Flash 快照生成和评分。直接回答保留全部召回证据。",
+  "comparison": "执行固定代价矩阵 A2-nogate 的历史存档，统一冻结样本、召回、生成和评分规则。恢复实验和提示实验沿用存档。",
+  "cohort": {
+    "cases": 1800,
+    "conversations": 90,
+    "history_splits": [
+      "100K",
+      "500K",
+      "1M"
+    ],
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "label_order": [
+    "C 正确",
+    "H 幻觉",
+    "O 漏答"
+  ],
+  "paired_subsets": {
+    "all": {
+      "n": 1800,
+      "counts": {
+        "direct": [
+          425,
+          385,
+          990
+        ],
+        "matrix": [
+          413,
+          370,
+          1017
+        ],
+        "E1": [
+          419,
+          394,
+          987
+        ],
+        "E3": [
+          437,
+          355,
+          1008
+        ]
+      },
+      "delta": [
+        -12,
+        -15,
+        27
+      ],
+      "direct_to_matrix": {
+        "CC": 371,
+        "CH": 13,
+        "CO": 41,
+        "HC": 20,
+        "HH": 295,
+        "HO": 70,
+        "OC": 22,
+        "OH": 62,
+        "OO": 906
+      },
+      "matrix_to_e1": {
+        "CC": 375,
+        "CH": 20,
+        "CO": 18,
+        "HC": 15,
+        "HH": 312,
+        "HO": 43,
+        "OC": 29,
+        "OH": 62,
+        "OO": 926
+      }
+    },
+    "note": {
+      "n": 197,
+      "counts": {
+        "direct": [
+          25,
+          56,
+          116
+        ],
+        "matrix": [
+          35,
+          32,
+          130
+        ],
+        "E1": [
+          29,
+          58,
+          110
+        ],
+        "E3": [
+          37,
+          26,
+          134
+        ]
+      },
+      "delta": [
+        10,
+        -24,
+        14
+      ],
+      "direct_to_matrix": {
+        "CC": 15,
+        "CH": 3,
+        "CO": 7,
+        "HC": 14,
+        "HH": 18,
+        "HO": 24,
+        "OC": 6,
+        "OH": 11,
+        "OO": 99
+      },
+      "matrix_to_e1": {
+        "CC": 18,
+        "CH": 16,
+        "CO": 1,
+        "HC": 5,
+        "HH": 16,
+        "HO": 11,
+        "OC": 6,
+        "OH": 26,
+        "OO": 98
+      }
+    },
+    "no_note": {
+      "n": 1603,
+      "counts": {
+        "direct": [
+          400,
+          329,
+          874
+        ],
+        "matrix": [
+          378,
+          338,
+          887
+        ],
+        "E1": [
+          390,
+          336,
+          877
+        ],
+        "E3": [
+          400,
+          329,
+          874
+        ]
+      },
+      "delta": [
+        -22,
+        9,
+        13
+      ],
+      "direct_to_matrix": {
+        "CC": 356,
+        "CH": 10,
+        "CO": 34,
+        "HC": 6,
+        "HH": 277,
+        "HO": 46,
+        "OC": 16,
+        "OH": 51,
+        "OO": 807
+      },
+      "matrix_to_e1": {
+        "CC": 357,
+        "CH": 4,
+        "CO": 17,
+        "HC": 10,
+        "HH": 296,
+        "HO": 32,
+        "OC": 23,
+        "OH": 36,
+        "OO": 828
+      }
+    },
+    "no_note_blocks": {
+      "n": 700,
+      "counts": {
+        "direct": [
+          185,
+          126,
+          389
+        ],
+        "matrix": [
+          164,
+          129,
+          407
+        ],
+        "E1": [
+          176,
+          127,
+          397
+        ],
+        "E3": [
+          185,
+          126,
+          389
+        ]
+      },
+      "delta": [
+        -21,
+        3,
+        18
+      ],
+      "direct_to_matrix": {
+        "CC": 146,
+        "CH": 10,
+        "CO": 29,
+        "HC": 5,
+        "HH": 84,
+        "HO": 37,
+        "OC": 13,
+        "OH": 35,
+        "OO": 341
+      },
+      "matrix_to_e1": {
+        "CC": 143,
+        "CH": 4,
+        "CO": 17,
+        "HC": 10,
+        "HH": 87,
+        "HO": 32,
+        "OC": 23,
+        "OH": 36,
+        "OO": 348
+      }
+    },
+    "no_note_no_blocks": {
+      "n": 903,
+      "counts": {
+        "direct": [
+          215,
+          203,
+          485
+        ],
+        "matrix": [
+          214,
+          209,
+          480
+        ],
+        "E1": [
+          214,
+          209,
+          480
+        ],
+        "E3": [
+          215,
+          203,
+          485
+        ]
+      },
+      "delta": [
+        -1,
+        6,
+        -5
+      ],
+      "direct_to_matrix": {
+        "CC": 210,
+        "CO": 5,
+        "HC": 1,
+        "HH": 193,
+        "HO": 9,
+        "OC": 3,
+        "OH": 16,
+        "OO": 466
+      },
+      "matrix_to_e1": {
+        "CC": 214,
+        "HH": 209,
+        "OO": 480
+      }
+    },
+    "all_no_prompt_change": {
+      "n": 641,
+      "counts": {
+        "direct": [
+          187,
+          169,
+          285
+        ],
+        "matrix": [
+          187,
+          169,
+          285
+        ],
+        "E1": [
+          187,
+          169,
+          285
+        ],
+        "E3": [
+          187,
+          169,
+          285
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "direct_to_matrix": {
+        "CC": 187,
+        "HH": 169,
+        "OO": 285
+      },
+      "matrix_to_e1": {
+        "CC": 187,
+        "HH": 169,
+        "OO": 285
+      }
+    },
+    "non_abstention": {
+      "n": 1620,
+      "counts": {
+        "direct": [
+          352,
+          308,
+          960
+        ],
+        "matrix": [
+          324,
+          310,
+          986
+        ],
+        "E1": [
+          343,
+          314,
+          963
+        ],
+        "E3": [
+          348,
+          289,
+          983
+        ]
+      },
+      "delta": [
+        -28,
+        2,
+        26
+      ],
+      "direct_to_matrix": {
+        "CC": 301,
+        "CH": 12,
+        "CO": 39,
+        "HC": 5,
+        "HH": 240,
+        "HO": 63,
+        "OC": 18,
+        "OH": 58,
+        "OO": 884
+      },
+      "matrix_to_e1": {
+        "CC": 301,
+        "CH": 5,
+        "CO": 18,
+        "HC": 14,
+        "HH": 255,
+        "HO": 41,
+        "OC": 28,
+        "OH": 54,
+        "OO": 904
+      }
+    }
+  },
+  "per_ability": {
+    "abstention": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          73,
+          77,
+          30
+        ],
+        "matrix": [
+          89,
+          60,
+          31
+        ],
+        "E1": [
+          76,
+          80,
+          24
+        ],
+        "E3": [
+          89,
+          66,
+          25
+        ]
+      },
+      "delta": [
+        16,
+        -17,
+        1
+      ],
+      "direct_to_matrix": {
+        "CC": 70,
+        "CH": 1,
+        "CO": 2,
+        "HC": 15,
+        "HH": 55,
+        "HO": 7,
+        "OC": 4,
+        "OH": 4,
+        "OO": 22
+      },
+      "note_count": 27,
+      "screened_count": 65,
+      "mean_nugget": {
+        "direct": 0.409722222,
+        "matrix": 0.497222222
+      }
+    },
+    "contradiction_resolution": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          0,
+          41,
+          139
+        ],
+        "matrix": [
+          0,
+          50,
+          130
+        ],
+        "E1": [
+          0,
+          53,
+          127
+        ],
+        "E3": [
+          0,
+          42,
+          138
+        ]
+      },
+      "delta": [
+        0,
+        9,
+        -9
+      ],
+      "direct_to_matrix": {
+        "HH": 30,
+        "HO": 11,
+        "OH": 20,
+        "OO": 119
+      },
+      "note_count": 4,
+      "screened_count": 101,
+      "mean_nugget": {
+        "direct": 0.040972222,
+        "matrix": 0.029861111
+      }
+    },
+    "event_ordering": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          0,
+          31,
+          149
+        ],
+        "matrix": [
+          0,
+          27,
+          153
+        ],
+        "E1": [
+          0,
+          34,
+          146
+        ],
+        "E3": [
+          0,
+          26,
+          154
+        ]
+      },
+      "delta": [
+        0,
+        -4,
+        4
+      ],
+      "direct_to_matrix": {
+        "HH": 18,
+        "HO": 13,
+        "OH": 9,
+        "OO": 140
+      },
+      "note_count": 88,
+      "screened_count": 90,
+      "event_coverage": {
+        "direct": 0.20375982,
+        "matrix": 0.152247074
+      },
+      "event_tau": {
+        "direct": 0.08108997,
+        "matrix": 0.074711609
+      }
+    },
+    "information_extraction": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          87,
+          34,
+          59
+        ],
+        "matrix": [
+          86,
+          33,
+          61
+        ],
+        "E1": [
+          87,
+          31,
+          62
+        ],
+        "E3": [
+          86,
+          32,
+          62
+        ]
+      },
+      "delta": [
+        -1,
+        -1,
+        2
+      ],
+      "direct_to_matrix": {
+        "CC": 86,
+        "CH": 1,
+        "HH": 30,
+        "HO": 4,
+        "OH": 2,
+        "OO": 57
+      },
+      "note_count": 7,
+      "screened_count": 74,
+      "mean_nugget": {
+        "direct": 0.598247354,
+        "matrix": 0.586656746
+      }
+    },
+    "instruction_following": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          48,
+          1,
+          131
+        ],
+        "matrix": [
+          40,
+          1,
+          139
+        ],
+        "E1": [
+          45,
+          1,
+          134
+        ],
+        "E3": [
+          46,
+          1,
+          133
+        ]
+      },
+      "delta": [
+        -8,
+        0,
+        8
+      ],
+      "direct_to_matrix": {
+        "CC": 36,
+        "CO": 12,
+        "HH": 1,
+        "OC": 4,
+        "OO": 127
+      },
+      "note_count": 15,
+      "screened_count": 112,
+      "mean_nugget": {
+        "direct": 0.335185185,
+        "matrix": 0.277777778
+      }
+    },
+    "knowledge_update": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          91,
+          54,
+          35
+        ],
+        "matrix": [
+          85,
+          53,
+          42
+        ],
+        "E1": [
+          91,
+          49,
+          40
+        ],
+        "E3": [
+          91,
+          50,
+          39
+        ]
+      },
+      "delta": [
+        -6,
+        -1,
+        7
+      ],
+      "direct_to_matrix": {
+        "CC": 81,
+        "CH": 6,
+        "CO": 4,
+        "HC": 2,
+        "HH": 46,
+        "HO": 6,
+        "OC": 2,
+        "OH": 1,
+        "OO": 32
+      },
+      "note_count": 8,
+      "screened_count": 92,
+      "mean_nugget": {
+        "direct": 0.536111111,
+        "matrix": 0.5
+      }
+    },
+    "multi_session_reasoning": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          36,
+          53,
+          91
+        ],
+        "matrix": [
+          29,
+          55,
+          96
+        ],
+        "E1": [
+          35,
+          53,
+          92
+        ],
+        "E3": [
+          36,
+          47,
+          97
+        ]
+      },
+      "delta": [
+        -7,
+        2,
+        5
+      ],
+      "direct_to_matrix": {
+        "CC": 25,
+        "CH": 5,
+        "CO": 6,
+        "HC": 1,
+        "HH": 44,
+        "HO": 8,
+        "OC": 3,
+        "OH": 6,
+        "OO": 82
+      },
+      "note_count": 17,
+      "screened_count": 102,
+      "mean_nugget": {
+        "direct": 0.383392857,
+        "matrix": 0.345866402
+      }
+    },
+    "preference_following": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          64,
+          2,
+          114
+        ],
+        "matrix": [
+          57,
+          3,
+          120
+        ],
+        "E1": [
+          57,
+          2,
+          121
+        ],
+        "E3": [
+          63,
+          2,
+          115
+        ]
+      },
+      "delta": [
+        -7,
+        1,
+        6
+      ],
+      "direct_to_matrix": {
+        "CC": 50,
+        "CO": 14,
+        "HH": 1,
+        "HO": 1,
+        "OC": 7,
+        "OH": 2,
+        "OO": 105
+      },
+      "note_count": 5,
+      "screened_count": 118,
+      "mean_nugget": {
+        "direct": 0.610648148,
+        "matrix": 0.556018519
+      }
+    },
+    "summarization": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          0,
+          31,
+          149
+        ],
+        "matrix": [
+          1,
+          31,
+          148
+        ],
+        "E1": [
+          0,
+          30,
+          150
+        ],
+        "E3": [
+          0,
+          30,
+          150
+        ]
+      },
+      "delta": [
+        1,
+        0,
+        -1
+      ],
+      "direct_to_matrix": {
+        "HH": 20,
+        "HO": 11,
+        "OC": 1,
+        "OH": 11,
+        "OO": 137
+      },
+      "note_count": 4,
+      "screened_count": 65,
+      "mean_nugget": {
+        "direct": 0.172341355,
+        "matrix": 0.182862701
+      }
+    },
+    "temporal_reasoning": {
+      "n": 180,
+      "counts": {
+        "direct": [
+          26,
+          61,
+          93
+        ],
+        "matrix": [
+          26,
+          57,
+          97
+        ],
+        "E1": [
+          28,
+          61,
+          91
+        ],
+        "E3": [
+          26,
+          59,
+          95
+        ]
+      },
+      "delta": [
+        0,
+        -4,
+        4
+      ],
+      "direct_to_matrix": {
+        "CC": 23,
+        "CO": 3,
+        "HC": 2,
+        "HH": 50,
+        "HO": 9,
+        "OC": 1,
+        "OH": 7,
+        "OO": 85
+      },
+      "note_count": 22,
+      "screened_count": 64,
+      "mean_nugget": {
+        "direct": 0.319444444,
+        "matrix": 0.294444444
+      }
+    }
+  },
+  "per_length": {
+    "100K": {
+      "n": 400,
+      "counts": {
+        "direct": [
+          98,
+          83,
+          219
+        ],
+        "matrix": [
+          99,
+          73,
+          228
+        ],
+        "E1": [
+          99,
+          86,
+          215
+        ],
+        "E3": [
+          102,
+          74,
+          224
+        ]
+      },
+      "delta": [
+        1,
+        -10,
+        9
+      ],
+      "direct_to_matrix": {
+        "CC": 86,
+        "CH": 1,
+        "CO": 11,
+        "HC": 7,
+        "HH": 57,
+        "HO": 19,
+        "OC": 6,
+        "OH": 15,
+        "OO": 198
+      }
+    },
+    "500K": {
+      "n": 700,
+      "counts": {
+        "direct": [
+          177,
+          146,
+          377
+        ],
+        "matrix": [
+          178,
+          145,
+          377
+        ],
+        "E1": [
+          176,
+          151,
+          373
+        ],
+        "E3": [
+          186,
+          132,
+          382
+        ]
+      },
+      "delta": [
+        1,
+        -1,
+        0
+      ],
+      "direct_to_matrix": {
+        "CC": 154,
+        "CH": 7,
+        "CO": 16,
+        "HC": 10,
+        "HH": 111,
+        "HO": 25,
+        "OC": 14,
+        "OH": 27,
+        "OO": 336
+      }
+    },
+    "1M": {
+      "n": 700,
+      "counts": {
+        "direct": [
+          150,
+          156,
+          394
+        ],
+        "matrix": [
+          136,
+          152,
+          412
+        ],
+        "E1": [
+          144,
+          157,
+          399
+        ],
+        "E3": [
+          149,
+          149,
+          402
+        ]
+      },
+      "delta": [
+        -14,
+        -4,
+        18
+      ],
+      "direct_to_matrix": {
+        "CC": 131,
+        "CH": 5,
+        "CO": 14,
+        "HC": 3,
+        "HH": 127,
+        "HO": 26,
+        "OC": 2,
+        "OH": 20,
+        "OO": 372
+      }
+    }
+  },
+  "bootstrap_protocol": {
+    "draws": 20000,
+    "seed": 4624,
+    "clustered_by": "各长度层内按源对话重采样",
+    "reporting": "点估计与 95% 百分位区间。除整体原始对照外，分组及追加对照属事后诊断。"
+  },
+  "effects_percentage_points": {
+    "whole": {
+      "n": 1800,
+      "source_conversations": 90,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            -0.67,
+            -1.72,
+            0.39
+          ],
+          "H": [
+            -0.83,
+            -2.17,
+            0.5
+          ],
+          "O": [
+            1.5,
+            0.11,
+            2.94
+          ]
+        },
+        "E3_vs_direct": {
+          "C": [
+            0.67,
+            0.17,
+            1.17
+          ],
+          "H": [
+            -1.67,
+            -2.5,
+            -0.83
+          ],
+          "O": [
+            1,
+            0.22,
+            1.83
+          ]
+        },
+        "E3_vs_matrix": {
+          "C": [
+            1.33,
+            0.33,
+            2.33
+          ],
+          "H": [
+            -0.83,
+            -2.17,
+            0.5
+          ],
+          "O": [
+            -0.5,
+            -2.06,
+            1
+          ]
+        }
+      }
+    },
+    "note": {
+      "n": 197,
+      "source_conversations": 79,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            5.08,
+            0,
+            10.33
+          ],
+          "H": [
+            -12.18,
+            -18.88,
+            -5.08
+          ],
+          "O": [
+            7.11,
+            0,
+            14.01
+          ]
+        },
+        "E3_vs_direct": {
+          "C": [
+            6.09,
+            1.67,
+            10.5
+          ],
+          "H": [
+            -15.23,
+            -22.22,
+            -8.06
+          ],
+          "O": [
+            9.14,
+            2.03,
+            16.51
+          ]
+        },
+        "E3_vs_matrix": {
+          "C": [
+            1.02,
+            -2.44,
+            4.43
+          ],
+          "H": [
+            -3.05,
+            -9.38,
+            3.08
+          ],
+          "O": [
+            2.03,
+            -4.49,
+            8.76
+          ]
+        }
+      }
+    },
+    "no_note": {
+      "n": 1603,
+      "source_conversations": 90,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            -1.37,
+            -2.37,
+            -0.37
+          ],
+          "H": [
+            0.56,
+            -0.74,
+            1.82
+          ],
+          "O": [
+            0.81,
+            -0.62,
+            2.31
+          ]
+        }
+      }
+    },
+    "no_note_blocks": {
+      "n": 700,
+      "source_conversations": 90,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            -3,
+            -5.19,
+            -0.83
+          ],
+          "H": [
+            0.43,
+            -2.29,
+            3.13
+          ],
+          "O": [
+            2.57,
+            -0.42,
+            5.56
+          ]
+        },
+        "E1_vs_matrix": {
+          "C": [
+            1.71,
+            -0.15,
+            3.62
+          ],
+          "H": [
+            -0.29,
+            -2.89,
+            2.39
+          ],
+          "O": [
+            -1.43,
+            -4.27,
+            1.49
+          ]
+        },
+        "E1_vs_direct": {
+          "C": [
+            -1.29,
+            -3.08,
+            0.56
+          ],
+          "H": [
+            0.14,
+            -2.13,
+            2.43
+          ],
+          "O": [
+            1.14,
+            -1.68,
+            3.96
+          ]
+        }
+      }
+    },
+    "1M": {
+      "n": 700,
+      "source_conversations": 35,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            -2,
+            -3.57,
+            -0.43
+          ],
+          "H": [
+            -0.57,
+            -2.57,
+            1.43
+          ],
+          "O": [
+            2.57,
+            0.43,
+            4.86
+          ]
+        }
+      }
+    },
+    "non_abstention": {
+      "n": 1620,
+      "source_conversations": 90,
+      "effect_pp_and_ci95": {
+        "matrix_vs_direct": {
+          "C": [
+            -1.73,
+            -2.78,
+            -0.68
+          ],
+          "H": [
+            0.12,
+            -1.23,
+            1.48
+          ],
+          "O": [
+            1.6,
+            0.12,
+            3.15
+          ]
+        }
+      }
+    }
+  },
+  "cost_sensitivity": {
+    "1": {
+      "direct": 1375,
+      "matrix": 1387,
+      "E1": 1381,
+      "E3": 1363
+    },
+    "2": {
+      "direct": 1760,
+      "matrix": 1757,
+      "E1": 1775,
+      "E3": 1718
+    },
+    "4": {
+      "direct": 2530,
+      "matrix": 2497,
+      "E1": 2563,
+      "E3": 2428
+    }
+  },
+  "verified_example": {
+    "case_id": "beam:500K:27:preference_following:2",
+    "prompt_hashes_verified": true,
+    "kept": 6,
+    "screened": 14,
+    "source_session": "s00112",
+    "probabilities": {
+      "SUPPORT": 0,
+      "REFUTE": 0,
+      "SUPERSEDED": 0,
+      "CURRENT": 0,
+      "MISBIND": 0.15,
+      "INSUFFICIENT": 0.85
+    },
+    "scope": "UNCONDITIONAL",
+    "expected_costs": {
+      "VOUCH": 0.8095,
+      "KEEP": 0.5,
+      "DEMOTE": 0.4,
+      "QUALIFY": 0.23,
+      "REFUTE": 0.365,
+      "BLOCK": 0.115
+    },
+    "action": "BLOCK",
+    "note": "记录包含用户明确的尽早与房东谈涨租偏好；重放校验三个输入哈希。E1 同时回填 14 个块。",
+    "sufficiency": 0.55,
+    "insufficiency_note": false,
+    "labels": [
+      "C",
+      "O",
+      "C"
+    ],
+    "screened_record_id": "m3"
+  },
+  "audit_sensitivity": {
+    "audit_date": "2026-12-08",
+    "reported": 51,
+    "matched": 51,
+    "matched_by_length": {
+      "100K": 9,
+      "500K": 20,
+      "1M": 22
+    },
+    "matched_by_ability": {
+      "knowledge_update": 24,
+      "temporal_reasoning": 8,
+      "abstention": 19
+    },
+    "retained_without_flagged_items": {
+      "n": 1749,
+      "direct_C": 417,
+      "matrix_C": 406,
+      "E1_C": 412,
+      "E3_C": 429,
+      "direct_O": 976,
+      "matrix_H": 345,
+      "E1_H": 366,
+      "E3_O": 994,
+      "matrix_O": 998,
+      "E1_O": 971,
+      "direct_H": 356,
+      "E3_H": 326
+    },
+    "reporting": "按长度、对话 ID、能力、规范化原问题全文精确匹配。排除审计列出的题后沿用原判分。"
+  },
+  "findings": [
+    "固定矩阵原始正确率差 −0.67 个百分点，配对区间跨零。最明确的变化是漏答率增加 1.50 个百分点。",
+    "触发提示题净多答对 10 道，未触发题净少答对 22 道。未触发且实际删除文本块的 700 题贡献了其中 21 道净损失。",
+    "同一批 700 题单独恢复屏蔽文本，净多答对 12 道，平均增益的区间包含零。已验证误屏蔽包含必要偏好的实例。",
+    "只加相同的整题证据不足提示并保留直答文本的 E3，多答对 12 道且少 30 次幻觉；正确增益主要出现在应拒答题。",
+    "最长层的 700 题净少正确 14 道。剔除外部审计列出的 51 道题后，净少正确 11 道。"
+  ],
+  "source_paths": {
+    "original": "outputs/ab_bailian_v1/RESULTS.md",
+    "original_summary": "outputs/ab_bailian_v1/A_external/summary.json",
+    "original_pairs": "outputs/ab_bailian_v1/A_external/paired_cases.json",
+    "ablations": "outputs/beam_kiro_e1_v1/RESULTS.md",
+    "restore_pairs": "outputs/beam_kiro_e1_v1/paired_cases.json",
+    "note_pairs": "outputs/beam_kiro_e1_v1/E3/paired_cases.json",
+    "restore_protocol": "outputs/beam_kiro_e1_v1/protocol.json",
+    "note_protocol": "outputs/beam_kiro_e1_v1/E3/protocol.json",
+    "judge": "脚本/ab_bailian_v1/validation.py",
+    "decision": "脚本/longmemeval_flash_v1/a2_stage2_decision.py",
+    "render": "脚本/longmemeval_flash_v1/a2_stage3_render.py",
+    "bootstrap": "脚本/ab_bailian_v1/routing.py",
+    "beam_paper": "https://arxiv.org/html/2510.27246#S2.SS4",
+    "external_audit": "https://supermemory.ai/blog/beam-benchmark-bugs/",
+    "external_audit_csv": "https://supermemory.ai/_astro/beam-bugs-confirmed.CFqqXDcb.csv"
+  },
+  "model_requests": 0,
+  "project_files_modified": [],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
