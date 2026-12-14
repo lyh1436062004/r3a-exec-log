@@ -1,0 +1,92 @@
+diff --git a/runs/round_0132/A2.png b/runs/round_0132/A2.png
+new file mode 100644
+index 0000000..426fc4e
+Binary files /dev/null and b/runs/round_0132/A2.png differ
+diff --git a/runs/round_0132/A2.pptx b/runs/round_0132/A2.pptx
+new file mode 100644
+index 0000000..6bce0fa
+Binary files /dev/null and b/runs/round_0132/A2.pptx differ
+diff --git a/runs/round_0132/B1.png b/runs/round_0132/B1.png
+new file mode 100644
+index 0000000..3061875
+Binary files /dev/null and b/runs/round_0132/B1.png differ
+diff --git a/runs/round_0132/B1.pptx b/runs/round_0132/B1.pptx
+new file mode 100644
+index 0000000..e3c62e6
+Binary files /dev/null and b/runs/round_0132/B1.pptx differ
+diff --git a/runs/round_0132/B2.png b/runs/round_0132/B2.png
+new file mode 100644
+index 0000000..7567684
+Binary files /dev/null and b/runs/round_0132/B2.png differ
+diff --git a/runs/round_0132/B2.pptx b/runs/round_0132/B2.pptx
+new file mode 100644
+index 0000000..d6b1754
+Binary files /dev/null and b/runs/round_0132/B2.pptx differ
+diff --git a/runs/round_0132/file_change.txt b/runs/round_0132/file_change.txt
+new file mode 100644
+index 0000000..3cc068c
+--- /dev/null
++++ b/runs/round_0132/file_change.txt
+@@ -0,0 +1,11 @@
++A runs/round_0132/routes.pptx
++A runs/round_0132/routes.pdf
++A runs/round_0132/A2.pptx
++A runs/round_0132/A2.png
++A runs/round_0132/B1.pptx
++A runs/round_0132/B1.png
++A runs/round_0132/B2.pptx
++A runs/round_0132/B2.png
++A runs/round_0132/run_summary.json
++A runs/round_0132/file_change.txt
++A runs/round_0132/diff.txt
+diff --git a/runs/round_0132/routes.pdf b/runs/round_0132/routes.pdf
+new file mode 100644
+index 0000000..4760f4d
+Binary files /dev/null and b/runs/round_0132/routes.pdf differ
+diff --git a/runs/round_0132/routes.pptx b/runs/round_0132/routes.pptx
+new file mode 100644
+index 0000000..c2eceeb
+Binary files /dev/null and b/runs/round_0132/routes.pptx differ
+diff --git a/runs/round_0132/run_summary.json b/runs/round_0132/run_summary.json
+new file mode 100644
+index 0000000..fefb5ae
+--- /dev/null
++++ b/runs/round_0132/run_summary.json
+@@ -0,0 +1,37 @@
++{
++  "round": "round_0132",
++  "date": "2026-12-15",
++  "task": "绘制 A2、跨模态冲突裁决和跨模态证据组合三张技术路线图",
++  "scope": "A2 代价矩阵按现有代码读取，B1、B2 为拟议方案与示例。未开展新模型实验。",
++  "reference": "参考用户提供的两份技术路线和此前讨论，保留原文件。",
++  "verification": "PowerPoint 渲染检查，三个单页 PPT 的图形内容与合集一致。每页完整导出为 3840×2910 PNG，文字和图形可编辑。",
++  "project_files_modified": [],
++  "project_status_counts": {
++    "??": 171,
++    "M": 9,
++    "D": 29
++  },
++  "outputs": [
++    "routes.pptx",
++    "routes.pdf",
++    "A2.pptx",
++    "A2.png",
++    "B1.pptx",
++    "B1.png",
++    "B2.pptx",
++    "B2.png",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ],
++  "sha256": {
++    "B1.png": "7E52E09AD79BE963472F1D78D5DBDE3125279F899FCA98A7BA48E4BF9DE622EC",
++    "A2.png": "62355EF54896CE5EF5AFE86E1F77C71524538D38BB8F4ECF4C0D48976EAE154C",
++    "A2.pptx": "33127C24CAE414D815A63A56899B3103532732D4427735DDA195C128D24FB958",
++    "B2.png": "2EA2CC1B901CDAE08F5A69A7FA6BE8DABDE3216C9F6757F338573DC63AD3EB09",
++    "routes.pptx": "2F9DB624787CC87B66567E5A9D1AF70EC9B864BEDE59ED30343893341046EF68",
++    "routes.pdf": "259F552AEEC8DE23D4A8B8FD286B1DD64B9766C31B6B09F8BECDC51B955182D1",
++    "B1.pptx": "E6E01D09F58603633665DCBDD2DAA105F253F32D15A57DDD13042F03B9CF5275",
++    "B2.pptx": "9C2389E6E26808FA8818073B958B191EBA0A000CF6B37EB696DEEFC03785BE0F"
++  }
++}
