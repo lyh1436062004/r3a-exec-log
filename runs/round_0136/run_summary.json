@@ -1,0 +1,44 @@
+{
+  "round": "round_0136",
+  "date": "2026-12-15",
+  "task": "复算 HaluMem-Medium 所有标注证据被检索支持时的直答和 A2 幻觉率",
+  "definition": "逐题要求每项历史审计证据均为 supported，且每项引用至少一条存在的检索记录。按同一子集读取直答与 Flash 判断版 A2-nogate 的历史评分。",
+  "scope": "分组基于原始检索。实际送入模型的全部必要证据及人工可答性未逐题复核。",
+  "stats": {
+    "n": 1368,
+    "direct": {
+      "C": 1039,
+      "H": 265,
+      "O": 64
+    },
+    "flash_A2": {
+      "C": 1060,
+      "O": 79,
+      "H": 229
+    },
+    "transitions": {
+      "CC": 968,
+      "CO": 25,
+      "HH": 174,
+      "CH": 46,
+      "OC": 16,
+      "OO": 39,
+      "HC": 76,
+      "HO": 15,
+      "OH": 9
+    },
+    "rate_direct_pct": 19.37135,
+    "rate_A2_pct": 16.73977,
+    "reduction_pp": 2.63158,
+    "relative_reduction_pct": 13.58491,
+    "pool_sha256": "d7cee7d676670a3d37e82b9dd82118cc1176a86ccb3e1538079c29adfb43c6c8"
+  },
+  "model_requests": 0,
+  "project_files_modified": [],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

@@ -1,0 +1,79 @@
+diff --git a/runs/round_0136/SUMMARY.md b/runs/round_0136/SUMMARY.md
+new file mode 100644
+index 0000000..3787f0a
+--- /dev/null
++++ b/runs/round_0136/SUMMARY.md
+@@ -0,0 +1,13 @@
++# 每项标注证据都获得检索支持时的幻觉率
++
++HaluMem-Medium 的冻结 MemOS 检索结果中，有 1,368 道题的每一项标注证据均被历史逐项审计判为 `supported`，且引用的记录 ID 有效。两列比较使用同一批题和原有判分，A2 是 Flash 判断版 A2-nogate。
++
++| 指标 | 直接回答 | Flash 版 A2 | 净变化 |
++| --- | ---: | ---: | ---: |
++| 幻觉 | 265（19.37%） | 229（16.74%） | −36 |
++| 正确 | 1,039 | 1,060 | +21 |
++| 漏答 | 64 | 79 | +15 |
++
++幻觉率绝对下降 2.63 个百分点，相对下降 13.58%。分母 1,368 适用于两组。筛选条件衡量原始召回对现有标注的覆盖，实际进入模型上下文的必要证据和人工可答性尚未逐题核验。
++
++复核时用实验协议的 SHA-256 校验 `outputs/a2_mvp_v1/pools/memos_pool.jsonl`，再按题号对齐 `outputs/halumem_a2_rule_estimator_v1/paired_cases.json` 中的 `baseline` 与 `flash_A2`。无新增模型请求。
+diff --git a/runs/round_0136/file_change.txt b/runs/round_0136/file_change.txt
+new file mode 100644
+index 0000000..c3dbb4c
+--- /dev/null
++++ b/runs/round_0136/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0136/SUMMARY.md
++A runs/round_0136/run_summary.json
++A runs/round_0136/file_change.txt
++A runs/round_0136/diff.txt
+diff --git a/runs/round_0136/run_summary.json b/runs/round_0136/run_summary.json
+new file mode 100644
+index 0000000..e847c93
+--- /dev/null
++++ b/runs/round_0136/run_summary.json
+@@ -0,0 +1,44 @@
++{
++  "round": "round_0136",
++  "date": "2026-12-15",
++  "task": "复算 HaluMem-Medium 所有标注证据被检索支持时的直答和 A2 幻觉率",
++  "definition": "逐题要求每项历史审计证据均为 supported，且每项引用至少一条存在的检索记录。按同一子集读取直答与 Flash 判断版 A2-nogate 的历史评分。",
++  "scope": "分组基于原始检索。实际送入模型的全部必要证据及人工可答性未逐题复核。",
++  "stats": {
++    "n": 1368,
++    "direct": {
++      "C": 1039,
++      "H": 265,
++      "O": 64
++    },
++    "flash_A2": {
++      "C": 1060,
++      "O": 79,
++      "H": 229
++    },
++    "transitions": {
++      "CC": 968,
++      "CO": 25,
++      "HH": 174,
++      "CH": 46,
++      "OC": 16,
++      "OO": 39,
++      "HC": 76,
++      "HO": 15,
++      "OH": 9
++    },
++    "rate_direct_pct": 19.37135,
++    "rate_A2_pct": 16.73977,
++    "reduction_pp": 2.63158,
++    "relative_reduction_pct": 13.58491,
++    "pool_sha256": "d7cee7d676670a3d37e82b9dd82118cc1176a86ccb3e1538079c29adfb43c6c8"
++  },
++  "model_requests": 0,
++  "project_files_modified": [],
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
