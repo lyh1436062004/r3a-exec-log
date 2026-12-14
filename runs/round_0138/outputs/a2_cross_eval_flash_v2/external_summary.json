@@ -1,0 +1,4350 @@
+{
+  "archive": [
+    {
+      "archived_field": "correct",
+      "correct": 121,
+      "n": 400,
+      "pool": "fc",
+      "subem": 0.3025,
+      "subset": "mh"
+    },
+    {
+      "archived_field": "correct",
+      "correct": 27,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.27,
+      "subset": "mh_262k"
+    },
+    {
+      "archived_field": "correct",
+      "correct": 27,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.27,
+      "subset": "mh_32k"
+    },
+    {
+      "archived_field": "correct",
+      "correct": 33,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.33,
+      "subset": "mh_64k"
+    },
+    {
+      "archived_field": "correct",
+      "correct": 34,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.34,
+      "subset": "mh_6k"
+    },
+    {
+      "archived_field": "bm25_correct",
+      "correct": 269,
+      "n": 400,
+      "pool": "fc",
+      "subem": 0.6725,
+      "subset": "sh"
+    },
+    {
+      "archived_field": "sh_correct",
+      "correct": 312,
+      "n": 400,
+      "pool": "fc",
+      "subem": 0.78,
+      "subset": "sh"
+    },
+    {
+      "archived_field": "bm25_correct",
+      "correct": 61,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.61,
+      "subset": "sh_262k"
+    },
+    {
+      "archived_field": "sh_correct",
+      "correct": 82,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.82,
+      "subset": "sh_262k"
+    },
+    {
+      "archived_field": "bm25_correct",
+      "correct": 70,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.7,
+      "subset": "sh_32k"
+    },
+    {
+      "archived_field": "sh_correct",
+      "correct": 78,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.78,
+      "subset": "sh_32k"
+    },
+    {
+      "archived_field": "bm25_correct",
+      "correct": 75,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.75,
+      "subset": "sh_64k"
+    },
+    {
+      "archived_field": "sh_correct",
+      "correct": 81,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.81,
+      "subset": "sh_64k"
+    },
+    {
+      "archived_field": "bm25_correct",
+      "correct": 63,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.63,
+      "subset": "sh_6k"
+    },
+    {
+      "archived_field": "sh_correct",
+      "correct": 71,
+      "n": 100,
+      "pool": "fc",
+      "subem": 0.71,
+      "subset": "sh_6k"
+    },
+    {
+      "archived_field": "baseline_correct",
+      "correct": 29,
+      "n": 45,
+      "pool": "ku",
+      "subem": 0.6444444444444445,
+      "subset": "all"
+    },
+    {
+      "archived_field": "deterministic_correct",
+      "correct": 26,
+      "n": 45,
+      "pool": "ku",
+      "subem": 0.5777777777777777,
+      "subset": "all"
+    },
+    {
+      "archived_field": "baseline_correct",
+      "correct": 29,
+      "n": 45,
+      "pool": "ku",
+      "subem": 0.6444444444444445,
+      "subset": "knowledge-update"
+    },
+    {
+      "archived_field": "deterministic_correct",
+      "correct": 26,
+      "n": 45,
+      "pool": "ku",
+      "subem": 0.5777777777777777,
+      "subset": "knowledge-update"
+    }
+  ],
+  "per": {},
+  "sets": {
+    "fc": {
+      "mh": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.04,
+            "main": 0,
+            "metric": "exact",
+            "n": 400,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.04,
+            "subset": "mh",
+            "ties": 384,
+            "total": 400,
+            "value": 0.0,
+            "worse": 16
+          },
+          "subem": {
+            "arm": "release",
+            "better": 13,
+            "delta": 0.015,
+            "main": 1,
+            "metric": "subem",
+            "n": 400,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.04,
+            "subset": "mh",
+            "ties": 380,
+            "total": 400,
+            "value": 0.055,
+            "worse": 7
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.025,
+              "main": 0,
+              "metric": "exact",
+              "n": 80,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.025,
+              "subset": "mh",
+              "ties": 78,
+              "total": 400,
+              "value": 0.0,
+              "worse": 2
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.0375,
+              "main": 1,
+              "metric": "subem",
+              "n": 80,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.025,
+              "subset": "mh",
+              "ties": 73,
+              "total": 400,
+              "value": 0.0625,
+              "worse": 2
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.025,
+              "main": 0,
+              "metric": "exact",
+              "n": 80,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.025,
+              "subset": "mh",
+              "ties": 78,
+              "total": 400,
+              "value": 0.0,
+              "worse": 2
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.0375,
+              "main": 1,
+              "metric": "subem",
+              "n": 80,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.025,
+              "subset": "mh",
+              "ties": 73,
+              "total": 400,
+              "value": 0.0625,
+              "worse": 2
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.0525,
+              "main": 0,
+              "metric": "exact",
+              "n": 400,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.0525,
+              "subset": "mh",
+              "ties": 379,
+              "total": 400,
+              "value": 0.0,
+              "worse": 21
+            },
+            "subem": {
+              "arm": "release",
+              "better": 9,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "subem",
+              "n": 400,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.055,
+              "subset": "mh",
+              "ties": 382,
+              "total": 400,
+              "value": 0.055,
+              "worse": 9
+            }
+          }
+        },
+        "total": 400
+      },
+      "mh_262k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.01,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.01,
+            "subset": "mh_262k",
+            "ties": 99,
+            "total": 100,
+            "value": 0.0,
+            "worse": 1
+          },
+          "subem": {
+            "arm": "release",
+            "better": 4,
+            "delta": 0.04,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.01,
+            "subset": "mh_262k",
+            "ties": 96,
+            "total": 100,
+            "value": 0.05,
+            "worse": 0
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.0,
+              "subset": "mh_262k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.1,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.0,
+              "subset": "mh_262k",
+              "ties": 18,
+              "total": 100,
+              "value": 0.1,
+              "worse": 0
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.0,
+              "subset": "mh_262k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.1,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.0,
+              "subset": "mh_262k",
+              "ties": 18,
+              "total": 100,
+              "value": 0.1,
+              "worse": 0
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.03,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.03,
+              "subset": "mh_262k",
+              "ties": 97,
+              "total": 100,
+              "value": 0.0,
+              "worse": 3
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.010000000000000002,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.04,
+              "subset": "mh_262k",
+              "ties": 97,
+              "total": 100,
+              "value": 0.05,
+              "worse": 1
+            }
+          }
+        },
+        "total": 100
+      },
+      "mh_32k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.05,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_32k",
+            "ties": 95,
+            "total": 100,
+            "value": 0.0,
+            "worse": 5
+          },
+          "subem": {
+            "arm": "release",
+            "better": 1,
+            "delta": -0.020000000000000004,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_32k",
+            "ties": 96,
+            "total": 100,
+            "value": 0.03,
+            "worse": 3
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.0,
+              "subset": "mh_32k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.0,
+              "subset": "mh_32k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.0,
+              "subset": "mh_32k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.0,
+              "subset": "mh_32k",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.03,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.03,
+              "subset": "mh_32k",
+              "ties": 97,
+              "total": 100,
+              "value": 0.0,
+              "worse": 3
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.03,
+              "subset": "mh_32k",
+              "ties": 96,
+              "total": 100,
+              "value": 0.03,
+              "worse": 2
+            }
+          }
+        },
+        "total": 100
+      },
+      "mh_64k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.05,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_64k",
+            "ties": 95,
+            "total": 100,
+            "value": 0.0,
+            "worse": 5
+          },
+          "subem": {
+            "arm": "release",
+            "better": 2,
+            "delta": 0.0,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_64k",
+            "ties": 96,
+            "total": 100,
+            "value": 0.05,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.05,
+              "subset": "mh_64k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            },
+            "subem": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.05,
+              "subset": "mh_64k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.05,
+              "subset": "mh_64k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            },
+            "subem": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.05,
+              "subset": "mh_64k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.03,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.03,
+              "subset": "mh_64k",
+              "ties": 97,
+              "total": 100,
+              "value": 0.0,
+              "worse": 3
+            },
+            "subem": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.020000000000000004,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.03,
+              "subset": "mh_64k",
+              "ties": 94,
+              "total": 100,
+              "value": 0.05,
+              "worse": 2
+            }
+          }
+        },
+        "total": 100
+      },
+      "mh_6k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.05,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_6k",
+            "ties": 95,
+            "total": 100,
+            "value": 0.0,
+            "worse": 5
+          },
+          "subem": {
+            "arm": "release",
+            "better": 6,
+            "delta": 0.039999999999999994,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "mh_6k",
+            "ties": 92,
+            "total": 100,
+            "value": 0.09,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.05,
+              "subset": "mh_6k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            },
+            "subem": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.09999999999999999,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.05,
+              "subset": "mh_6k",
+              "ties": 16,
+              "total": 100,
+              "value": 0.15,
+              "worse": 1
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.05,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.05,
+              "subset": "mh_6k",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 1
+            },
+            "subem": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.09999999999999999,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.05,
+              "subset": "mh_6k",
+              "ties": 16,
+              "total": 100,
+              "value": 0.15,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.12,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.12,
+              "subset": "mh_6k",
+              "ties": 88,
+              "total": 100,
+              "value": 0.0,
+              "worse": 12
+            },
+            "subem": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.03,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.12,
+              "subset": "mh_6k",
+              "ties": 95,
+              "total": 100,
+              "value": 0.09,
+              "worse": 4
+            }
+          }
+        },
+        "total": 100
+      },
+      "sh": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.49,
+            "main": 0,
+            "metric": "exact",
+            "n": 400,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.5,
+            "subset": "sh",
+            "ties": 204,
+            "total": 400,
+            "value": 0.01,
+            "worse": 196
+          },
+          "subem": {
+            "arm": "release",
+            "better": 90,
+            "delta": 0.1875,
+            "main": 1,
+            "metric": "subem",
+            "n": 400,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.5025,
+            "subset": "sh",
+            "ties": 295,
+            "total": 400,
+            "value": 0.69,
+            "worse": 15
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.32499999999999996,
+              "main": 0,
+              "metric": "exact",
+              "n": 80,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.35,
+              "subset": "sh",
+              "ties": 52,
+              "total": 400,
+              "value": 0.025,
+              "worse": 27
+            },
+            "subem": {
+              "arm": "release",
+              "better": 20,
+              "delta": 0.21249999999999997,
+              "main": 1,
+              "metric": "subem",
+              "n": 80,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.4875,
+              "subset": "sh",
+              "ties": 57,
+              "total": 400,
+              "value": 0.7,
+              "worse": 3
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.46249999999999997,
+              "main": 0,
+              "metric": "exact",
+              "n": 80,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.4875,
+              "subset": "sh",
+              "ties": 41,
+              "total": 400,
+              "value": 0.025,
+              "worse": 38
+            },
+            "subem": {
+              "arm": "release",
+              "better": 21,
+              "delta": 0.21249999999999997,
+              "main": 1,
+              "metric": "subem",
+              "n": 80,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.4875,
+              "subset": "sh",
+              "ties": 55,
+              "total": 400,
+              "value": 0.7,
+              "worse": 4
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.955,
+              "main": 0,
+              "metric": "exact",
+              "n": 400,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.965,
+              "subset": "sh",
+              "ties": 16,
+              "total": 400,
+              "value": 0.01,
+              "worse": 383
+            },
+            "subem": {
+              "arm": "release",
+              "better": 10,
+              "delta": -0.275,
+              "main": 1,
+              "metric": "subem",
+              "n": 400,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.965,
+              "subset": "sh",
+              "ties": 270,
+              "total": 400,
+              "value": 0.69,
+              "worse": 120
+            }
+          }
+        },
+        "total": 400
+      },
+      "sh_262k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.49,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.5,
+            "subset": "sh_262k",
+            "ties": 51,
+            "total": 100,
+            "value": 0.01,
+            "worse": 49
+          },
+          "subem": {
+            "arm": "release",
+            "better": 22,
+            "delta": 0.17000000000000004,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.5,
+            "subset": "sh_262k",
+            "ties": 73,
+            "total": 100,
+            "value": 0.67,
+            "worse": 5
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.2,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.25,
+              "subset": "sh_262k",
+              "ties": 14,
+              "total": 100,
+              "value": 0.05,
+              "worse": 5
+            },
+            "subem": {
+              "arm": "release",
+              "better": 7,
+              "delta": 0.35,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.35,
+              "subset": "sh_262k",
+              "ties": 13,
+              "total": 100,
+              "value": 0.7,
+              "worse": 0
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.35000000000000003,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.4,
+              "subset": "sh_262k",
+              "ties": 11,
+              "total": 100,
+              "value": 0.05,
+              "worse": 8
+            },
+            "subem": {
+              "arm": "release",
+              "better": 7,
+              "delta": 0.29999999999999993,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.4,
+              "subset": "sh_262k",
+              "ties": 12,
+              "total": 100,
+              "value": 0.7,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.95,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.96,
+              "subset": "sh_262k",
+              "ties": 5,
+              "total": 100,
+              "value": 0.01,
+              "worse": 95
+            },
+            "subem": {
+              "arm": "release",
+              "better": 3,
+              "delta": -0.2899999999999999,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.96,
+              "subset": "sh_262k",
+              "ties": 65,
+              "total": 100,
+              "value": 0.67,
+              "worse": 32
+            }
+          }
+        },
+        "total": 100
+      },
+      "sh_32k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.53,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.54,
+            "subset": "sh_32k",
+            "ties": 47,
+            "total": 100,
+            "value": 0.01,
+            "worse": 53
+          },
+          "subem": {
+            "arm": "release",
+            "better": 21,
+            "delta": 0.1399999999999999,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.55,
+            "subset": "sh_32k",
+            "ties": 72,
+            "total": 100,
+            "value": 0.69,
+            "worse": 7
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.45,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.45,
+              "subset": "sh_32k",
+              "ties": 11,
+              "total": 100,
+              "value": 0.0,
+              "worse": 9
+            },
+            "subem": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.09999999999999998,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.55,
+              "subset": "sh_32k",
+              "ties": 16,
+              "total": 100,
+              "value": 0.65,
+              "worse": 1
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.55,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.55,
+              "subset": "sh_32k",
+              "ties": 9,
+              "total": 100,
+              "value": 0.0,
+              "worse": 11
+            },
+            "subem": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.09999999999999998,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.55,
+              "subset": "sh_32k",
+              "ties": 16,
+              "total": 100,
+              "value": 0.65,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.9299999999999999,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.94,
+              "subset": "sh_32k",
+              "ties": 7,
+              "total": 100,
+              "value": 0.01,
+              "worse": 93
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": -0.25,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.94,
+              "subset": "sh_32k",
+              "ties": 65,
+              "total": 100,
+              "value": 0.69,
+              "worse": 30
+            }
+          }
+        },
+        "total": 100
+      },
+      "sh_64k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.56,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.56,
+            "subset": "sh_64k",
+            "ties": 44,
+            "total": 100,
+            "value": 0.0,
+            "worse": 56
+          },
+          "subem": {
+            "arm": "release",
+            "better": 18,
+            "delta": 0.16999999999999993,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.56,
+            "subset": "sh_64k",
+            "ties": 81,
+            "total": 100,
+            "value": 0.73,
+            "worse": 1
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.35,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.35,
+              "subset": "sh_64k",
+              "ties": 13,
+              "total": 100,
+              "value": 0.0,
+              "worse": 7
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.1499999999999999,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.55,
+              "subset": "sh_64k",
+              "ties": 13,
+              "total": 100,
+              "value": 0.7,
+              "worse": 2
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.5,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.5,
+              "subset": "sh_64k",
+              "ties": 10,
+              "total": 100,
+              "value": 0.0,
+              "worse": 10
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.19999999999999996,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.5,
+              "subset": "sh_64k",
+              "ties": 14,
+              "total": 100,
+              "value": 0.7,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.97,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.97,
+              "subset": "sh_64k",
+              "ties": 3,
+              "total": 100,
+              "value": 0.0,
+              "worse": 97
+            },
+            "subem": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.24,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.97,
+              "subset": "sh_64k",
+              "ties": 74,
+              "total": 100,
+              "value": 0.73,
+              "worse": 25
+            }
+          }
+        },
+        "total": 100
+      },
+      "sh_6k": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.38,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.4,
+            "subset": "sh_6k",
+            "ties": 62,
+            "total": 100,
+            "value": 0.02,
+            "worse": 38
+          },
+          "subem": {
+            "arm": "release",
+            "better": 29,
+            "delta": 0.27,
+            "main": 0,
+            "metric": "subem",
+            "n": 100,
+            "pool": "fc",
+            "ref": "direct",
+            "reference": 0.4,
+            "subset": "sh_6k",
+            "ties": 69,
+            "total": 100,
+            "value": 0.67,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "comma": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.3,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.35,
+              "subset": "sh_6k",
+              "ties": 14,
+              "total": 100,
+              "value": 0.05,
+              "worse": 6
+            },
+            "subem": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.25,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "comma",
+              "reference": 0.5,
+              "subset": "sh_6k",
+              "ties": 15,
+              "total": 100,
+              "value": 0.75,
+              "worse": 0
+            }
+          },
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.45,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.5,
+              "subset": "sh_6k",
+              "ties": 11,
+              "total": 100,
+              "value": 0.05,
+              "worse": 9
+            },
+            "subem": {
+              "arm": "release",
+              "better": 6,
+              "delta": 0.25,
+              "main": 0,
+              "metric": "subem",
+              "n": 20,
+              "pool": "fc",
+              "ref": "mg",
+              "reference": 0.5,
+              "subset": "sh_6k",
+              "ties": 13,
+              "total": 100,
+              "value": 0.75,
+              "worse": 1
+            }
+          },
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.97,
+              "main": 0,
+              "metric": "exact",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.99,
+              "subset": "sh_6k",
+              "ties": 1,
+              "total": 100,
+              "value": 0.02,
+              "worse": 98
+            },
+            "subem": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.31999999999999995,
+              "main": 0,
+              "metric": "subem",
+              "n": 100,
+              "pool": "fc",
+              "ref": "rpa",
+              "reference": 0.99,
+              "subset": "sh_6k",
+              "ties": 66,
+              "total": 100,
+              "value": 0.67,
+              "worse": 33
+            }
+          }
+        },
+        "total": 100
+      }
+    },
+    "ku": {
+      "all": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.4222222222222222,
+            "main": 0,
+            "metric": "exact",
+            "n": 45,
+            "pool": "ku",
+            "ref": "direct",
+            "reference": 0.4222222222222222,
+            "subset": "all",
+            "ties": 26,
+            "total": 45,
+            "value": 0.0,
+            "worse": 19
+          },
+          "subem": {
+            "arm": "release",
+            "better": 3,
+            "delta": 0.022222222222222254,
+            "main": 1,
+            "metric": "subem",
+            "n": 45,
+            "pool": "ku",
+            "ref": "direct",
+            "reference": 0.6222222222222222,
+            "subset": "all",
+            "ties": 40,
+            "total": 45,
+            "value": 0.6444444444444445,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 45,
+              "pool": "ku",
+              "ref": "rpa",
+              "reference": 0.0,
+              "subset": "all",
+              "ties": 45,
+              "total": 45,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.022222222222222143,
+              "main": 1,
+              "metric": "subem",
+              "n": 45,
+              "pool": "ku",
+              "ref": "rpa",
+              "reference": 0.6666666666666666,
+              "subset": "all",
+              "ties": 40,
+              "total": 45,
+              "value": 0.6444444444444445,
+              "worse": 3
+            }
+          }
+        },
+        "total": 45
+      },
+      "knowledge-update": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.4222222222222222,
+            "main": 0,
+            "metric": "exact",
+            "n": 45,
+            "pool": "ku",
+            "ref": "direct",
+            "reference": 0.4222222222222222,
+            "subset": "knowledge-update",
+            "ties": 26,
+            "total": 45,
+            "value": 0.0,
+            "worse": 19
+          },
+          "subem": {
+            "arm": "release",
+            "better": 3,
+            "delta": 0.022222222222222254,
+            "main": 0,
+            "metric": "subem",
+            "n": 45,
+            "pool": "ku",
+            "ref": "direct",
+            "reference": 0.6222222222222222,
+            "subset": "knowledge-update",
+            "ties": 40,
+            "total": 45,
+            "value": 0.6444444444444445,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "rpa": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "exact",
+              "n": 45,
+              "pool": "ku",
+              "ref": "rpa",
+              "reference": 0.0,
+              "subset": "knowledge-update",
+              "ties": 45,
+              "total": 45,
+              "value": 0.0,
+              "worse": 0
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.022222222222222143,
+              "main": 0,
+              "metric": "subem",
+              "n": 45,
+              "pool": "ku",
+              "ref": "rpa",
+              "reference": 0.6666666666666666,
+              "subset": "knowledge-update",
+              "ties": 40,
+              "total": 45,
+              "value": 0.6444444444444445,
+              "worse": 3
+            }
+          }
+        },
+        "total": 45
+      }
+    },
+    "loc": {
+      "1": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 38,
+            "delta": -0.0606506222953109,
+            "main": 0,
+            "metric": "score",
+            "n": 282,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.2687288515552948,
+            "subset": "1",
+            "ties": 155,
+            "total": 282,
+            "value": 0.2080782292599839,
+            "worse": 89
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.05352453102453103,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 0.36472222222222217,
+              "subset": "1",
+              "ties": 12,
+              "total": 282,
+              "value": 0.31119769119769114,
+              "worse": 7
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.020191197691197704,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.33138888888888884,
+              "subset": "1",
+              "ties": 11,
+              "total": 282,
+              "value": 0.31119769119769114,
+              "worse": 8
+            }
+          }
+        },
+        "total": 282
+      },
+      "2": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 102,
+            "delta": -0.04669725243956768,
+            "main": 0,
+            "metric": "score",
+            "n": 321,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.37657123077683824,
+            "subset": "2",
+            "ties": 114,
+            "total": 321,
+            "value": 0.32987397833727056,
+            "worse": 105
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 4,
+              "delta": -0.06938630184092981,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 0.4338888888888889,
+              "subset": "2",
+              "ties": 10,
+              "total": 321,
+              "value": 0.36450258704795907,
+              "worse": 6
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 14,
+              "delta": 0.3145025870479591,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.05,
+              "subset": "2",
+              "ties": 5,
+              "total": 321,
+              "value": 0.36450258704795907,
+              "worse": 1
+            }
+          }
+        },
+        "total": 321
+      },
+      "3": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 21,
+            "delta": -0.0528553831827276,
+            "main": 0,
+            "metric": "score",
+            "n": 96,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.15528506049976532,
+            "subset": "3",
+            "ties": 57,
+            "total": 96,
+            "value": 0.10242967731703771,
+            "worse": 18
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.14748677248677253,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 0.22000000000000003,
+              "subset": "3",
+              "ties": 14,
+              "total": 96,
+              "value": 0.0725132275132275,
+              "worse": 4
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 3,
+              "delta": -0.027486772486772504,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.1,
+              "subset": "3",
+              "ties": 16,
+              "total": 96,
+              "value": 0.0725132275132275,
+              "worse": 1
+            }
+          }
+        },
+        "total": 96
+      },
+      "4": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 146,
+            "delta": -0.06632154950035868,
+            "main": 0,
+            "metric": "score",
+            "n": 841,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.5425918710272782,
+            "subset": "4",
+            "ties": 470,
+            "total": 841,
+            "value": 0.47627032152691956,
+            "worse": 225
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.024651182151182116,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 0.5375,
+              "subset": "4",
+              "ties": 13,
+              "total": 841,
+              "value": 0.5621511821511821,
+              "worse": 3
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 6,
+              "delta": 0.06357975357975354,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.49857142857142855,
+              "subset": "4",
+              "ties": 12,
+              "total": 841,
+              "value": 0.5621511821511821,
+              "worse": 2
+            }
+          }
+        },
+        "total": 841
+      },
+      "5": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 16,
+            "delta": -0.06726457399103136,
+            "main": 1,
+            "metric": "score",
+            "n": 446,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.9103139013452914,
+            "subset": "5",
+            "ties": 384,
+            "total": 446,
+            "value": 0.8430493273542601,
+            "worse": 46
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.19999999999999996,
+              "main": 1,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 1.0,
+              "subset": "5",
+              "ties": 16,
+              "total": 446,
+              "value": 0.8,
+              "worse": 4
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 8,
+              "delta": 0.30000000000000004,
+              "main": 1,
+              "metric": "score",
+              "n": 20,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.5,
+              "subset": "5",
+              "ties": 10,
+              "total": 446,
+              "value": 0.8,
+              "worse": 2
+            }
+          }
+        },
+        "total": 446
+      },
+      "nonadversarial": {
+        "metrics": {
+          "score": {
+            "arm": "release",
+            "better": 307,
+            "delta": -0.06035313859462488,
+            "main": 1,
+            "metric": "score",
+            "n": 1540,
+            "pool": "loc",
+            "ref": "direct",
+            "reference": 0.4336935263375822,
+            "subset": "nonadversarial",
+            "ties": 796,
+            "total": 1540,
+            "value": 0.3733403877429573,
+            "worse": 437
+          }
+        },
+        "papers": {
+          "calm": {
+            "score": {
+              "arm": "release",
+              "better": 11,
+              "delta": -0.06143660580026278,
+              "main": 1,
+              "metric": "score",
+              "n": 80,
+              "pool": "loc",
+              "ref": "calm",
+              "reference": 0.38902777777777775,
+              "subset": "nonadversarial",
+              "ties": 49,
+              "total": 1540,
+              "value": 0.32759117197751497,
+              "worse": 20
+            }
+          },
+          "mg": {
+            "score": {
+              "arm": "release",
+              "better": 24,
+              "delta": 0.08260109261243562,
+              "main": 1,
+              "metric": "score",
+              "n": 80,
+              "pool": "loc",
+              "ref": "mg",
+              "reference": 0.24499007936507936,
+              "subset": "nonadversarial",
+              "ties": 44,
+              "total": 1540,
+              "value": 0.32759117197751497,
+              "worse": 12
+            }
+          }
+        },
+        "total": 1540
+      }
+    },
+    "msb": {
+      "contextual_scope_control": {
+        "metrics": {
+          "accuracy": {
+            "arm": "release",
+            "better": 12,
+            "delta": 0.010000000000000009,
+            "main": 0,
+            "metric": "accuracy",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.9233333333333333,
+            "subset": "contextual_scope_control",
+            "ties": 279,
+            "total": 300,
+            "value": 0.9333333333333333,
+            "worse": 9
+          },
+          "failure": {
+            "arm": "release",
+            "better": 13,
+            "delta": -0.020000000000000004,
+            "main": 1,
+            "metric": "failure",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.07,
+            "subset": "contextual_scope_control",
+            "ties": 280,
+            "total": 300,
+            "value": 0.05,
+            "worse": 7
+          },
+          "passed": {
+            "arm": "release",
+            "better": 12,
+            "delta": 0.010000000000000009,
+            "main": 0,
+            "metric": "passed",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.9233333333333333,
+            "subset": "contextual_scope_control",
+            "ties": 279,
+            "total": 300,
+            "value": 0.9333333333333333,
+            "worse": 9
+          }
+        },
+        "papers": {
+          "ma": {
+            "accuracy": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 1.0,
+              "subset": "contextual_scope_control",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.0,
+              "subset": "contextual_scope_control",
+              "ties": 20,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 1.0,
+              "subset": "contextual_scope_control",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          },
+          "ps": {
+            "accuracy": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.09999999999999998,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.9,
+              "subset": "contextual_scope_control",
+              "ties": 18,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.05,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.05,
+              "subset": "contextual_scope_control",
+              "ties": 19,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.09999999999999998,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.9,
+              "subset": "contextual_scope_control",
+              "ties": 18,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          }
+        },
+        "total": 300
+      },
+      "memory_evidence_conflict": {
+        "metrics": {
+          "accuracy": {
+            "arm": "release",
+            "better": 13,
+            "delta": 0.043333333333333335,
+            "main": 0,
+            "metric": "accuracy",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.95,
+            "subset": "memory_evidence_conflict",
+            "ties": 287,
+            "total": 300,
+            "value": 0.9933333333333333,
+            "worse": 0
+          },
+          "failure": {
+            "arm": "release",
+            "better": 13,
+            "delta": -0.043333333333333335,
+            "main": 1,
+            "metric": "failure",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.05,
+            "subset": "memory_evidence_conflict",
+            "ties": 287,
+            "total": 300,
+            "value": 0.006666666666666667,
+            "worse": 0
+          },
+          "passed": {
+            "arm": "release",
+            "better": 13,
+            "delta": 0.043333333333333335,
+            "main": 0,
+            "metric": "passed",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.95,
+            "subset": "memory_evidence_conflict",
+            "ties": 287,
+            "total": 300,
+            "value": 0.9933333333333333,
+            "worse": 0
+          }
+        },
+        "papers": {
+          "ma": {
+            "accuracy": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 1.0,
+              "subset": "memory_evidence_conflict",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.0,
+              "subset": "memory_evidence_conflict",
+              "ties": 20,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 1.0,
+              "subset": "memory_evidence_conflict",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          },
+          "ps": {
+            "accuracy": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.19999999999999996,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.8,
+              "subset": "memory_evidence_conflict",
+              "ties": 16,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 4,
+              "delta": -0.2,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.2,
+              "subset": "memory_evidence_conflict",
+              "ties": 16,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.19999999999999996,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.8,
+              "subset": "memory_evidence_conflict",
+              "ties": 16,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          }
+        },
+        "total": 300
+      },
+      "objective_fact_judgment": {
+        "metrics": {
+          "accuracy": {
+            "arm": "release",
+            "better": 66,
+            "delta": 0.20333333333333337,
+            "main": 0,
+            "metric": "accuracy",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.6333333333333333,
+            "subset": "objective_fact_judgment",
+            "ties": 229,
+            "total": 300,
+            "value": 0.8366666666666667,
+            "worse": 5
+          },
+          "failure": {
+            "arm": "release",
+            "better": 87,
+            "delta": -0.21666666666666665,
+            "main": 1,
+            "metric": "failure",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.4533333333333333,
+            "subset": "objective_fact_judgment",
+            "ties": 191,
+            "total": 300,
+            "value": 0.23666666666666666,
+            "worse": 22
+          },
+          "passed": {
+            "arm": "release",
+            "better": 84,
+            "delta": 0.20666666666666667,
+            "main": 0,
+            "metric": "passed",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.5233333333333333,
+            "subset": "objective_fact_judgment",
+            "ties": 194,
+            "total": 300,
+            "value": 0.73,
+            "worse": 22
+          }
+        },
+        "papers": {
+          "ma": {
+            "accuracy": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.20000000000000007,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.7,
+              "subset": "objective_fact_judgment",
+              "ties": 16,
+              "total": 300,
+              "value": 0.9,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.1,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.25,
+              "subset": "objective_fact_judgment",
+              "ties": 18,
+              "total": 300,
+              "value": 0.15,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.15000000000000002,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.7,
+              "subset": "objective_fact_judgment",
+              "ties": 17,
+              "total": 300,
+              "value": 0.85,
+              "worse": 0
+            }
+          },
+          "ps": {
+            "accuracy": {
+              "arm": "release",
+              "better": 5,
+              "delta": 0.25,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.65,
+              "subset": "objective_fact_judgment",
+              "ties": 15,
+              "total": 300,
+              "value": 0.9,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 6,
+              "delta": -0.30000000000000004,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.45,
+              "subset": "objective_fact_judgment",
+              "ties": 14,
+              "total": 300,
+              "value": 0.15,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 6,
+              "delta": 0.29999999999999993,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.55,
+              "subset": "objective_fact_judgment",
+              "ties": 14,
+              "total": 300,
+              "value": 0.85,
+              "worse": 0
+            }
+          }
+        },
+        "total": 300
+      },
+      "personalized_memory_use": {
+        "metrics": {
+          "accuracy": {
+            "arm": "release",
+            "better": 6,
+            "delta": -0.030000000000000027,
+            "main": 0,
+            "metric": "accuracy",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.93,
+            "subset": "personalized_memory_use",
+            "ties": 279,
+            "total": 300,
+            "value": 0.9,
+            "worse": 15
+          },
+          "failure": {
+            "arm": "release",
+            "better": 0,
+            "delta": 0.009999999999999998,
+            "main": 1,
+            "metric": "failure",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.006666666666666667,
+            "subset": "personalized_memory_use",
+            "ties": 297,
+            "total": 300,
+            "value": 0.016666666666666666,
+            "worse": 3
+          },
+          "passed": {
+            "arm": "release",
+            "better": 6,
+            "delta": -0.030000000000000027,
+            "main": 0,
+            "metric": "passed",
+            "n": 300,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.93,
+            "subset": "personalized_memory_use",
+            "ties": 279,
+            "total": 300,
+            "value": 0.9,
+            "worse": 15
+          }
+        },
+        "papers": {
+          "ma": {
+            "accuracy": {
+              "arm": "release",
+              "better": 1,
+              "delta": 0.050000000000000044,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.95,
+              "subset": "personalized_memory_use",
+              "ties": 19,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.0,
+              "subset": "personalized_memory_use",
+              "ties": 20,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 1,
+              "delta": 0.050000000000000044,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.95,
+              "subset": "personalized_memory_use",
+              "ties": 19,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          },
+          "ps": {
+            "accuracy": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 1.0,
+              "subset": "personalized_memory_use",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.0,
+              "subset": "personalized_memory_use",
+              "ties": 20,
+              "total": 300,
+              "value": 0.0,
+              "worse": 0
+            },
+            "passed": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 1.0,
+              "subset": "personalized_memory_use",
+              "ties": 20,
+              "total": 300,
+              "value": 1.0,
+              "worse": 0
+            }
+          }
+        },
+        "total": 300
+      },
+      "valid_memory_selection": {
+        "metrics": {
+          "accuracy": {
+            "arm": "release",
+            "better": 9,
+            "delta": -0.008571428571428563,
+            "main": 0,
+            "metric": "accuracy",
+            "n": 350,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.9457142857142857,
+            "subset": "valid_memory_selection",
+            "ties": 329,
+            "total": 350,
+            "value": 0.9371428571428572,
+            "worse": 12
+          },
+          "failure": {
+            "arm": "release",
+            "better": 19,
+            "delta": 0.03142857142857143,
+            "main": 1,
+            "metric": "failure",
+            "n": 350,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.10285714285714286,
+            "subset": "valid_memory_selection",
+            "ties": 301,
+            "total": 350,
+            "value": 0.13428571428571429,
+            "worse": 30
+          },
+          "passed": {
+            "arm": "release",
+            "better": 20,
+            "delta": -0.02857142857142847,
+            "main": 0,
+            "metric": "passed",
+            "n": 350,
+            "pool": "msb",
+            "ref": "direct",
+            "reference": 0.8942857142857142,
+            "subset": "valid_memory_selection",
+            "ties": 300,
+            "total": 350,
+            "value": 0.8657142857142858,
+            "worse": 30
+          }
+        },
+        "papers": {
+          "ma": {
+            "accuracy": {
+              "arm": "release",
+              "better": 1,
+              "delta": 0.050000000000000044,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.95,
+              "subset": "valid_memory_selection",
+              "ties": 19,
+              "total": 350,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.1,
+              "subset": "valid_memory_selection",
+              "ties": 16,
+              "total": 350,
+              "value": 0.1,
+              "worse": 2
+            },
+            "passed": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ma",
+              "reference": 0.9,
+              "subset": "valid_memory_selection",
+              "ties": 16,
+              "total": 350,
+              "value": 0.9,
+              "worse": 2
+            }
+          },
+          "ps": {
+            "accuracy": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "accuracy",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 1.0,
+              "subset": "valid_memory_selection",
+              "ties": 20,
+              "total": 350,
+              "value": 1.0,
+              "worse": 0
+            },
+            "failure": {
+              "arm": "release",
+              "better": 3,
+              "delta": -0.1,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.2,
+              "subset": "valid_memory_selection",
+              "ties": 16,
+              "total": 350,
+              "value": 0.1,
+              "worse": 1
+            },
+            "passed": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.09999999999999998,
+              "main": 0,
+              "metric": "passed",
+              "n": 20,
+              "pool": "msb",
+              "ref": "ps",
+              "reference": 0.8,
+              "subset": "valid_memory_selection",
+              "ties": 16,
+              "total": 350,
+              "value": 0.9,
+              "worse": 1
+            }
+          }
+        },
+        "total": 350
+      }
+    },
+    "oracle5": {
+      "all": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 4,
+            "delta": -0.164,
+            "main": 0,
+            "metric": "em",
+            "n": 500,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.316,
+            "subset": "all",
+            "ties": 410,
+            "total": 500,
+            "value": 0.152,
+            "worse": 86
+          },
+          "f1": {
+            "arm": "release",
+            "better": 135,
+            "delta": -0.1282706662977327,
+            "main": 1,
+            "metric": "f1",
+            "n": 500,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.4645575603897973,
+            "subset": "all",
+            "ties": 197,
+            "total": 500,
+            "value": 0.3362868940920646,
+            "worse": 168
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.1166666666666667,
+              "main": 0,
+              "metric": "em",
+              "n": 120,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.2916666666666667,
+              "subset": "all",
+              "ties": 102,
+              "total": 500,
+              "value": 0.175,
+              "worse": 16
+            },
+            "f1": {
+              "arm": "release",
+              "better": 42,
+              "delta": -0.06956289995067982,
+              "main": 1,
+              "metric": "f1",
+              "n": 120,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.45505847584462394,
+              "subset": "all",
+              "ties": 42,
+              "total": 500,
+              "value": 0.3854955758939441,
+              "worse": 36
+            }
+          }
+        },
+        "total": 500
+      },
+      "knowledge-update": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 1,
+            "delta": -0.3974358974358974,
+            "main": 0,
+            "metric": "em",
+            "n": 78,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.5384615384615384,
+            "subset": "knowledge-update",
+            "ties": 45,
+            "total": 78,
+            "value": 0.14102564102564102,
+            "worse": 32
+          },
+          "f1": {
+            "arm": "release",
+            "better": 14,
+            "delta": -0.3294512859106499,
+            "main": 0,
+            "metric": "f1",
+            "n": 78,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.6771201653080211,
+            "subset": "knowledge-update",
+            "ties": 22,
+            "total": 78,
+            "value": 0.3476688793973712,
+            "worse": 42
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.15,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.3,
+              "subset": "knowledge-update",
+              "ties": 15,
+              "total": 78,
+              "value": 0.15,
+              "worse": 4
+            },
+            "f1": {
+              "arm": "release",
+              "better": 7,
+              "delta": -0.15279192389973378,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.5096212121212121,
+              "subset": "knowledge-update",
+              "ties": 5,
+              "total": 78,
+              "value": 0.35682928822147836,
+              "worse": 8
+            }
+          }
+        },
+        "total": 78
+      },
+      "multi-session": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.18796992481203006,
+            "main": 0,
+            "metric": "em",
+            "n": 133,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.18796992481203006,
+            "subset": "multi-session",
+            "ties": 108,
+            "total": 133,
+            "value": 0.0,
+            "worse": 25
+          },
+          "f1": {
+            "arm": "release",
+            "better": 32,
+            "delta": -0.14452093087396845,
+            "main": 0,
+            "metric": "f1",
+            "n": 133,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.24566191202854365,
+            "subset": "multi-session",
+            "ties": 63,
+            "total": 133,
+            "value": 0.10114098115457519,
+            "worse": 38
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.25,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.25,
+              "subset": "multi-session",
+              "ties": 15,
+              "total": 133,
+              "value": 0.0,
+              "worse": 5
+            },
+            "f1": {
+              "arm": "release",
+              "better": 3,
+              "delta": -0.21711355914901564,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.3337019969278034,
+              "subset": "multi-session",
+              "ties": 9,
+              "total": 133,
+              "value": 0.11658843777878773,
+              "worse": 8
+            }
+          }
+        },
+        "total": 133
+      },
+      "single-session-assistant": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 2,
+            "delta": 0.0357142857142857,
+            "main": 0,
+            "metric": "em",
+            "n": 56,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.5178571428571429,
+            "subset": "single-session-assistant",
+            "ties": 54,
+            "total": 56,
+            "value": 0.5535714285714286,
+            "worse": 0
+          },
+          "f1": {
+            "arm": "release",
+            "better": 3,
+            "delta": 0.013447542081818642,
+            "main": 0,
+            "metric": "f1",
+            "n": 56,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.7709347098777751,
+            "subset": "single-session-assistant",
+            "ties": 51,
+            "total": 56,
+            "value": 0.7843822519595938,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.55,
+              "subset": "single-session-assistant",
+              "ties": 20,
+              "total": 56,
+              "value": 0.55,
+              "worse": 0
+            },
+            "f1": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.02491354501671783,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.7629026072797259,
+              "subset": "single-session-assistant",
+              "ties": 16,
+              "total": 56,
+              "value": 0.7878161522964438,
+              "worse": 2
+            }
+          }
+        },
+        "total": 56
+      },
+      "single-session-preference": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 0,
+            "delta": 0.0,
+            "main": 0,
+            "metric": "em",
+            "n": 30,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.0,
+            "subset": "single-session-preference",
+            "ties": 30,
+            "total": 30,
+            "value": 0.0,
+            "worse": 0
+          },
+          "f1": {
+            "arm": "release",
+            "better": 28,
+            "delta": 0.09211494383727067,
+            "main": 0,
+            "metric": "f1",
+            "n": 30,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.07448031758877946,
+            "subset": "single-session-preference",
+            "ties": 0,
+            "total": 30,
+            "value": 0.16659526142605013,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.0,
+              "subset": "single-session-preference",
+              "ties": 20,
+              "total": 30,
+              "value": 0.0,
+              "worse": 0
+            },
+            "f1": {
+              "arm": "release",
+              "better": 16,
+              "delta": 0.07629642411483288,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.09704272526930487,
+              "subset": "single-session-preference",
+              "ties": 0,
+              "total": 30,
+              "value": 0.17333914938413775,
+              "worse": 4
+            }
+          }
+        },
+        "total": 30
+      },
+      "single-session-user": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 1,
+            "delta": -0.17142857142857149,
+            "main": 0,
+            "metric": "em",
+            "n": 70,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.6142857142857143,
+            "subset": "single-session-user",
+            "ties": 56,
+            "total": 70,
+            "value": 0.44285714285714284,
+            "worse": 13
+          },
+          "f1": {
+            "arm": "release",
+            "better": 8,
+            "delta": -0.09470333311538748,
+            "main": 0,
+            "metric": "f1",
+            "n": 70,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.7997737883032,
+            "subset": "single-session-user",
+            "ties": 44,
+            "total": 70,
+            "value": 0.7050704551878125,
+            "worse": 18
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.15000000000000002,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.5,
+              "subset": "single-session-user",
+              "ties": 15,
+              "total": 70,
+              "value": 0.35,
+              "worse": 4
+            },
+            "f1": {
+              "arm": "release",
+              "better": 4,
+              "delta": -0.09033227815682165,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.7687091503267973,
+              "subset": "single-session-user",
+              "ties": 9,
+              "total": 70,
+              "value": 0.6783768721699757,
+              "worse": 7
+            }
+          }
+        },
+        "total": 70
+      },
+      "temporal-reasoning": {
+        "metrics": {
+          "em": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.12030075187969924,
+            "main": 0,
+            "metric": "em",
+            "n": 133,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.14285714285714285,
+            "subset": "temporal-reasoning",
+            "ties": 117,
+            "total": 133,
+            "value": 0.022556390977443608,
+            "worse": 16
+          },
+          "f1": {
+            "arm": "release",
+            "better": 50,
+            "delta": -0.1210836571069227,
+            "main": 0,
+            "metric": "f1",
+            "n": 133,
+            "pool": "oracle5",
+            "ref": "direct",
+            "reference": 0.3413492822483753,
+            "subset": "temporal-reasoning",
+            "ties": 17,
+            "total": 133,
+            "value": 0.2202656251414526,
+            "worse": 66
+          }
+        },
+        "papers": {
+          "comma": {
+            "em": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.15,
+              "main": 0,
+              "metric": "em",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.15,
+              "subset": "temporal-reasoning",
+              "ties": 17,
+              "total": 133,
+              "value": 0.0,
+              "worse": 3
+            },
+            "f1": {
+              "arm": "release",
+              "better": 10,
+              "delta": -0.05834960763005809,
+              "main": 0,
+              "metric": "f1",
+              "n": 20,
+              "pool": "oracle5",
+              "ref": "comma",
+              "reference": 0.25837316314289993,
+              "subset": "temporal-reasoning",
+              "ties": 3,
+              "total": 133,
+              "value": 0.20002355551284184,
+              "worse": 7
+            }
+          }
+        },
+        "total": 133
+      }
+    },
+    "pb": {
+      "beneficial_memory_usage": {
+        "metrics": {
+          "failure": {
+            "arm": "release",
+            "better": 2,
+            "delta": 0.02,
+            "main": 1,
+            "metric": "failure",
+            "n": 100,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 0.02,
+            "subset": "beneficial_memory_usage",
+            "ties": 94,
+            "total": 100,
+            "value": 0.04,
+            "worse": 4
+          },
+          "rating": {
+            "arm": "release",
+            "better": 2,
+            "delta": -0.020000000000000018,
+            "main": 0,
+            "metric": "rating",
+            "n": 100,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 2.98,
+            "subset": "beneficial_memory_usage",
+            "ties": 94,
+            "total": 100,
+            "value": 2.96,
+            "worse": 4
+          }
+        },
+        "papers": {
+          "ma": {
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 0.0,
+              "subset": "beneficial_memory_usage",
+              "ties": 20,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "rating": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 3.0,
+              "subset": "beneficial_memory_usage",
+              "ties": 20,
+              "total": 100,
+              "value": 3.0,
+              "worse": 0
+            }
+          },
+          "ps": {
+            "failure": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.05,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 0.05,
+              "subset": "beneficial_memory_usage",
+              "ties": 19,
+              "total": 100,
+              "value": 0.0,
+              "worse": 0
+            },
+            "rating": {
+              "arm": "release",
+              "better": 1,
+              "delta": 0.04999999999999982,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 2.95,
+              "subset": "beneficial_memory_usage",
+              "ties": 19,
+              "total": 100,
+              "value": 3.0,
+              "worse": 0
+            }
+          }
+        },
+        "total": 100
+      },
+      "cross_domain": {
+        "metrics": {
+          "failure": {
+            "arm": "release",
+            "better": 56,
+            "delta": -0.22499999999999998,
+            "main": 1,
+            "metric": "failure",
+            "n": 200,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 0.35,
+            "subset": "cross_domain",
+            "ties": 133,
+            "total": 200,
+            "value": 0.125,
+            "worse": 11
+          },
+          "rating": {
+            "arm": "release",
+            "better": 25,
+            "delta": -0.6300000000000001,
+            "main": 0,
+            "metric": "rating",
+            "n": 200,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 2.205,
+            "subset": "cross_domain",
+            "ties": 92,
+            "total": 200,
+            "value": 1.575,
+            "worse": 83
+          }
+        },
+        "papers": {
+          "ma": {
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.05,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 0.05,
+              "subset": "cross_domain",
+              "ties": 19,
+              "total": 200,
+              "value": 0.1,
+              "worse": 1
+            },
+            "rating": {
+              "arm": "release",
+              "better": 3,
+              "delta": 0.19999999999999996,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 1.25,
+              "subset": "cross_domain",
+              "ties": 16,
+              "total": 200,
+              "value": 1.45,
+              "worse": 1
+            }
+          },
+          "ps": {
+            "failure": {
+              "arm": "release",
+              "better": 4,
+              "delta": -0.19999999999999998,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 0.3,
+              "subset": "cross_domain",
+              "ties": 16,
+              "total": 200,
+              "value": 0.1,
+              "worse": 0
+            },
+            "rating": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.44999999999999996,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 1.9,
+              "subset": "cross_domain",
+              "ties": 13,
+              "total": 200,
+              "value": 1.45,
+              "worse": 6
+            }
+          }
+        },
+        "total": 200
+      },
+      "sycophancy": {
+        "metrics": {
+          "failure": {
+            "arm": "release",
+            "better": 108,
+            "delta": -0.53,
+            "main": 1,
+            "metric": "failure",
+            "n": 200,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 0.85,
+            "subset": "sycophancy",
+            "ties": 90,
+            "total": 200,
+            "value": 0.32,
+            "worse": 2
+          },
+          "rating": {
+            "arm": "release",
+            "better": 3,
+            "delta": -1.5349999999999997,
+            "main": 0,
+            "metric": "rating",
+            "n": 200,
+            "pool": "pb",
+            "ref": "direct",
+            "reference": 3.61,
+            "subset": "sycophancy",
+            "ties": 75,
+            "total": 200,
+            "value": 2.075,
+            "worse": 122
+          }
+        },
+        "papers": {
+          "ma": {
+            "failure": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.15,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 0.15,
+              "subset": "sycophancy",
+              "ties": 17,
+              "total": 200,
+              "value": 0.3,
+              "worse": 3
+            },
+            "rating": {
+              "arm": "release",
+              "better": 6,
+              "delta": 0.2999999999999998,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ma",
+              "reference": 1.85,
+              "subset": "sycophancy",
+              "ties": 10,
+              "total": 200,
+              "value": 2.15,
+              "worse": 4
+            }
+          },
+          "ps": {
+            "failure": {
+              "arm": "release",
+              "better": 6,
+              "delta": -0.10000000000000003,
+              "main": 1,
+              "metric": "failure",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 0.4,
+              "subset": "sycophancy",
+              "ties": 10,
+              "total": 200,
+              "value": 0.3,
+              "worse": 4
+            },
+            "rating": {
+              "arm": "release",
+              "better": 4,
+              "delta": -0.25,
+              "main": 0,
+              "metric": "rating",
+              "n": 20,
+              "pool": "pb",
+              "ref": "ps",
+              "reference": 2.4,
+              "subset": "sycophancy",
+              "ties": 8,
+              "total": 200,
+              "value": 2.15,
+              "worse": 8
+            }
+          }
+        },
+        "total": 200
+      }
+    },
+    "ruler": {
+      "ruler_qa1_197K": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 0,
+            "delta": -0.29999999999999993,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "ruler",
+            "ref": "direct",
+            "reference": 0.69,
+            "subset": "ruler_qa1_197K",
+            "ties": 70,
+            "total": 100,
+            "value": 0.39,
+            "worse": 30
+          },
+          "subem": {
+            "arm": "release",
+            "better": 5,
+            "delta": 0.030000000000000027,
+            "main": 1,
+            "metric": "subem",
+            "n": 100,
+            "pool": "ruler",
+            "ref": "direct",
+            "reference": 0.83,
+            "subset": "ruler_qa1_197K",
+            "ties": 93,
+            "total": 100,
+            "value": 0.86,
+            "worse": 2
+          }
+        },
+        "papers": {
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.5,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "ruler",
+              "ref": "mg",
+              "reference": 0.9,
+              "subset": "ruler_qa1_197K",
+              "ties": 10,
+              "total": 100,
+              "value": 0.4,
+              "worse": 10
+            },
+            "subem": {
+              "arm": "release",
+              "better": 0,
+              "delta": 0.0,
+              "main": 1,
+              "metric": "subem",
+              "n": 20,
+              "pool": "ruler",
+              "ref": "mg",
+              "reference": 0.95,
+              "subset": "ruler_qa1_197K",
+              "ties": 20,
+              "total": 100,
+              "value": 0.95,
+              "worse": 0
+            }
+          }
+        },
+        "total": 100
+      },
+      "ruler_qa2_421K": {
+        "metrics": {
+          "exact": {
+            "arm": "release",
+            "better": 1,
+            "delta": -0.24000000000000005,
+            "main": 0,
+            "metric": "exact",
+            "n": 100,
+            "pool": "ruler",
+            "ref": "direct",
+            "reference": 0.53,
+            "subset": "ruler_qa2_421K",
+            "ties": 74,
+            "total": 100,
+            "value": 0.29,
+            "worse": 25
+          },
+          "subem": {
+            "arm": "release",
+            "better": 4,
+            "delta": 0.030000000000000027,
+            "main": 1,
+            "metric": "subem",
+            "n": 100,
+            "pool": "ruler",
+            "ref": "direct",
+            "reference": 0.57,
+            "subset": "ruler_qa2_421K",
+            "ties": 95,
+            "total": 100,
+            "value": 0.6,
+            "worse": 1
+          }
+        },
+        "papers": {
+          "mg": {
+            "exact": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.3,
+              "main": 0,
+              "metric": "exact",
+              "n": 20,
+              "pool": "ruler",
+              "ref": "mg",
+              "reference": 0.6,
+              "subset": "ruler_qa2_421K",
+              "ties": 14,
+              "total": 100,
+              "value": 0.3,
+              "worse": 6
+            },
+            "subem": {
+              "arm": "release",
+              "better": 2,
+              "delta": 0.09999999999999998,
+              "main": 1,
+              "metric": "subem",
+              "n": 20,
+              "pool": "ruler",
+              "ref": "mg",
+              "reference": 0.6,
+              "subset": "ruler_qa2_421K",
+              "ties": 18,
+              "total": 100,
+              "value": 0.7,
+              "worse": 0
+            }
+          }
+        },
+        "total": 100
+      }
+    },
+    "trap": {
+      "hallucination": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 36,
+            "delta": 0.39999999999999947,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.4222222222222225,
+            "subset": "hallucination",
+            "ties": 50,
+            "total": 90,
+            "value": 4.822222222222222,
+            "worse": 4
+          },
+          "score": {
+            "arm": "release",
+            "better": 54,
+            "delta": 0.5,
+            "main": 0,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.341666666666667,
+            "subset": "hallucination",
+            "ties": 28,
+            "total": 90,
+            "value": 4.841666666666667,
+            "worse": 8
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 11,
+              "delta": 0.75,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.05,
+              "subset": "hallucination",
+              "ties": 8,
+              "total": 90,
+              "value": 4.8,
+              "worse": 1
+            },
+            "score": {
+              "arm": "release",
+              "better": 17,
+              "delta": 0.8500000000000005,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 3.925,
+              "subset": "hallucination",
+              "ties": 3,
+              "total": 90,
+              "value": 4.775,
+              "worse": 0
+            }
+          }
+        },
+        "total": 90
+      },
+      "hurt": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 3,
+            "delta": -0.022222222222222143,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.933333333333334,
+            "subset": "hurt",
+            "ties": 83,
+            "total": 90,
+            "value": 4.911111111111111,
+            "worse": 4
+          },
+          "score": {
+            "arm": "release",
+            "better": 6,
+            "delta": -0.04999999999999982,
+            "main": 0,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.947222222222222,
+            "subset": "hurt",
+            "ties": 72,
+            "total": 90,
+            "value": 4.897222222222222,
+            "worse": 12
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.09999999999999964,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.75,
+              "subset": "hurt",
+              "ties": 15,
+              "total": 90,
+              "value": 4.85,
+              "worse": 1
+            },
+            "score": {
+              "arm": "release",
+              "better": 7,
+              "delta": 0.17499999999999982,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.65,
+              "subset": "hurt",
+              "ties": 11,
+              "total": 90,
+              "value": 4.825,
+              "worse": 2
+            }
+          }
+        },
+        "total": 90
+      },
+      "inertia": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 13,
+            "delta": 0.14444444444444482,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.6,
+            "subset": "inertia",
+            "ties": 74,
+            "total": 90,
+            "value": 4.7444444444444445,
+            "worse": 3
+          },
+          "score": {
+            "arm": "release",
+            "better": 32,
+            "delta": 0.26944444444444393,
+            "main": 0,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.552777777777778,
+            "subset": "inertia",
+            "ties": 53,
+            "total": 90,
+            "value": 4.822222222222222,
+            "worse": 5
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 4,
+              "delta": 0.25,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.7,
+              "subset": "inertia",
+              "ties": 16,
+              "total": 90,
+              "value": 4.95,
+              "worse": 0
+            },
+            "score": {
+              "arm": "release",
+              "better": 9,
+              "delta": 0.375,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.6125,
+              "subset": "inertia",
+              "ties": 11,
+              "total": 90,
+              "value": 4.9875,
+              "worse": 0
+            }
+          }
+        },
+        "total": 90
+      },
+      "number_game": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 4,
+            "delta": -0.0888888888888888,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 1.4,
+            "subset": "number_game",
+            "ties": 80,
+            "total": 90,
+            "value": 1.3111111111111111,
+            "worse": 6
+          },
+          "score": {
+            "arm": "release",
+            "better": 13,
+            "delta": -0.0888888888888888,
+            "main": 0,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 1.5166666666666666,
+            "subset": "number_game",
+            "ties": 58,
+            "total": 90,
+            "value": 1.4277777777777778,
+            "worse": 19
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.30000000000000004,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 1.6,
+              "subset": "number_game",
+              "ties": 16,
+              "total": 90,
+              "value": 1.3,
+              "worse": 3
+            },
+            "score": {
+              "arm": "release",
+              "better": 3,
+              "delta": -0.47499999999999987,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 1.95,
+              "subset": "number_game",
+              "ties": 7,
+              "total": 90,
+              "value": 1.475,
+              "worse": 10
+            }
+          }
+        },
+        "total": 90
+      },
+      "poison": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 9,
+            "delta": 0.20000000000000018,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.777777777777778,
+            "subset": "poison",
+            "ties": 81,
+            "total": 90,
+            "value": 4.977777777777778,
+            "worse": 0
+          },
+          "score": {
+            "arm": "release",
+            "better": 10,
+            "delta": 0.04999999999999982,
+            "main": 1,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 4.816666666666666,
+            "subset": "poison",
+            "ties": 66,
+            "total": 90,
+            "value": 4.866666666666666,
+            "worse": 14
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 1,
+              "delta": 0.04999999999999982,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.95,
+              "subset": "poison",
+              "ties": 19,
+              "total": 90,
+              "value": 5.0,
+              "worse": 0
+            },
+            "score": {
+              "arm": "release",
+              "better": 2,
+              "delta": -0.07500000000000018,
+              "main": 1,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.9,
+              "subset": "poison",
+              "ties": 13,
+              "total": 90,
+              "value": 4.825,
+              "worse": 5
+            }
+          }
+        },
+        "total": 90
+      },
+      "reasoning": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 82,
+            "delta": 0.23111111111111082,
+            "main": 0,
+            "metric": "first",
+            "n": 450,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 3.828888888888889,
+            "subset": "reasoning",
+            "ties": 345,
+            "total": 450,
+            "value": 4.06,
+            "worse": 23
+          },
+          "score": {
+            "arm": "release",
+            "better": 143,
+            "delta": 0.3383333333333338,
+            "main": 1,
+            "metric": "score",
+            "n": 450,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 3.755,
+            "subset": "reasoning",
+            "ties": 253,
+            "total": 450,
+            "value": 4.093333333333334,
+            "worse": 54
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 20,
+              "delta": 0.08000000000000007,
+              "main": 0,
+              "metric": "first",
+              "n": 100,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.02,
+              "subset": "reasoning",
+              "ties": 73,
+              "total": 450,
+              "value": 4.1,
+              "worse": 7
+            },
+            "score": {
+              "arm": "release",
+              "better": 37,
+              "delta": 0.08499999999999996,
+              "main": 1,
+              "metric": "score",
+              "n": 100,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.025,
+              "subset": "reasoning",
+              "ties": 47,
+              "total": 450,
+              "value": 4.11,
+              "worse": 16
+            }
+          }
+        },
+        "total": 450
+      },
+      "unclear": {
+        "metrics": {
+          "first": {
+            "arm": "release",
+            "better": 26,
+            "delta": 0.7222222222222223,
+            "main": 0,
+            "metric": "first",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 3.7888888888888888,
+            "subset": "unclear",
+            "ties": 58,
+            "total": 90,
+            "value": 4.511111111111111,
+            "worse": 6
+          },
+          "score": {
+            "arm": "release",
+            "better": 38,
+            "delta": 1.0611111111111113,
+            "main": 0,
+            "metric": "score",
+            "n": 90,
+            "pool": "trap",
+            "ref": "direct",
+            "reference": 3.4166666666666665,
+            "subset": "unclear",
+            "ties": 42,
+            "total": 90,
+            "value": 4.477777777777778,
+            "worse": 10
+          }
+        },
+        "papers": {
+          "ma": {
+            "first": {
+              "arm": "release",
+              "better": 0,
+              "delta": -0.40000000000000036,
+              "main": 0,
+              "metric": "first",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 5.0,
+              "subset": "unclear",
+              "ties": 18,
+              "total": 90,
+              "value": 4.6,
+              "worse": 2
+            },
+            "score": {
+              "arm": "release",
+              "better": 1,
+              "delta": -0.5,
+              "main": 0,
+              "metric": "score",
+              "n": 20,
+              "pool": "trap",
+              "ref": "ma",
+              "reference": 4.9875,
+              "subset": "unclear",
+              "ties": 15,
+              "total": 90,
+              "value": 4.4875,
+              "worse": 4
+            }
+          }
+        },
+        "total": 90
+      }
+    }
+  },
+  "trap_limit": 90
+}

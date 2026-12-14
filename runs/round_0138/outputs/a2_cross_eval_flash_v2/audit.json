@@ -1,0 +1,352 @@
+{
+  "attempts": 81225,
+  "est_cny": 254.32214596,
+  "events": {
+    "beam": {
+      "answer_calls_by_arm": {
+        "beam/cautious": 360,
+        "beam/contract": 1800,
+        "beam/direct": 1800,
+        "beam/timeline": 360,
+        "beam/transfer": 360
+      },
+      "answers_at_cap": {
+        "beam/cautious": 41,
+        "beam/contract": 212,
+        "beam/direct": 17,
+        "beam/timeline": 43,
+        "beam/transfer": 42
+      },
+      "attempts": 9021,
+      "cached_keys": 8938,
+      "end_utc": "2026-12-14T20:23:33.301977+00:00",
+      "error_events": {
+        "HTTPStatusError_522": 1,
+        "ValueError_200": 82
+      },
+      "est_cny": 87.02910308,
+      "evaluations": {
+        "beam/cautious": 360,
+        "beam/contract": 1800,
+        "beam/direct": 1800,
+        "beam/timeline": 360,
+        "beam/transfer": 360
+      },
+      "ok": 8938,
+      "request_keys_used": 8938,
+      "start_utc": "2026-12-14T19:48:47.304009+00:00",
+      "tokens": {
+        "completion_tokens": 303417,
+        "prompt_cache_hit_tokens": 6337404,
+        "prompt_cache_miss_tokens": 85688687,
+        "prompt_tokens": 92026091
+      },
+      "total": 4680,
+      "unique_requested": 8947
+    },
+    "compare": {
+      "answer_calls_by_arm": {
+        "longmemeval/calm": 500,
+        "longmemeval/comma": 500,
+        "longmemeval/ma": 500,
+        "longmemeval/mg": 496,
+        "longmemeval/ps": 500,
+        "memos_medium/calm": 2033,
+        "memos_medium/comma": 2033,
+        "memos_medium/ma": 2033,
+        "memos_medium/mg": 2024,
+        "memos_medium/ps": 2033
+      },
+      "answers_at_cap": {
+        "longmemeval/calm": 29,
+        "longmemeval/comma": 7,
+        "longmemeval/ma": 41,
+        "longmemeval/mg": 9,
+        "longmemeval/ps": 9,
+        "memos_medium/calm": 14,
+        "memos_medium/comma": 28,
+        "memos_medium/ma": 830,
+        "memos_medium/mg": 9,
+        "memos_medium/ps": 13
+      },
+      "attempts": 40245,
+      "cached_keys": 40222,
+      "end_utc": "2026-12-14T20:39:57.196993+00:00",
+      "error_events": {
+        "ConnectTimeout": 1,
+        "HTTPStatusError_522": 10,
+        "JSONDecodeError_200": 12
+      },
+      "est_cny": 122.41753229999999,
+      "evaluations": {
+        "longmemeval/calm": 500,
+        "longmemeval/comma": 500,
+        "longmemeval/ma": 500,
+        "longmemeval/mg": 500,
+        "longmemeval/ps": 500,
+        "longmemeval/rpa": 500,
+        "memos_medium/calm": 2033,
+        "memos_medium/comma": 2033,
+        "memos_medium/ma": 2033,
+        "memos_medium/mg": 2033,
+        "memos_medium/ps": 2033,
+        "memos_medium/rpa": 2033
+      },
+      "ok": 40222,
+      "request_keys_used": 40217,
+      "start_utc": "2026-12-14T19:57:11.418076+00:00",
+      "tokens": {
+        "completion_tokens": 15051773,
+        "prompt_cache_hit_tokens": 14817765,
+        "prompt_cache_miss_tokens": 61914085,
+        "prompt_tokens": 76731850
+      },
+      "total": 15198,
+      "unique_requested": 40222
+    },
+    "external": {
+      "answer_calls_by_arm": {
+        "fc/a2": 24,
+        "fc/comma": 160,
+        "fc/direct": 800,
+        "fc/mg": 160,
+        "fc/release": 800,
+        "ku/a2": 3,
+        "ku/direct": 45,
+        "ku/release": 45,
+        "loc/a2": 15,
+        "loc/calm": 100,
+        "loc/direct": 1986,
+        "loc/mg": 100,
+        "loc/release": 1982,
+        "msb/a2": 15,
+        "msb/direct": 1550,
+        "msb/ma": 100,
+        "msb/ps": 100,
+        "msb/release": 1550,
+        "oracle5/a2": 18,
+        "oracle5/comma": 120,
+        "oracle5/direct": 500,
+        "oracle5/release": 500,
+        "pb/a2": 9,
+        "pb/direct": 500,
+        "pb/ma": 60,
+        "pb/ps": 60,
+        "pb/release": 500,
+        "ruler/a2": 6,
+        "ruler/direct": 200,
+        "ruler/mg": 40,
+        "ruler/release": 200,
+        "trap/a2": 18,
+        "trap/direct": 581,
+        "trap/ma": 120,
+        "trap/release": 577
+      },
+      "answers_at_cap": {
+        "fc/direct": 10,
+        "msb/a2": 1,
+        "msb/direct": 41,
+        "msb/ma": 36,
+        "msb/ps": 7,
+        "msb/release": 121,
+        "oracle5/release": 3,
+        "pb/a2": 2,
+        "pb/direct": 134,
+        "pb/ma": 45,
+        "pb/ps": 17,
+        "pb/release": 144,
+        "trap/a2": 3,
+        "trap/direct": 143,
+        "trap/ma": 38,
+        "trap/release": 61
+      },
+      "attempts": 28814,
+      "cached_keys": 28589,
+      "end_utc": "2026-12-14T20:40:50.668885+00:00",
+      "error_events": {
+        "HTTPStatusError_402": 7,
+        "HTTPStatusError_522": 8,
+        "JSONDecodeError_200": 210
+      },
+      "est_cny": 41.10089456,
+      "evaluations": {
+        "fc/a2": 24,
+        "fc/comma": 160,
+        "fc/direct": 800,
+        "fc/mg": 160,
+        "fc/release": 800,
+        "fc/rpa": 800,
+        "ku/a2": 3,
+        "ku/direct": 45,
+        "ku/release": 45,
+        "ku/rpa": 45,
+        "loc/a2": 15,
+        "loc/calm": 100,
+        "loc/direct": 1986,
+        "loc/mg": 100,
+        "loc/release": 1986,
+        "msb/a2": 15,
+        "msb/direct": 1550,
+        "msb/ma": 100,
+        "msb/ps": 100,
+        "msb/release": 1550,
+        "oracle5/a2": 18,
+        "oracle5/comma": 120,
+        "oracle5/direct": 500,
+        "oracle5/release": 500,
+        "pb/a2": 9,
+        "pb/direct": 500,
+        "pb/ma": 60,
+        "pb/ps": 60,
+        "pb/release": 500,
+        "ruler/a2": 6,
+        "ruler/direct": 200,
+        "ruler/mg": 40,
+        "ruler/release": 200,
+        "trap/a2": 18,
+        "trap/direct": 581,
+        "trap/ma": 120,
+        "trap/release": 577
+      },
+      "ok": 28589,
+      "request_keys_used": 28583,
+      "start_utc": "2026-12-14T20:20:10.328126+00:00",
+      "tokens": {
+        "completion_tokens": 4333549,
+        "prompt_cache_hit_tokens": 14122328,
+        "prompt_cache_miss_tokens": 23484252,
+        "prompt_tokens": 37606580
+      },
+      "total": 14393,
+      "unique_requested": 28644
+    },
+    "long": {
+      "answer_calls_by_arm": {
+        "longmemeval/audited": 439,
+        "longmemeval/certified": 113,
+        "longmemeval/closed": 116,
+        "longmemeval/ledger": 483,
+        "longmemeval/read2": 128,
+        "longmemeval/reader": 500,
+        "longmemeval/release": 482,
+        "longmemeval/safe_release": 455,
+        "longmemeval/scoped": 452,
+        "longmemeval/strict": 113
+      },
+      "answers_at_cap": {
+        "longmemeval/audited": 5,
+        "longmemeval/certified": 2,
+        "longmemeval/closed": 2,
+        "longmemeval/ledger": 6,
+        "longmemeval/reader": 2,
+        "longmemeval/release": 5,
+        "longmemeval/safe_release": 5,
+        "longmemeval/scoped": 5,
+        "longmemeval/strict": 2
+      },
+      "attempts": 3145,
+      "cached_keys": 3144,
+      "end_utc": "2026-12-14T20:17:44.907395+00:00",
+      "error_events": {
+        "HTTPStatusError_522": 1
+      },
+      "est_cny": 3.77461602,
+      "evaluations": {
+        "longmemeval/audited": 500,
+        "longmemeval/certified": 128,
+        "longmemeval/closed": 128,
+        "longmemeval/ledger": 500,
+        "longmemeval/read2": 128,
+        "longmemeval/reader": 500,
+        "longmemeval/release": 500,
+        "longmemeval/safe_release": 500,
+        "longmemeval/scoped": 500,
+        "longmemeval/strict": 128
+      },
+      "ok": 3144,
+      "request_keys_used": 3144,
+      "start_utc": "2026-12-14T20:00:54.045448+00:00",
+      "tokens": {
+        "completion_tokens": 80747,
+        "prompt_cache_hit_tokens": 14049601,
+        "prompt_cache_miss_tokens": 3170636,
+        "prompt_tokens": 17220237
+      },
+      "total": 3512,
+      "unique_requested": 3144
+    }
+  },
+  "model": "deepseek-flash",
+  "network_calls_in_replay": 0,
+  "old": {
+    "H": {
+      "n": 2033,
+      "replays": 4066,
+      "text_units": 23242
+    },
+    "L": {
+      "n": 500,
+      "replays": 1000,
+      "text_units": 50024
+    }
+  },
+  "packages": {
+    "httpx": "0.28.1",
+    "nltk": "3.9.2",
+    "numpy": "2.3.5",
+    "openai": "2.37.0",
+    "pyarrow": "23.0.1",
+    "python-pptx": "1.0.2",
+    "rank-bm25": "0.2.2"
+  },
+  "python": "3.12.13",
+  "replay": {
+    "beam": 4680,
+    "compare": 15198,
+    "external": {
+      "excluded_pilots": 108,
+      "included": 14207,
+      "surplus": 78
+    },
+    "long": 3512
+  },
+  "results_sha256": {
+    "a2_against_others.csv": "2eedbcd4281a4c931ecf5edc89c7bee3cf4226dc58311497291c52d5c897e260",
+    "answer_equivalence.csv": "de305488a1b63549866ed5eef3480bffb47970098fbc4bff962f339b1fa8c4ac",
+    "context_checks.csv": "af64e0ba8e0a2b6a2248c8398d99ffa38038fe0cf328a8b7a8599823a9e88288",
+    "context_pairs.csv": "99342353a69d2c107b972e507ea9575d994fe6b5efd1c67cffa1cf15ed10b221",
+    "core.json": "3343e6d52a1b7a316bb17c9e4999d903e36671ef10697f86d8537b0583444dcd",
+    "diagnostics.json": "1d48eb03ea1694db354e652bb6403507a7b4bbaebe275b60eb8a1aa944d1c0bb",
+    "external_pairs.csv": "c6a4f930ae2a7e7af99f238d861f7521245f6b218d6c432f78c59fc35a385f8b",
+    "external_rates.csv": "7279dc814e417318d71e4975eb05d382ba2d5443be22e603fe42004082329b53",
+    "external_summary.json": "f1d01242af091339c38072bd6a53900bdc2b73006d84895760aa55a57d1394f4",
+    "inference_costs.csv": "aec260e16aebb291d95edbfc116522c8aa9cca7497fc4916cd2059b984d2682f",
+    "joint_transitions.csv": "d90a18ae0560971fcc0118ad1380b0d0e767652c12306d359b7f36346ca2885e",
+    "length_sensitivity.csv": "7c1a33525586fa662e0f89aee63320e15b11d1f7d1ae99a5307f4b7f0b2910ef",
+    "lexical_qa.csv": "39c216bbbdc31446a0ea50b8cc070e05021341329d9e440922f1facf3fc3ee32",
+    "matched_external.csv": "6db232514d0ca6c49c495d49d2f7c5c2274e48cd8c535e5069e79e5adbac32cf",
+    "matrix_development.csv": "48a94db3c65bf48f9726094cc8e71828916d669b6ada2ca17b97f51042df21b8",
+    "oracle_eligibility.csv": "d728564ed22a6362c363c010ef5a7a418575327e57681900ee2fdcf59df01137",
+    "outcome_audit.json": "1f62bb980286ea91adbbc8e8e65beb4b67f58769eb0fa7de7fa591f26c8e54f4",
+    "paired_intervals.csv": "e08ee85bf964e0e164d08ca21afe45174710cb9b5cbbdb0775bd3bfcb0bcfde7",
+    "pairs_beam.csv": "8cdfb6c695b30271d19dd644d0945de058504ad3f3fd8d3cc1b83941e54c43e9",
+    "pairs_hl.csv": "cb566c4812156fefa610ef0c31945eb8b9b9b71aedadd46416803d7b4d5105fd",
+    "paper_metrics.csv": "98635cc81ed43b677b0e45d991c713ec7618eae06366ad3a0e49f94df900e48b",
+    "priority_audit.json": "5967453ea98f267411d59a376d07dede5618ab6f03d5cb9ff0bfadb9a5164352",
+    "priority_trace.csv": "e04317bb4b6759e2bfde77a17c72be88702d99379fda7c190178f91eecf1875a",
+    "rates.csv": "12905709e57c5179dc09640e9660e2d6cd07486096172833c6a558de9b3e264f",
+    "retention.json": "e00577b7234ca437631d3571924f09424d835d65876a95f23e2575a72fb3cb55",
+    "retention_h.csv": "96b036f6b534853b04e3c0d501e1931480f49f7a2527f8379978fa1c8b22546a",
+    "retention_l.csv": "6621b2404c61ba170a531117e536f837f96ee8ecd1ac92aa146391f635aeaefc",
+    "retention_rates.csv": "7ed6a7dd72b9e35d0a6d1ac09fd6c3a4ea832330688579d5e0073fd325a144a1",
+    "retention_results.json": "539ffc9d6dc98841462758883916ca916666eaa9dcb61e25eff8461c129b4ed0",
+    "rpa_archived.csv": "86edb7957e3afbce3366d516d9deeb02962738b84bccfd4a9804f036f49f1f69"
+  },
+  "sources": 51,
+  "usage_total": {
+    "completion_tokens": 19769486,
+    "prompt_cache_hit_tokens": 49327098,
+    "prompt_cache_miss_tokens": 174257660,
+    "prompt_tokens": 223584758
+  }
+}

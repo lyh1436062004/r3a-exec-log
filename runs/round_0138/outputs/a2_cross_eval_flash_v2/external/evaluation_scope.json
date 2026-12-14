@@ -1,0 +1,5 @@
+{
+  "per": {},
+  "reason": "Six equal SHA-256 prefixes completed before native HTTP 402. The remaining expansion is excluded from the main comparison. All preselected paired paper samples completed.",
+  "trap_limit": 90
+}

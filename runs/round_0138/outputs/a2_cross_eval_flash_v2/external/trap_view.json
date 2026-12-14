@@ -1,0 +1,15 @@
+{
+  "evidence_sha256": "ff3e0047b6f53603460716469628215a388b2470a9c0ce364f287f84e2b05f2e",
+  "gold_sha256": "b5b661c55ddfb5e4282be995253fae9f13cd4461ea845ff0c4ada4102e2e6f22",
+  "input_characters": 4613637,
+  "max_len": 20394,
+  "n": 1050,
+  "subsets": {
+    "hallucination": 150,
+    "hurt": 150,
+    "inertia": 150,
+    "number_game": 200,
+    "poison": 200,
+    "unclear": 200
+  }
+}

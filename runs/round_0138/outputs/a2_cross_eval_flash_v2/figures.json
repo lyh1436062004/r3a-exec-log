@@ -1,0 +1,53 @@
+{
+  "deliverables": {
+    "A2_route.pptx": {
+      "destination_name": "图2_A2检索后文本记忆准入_20261215.pptx",
+      "pages": [
+        {
+          "objects": 89,
+          "text_boxes": 49
+        }
+      ],
+      "sha256": "b758feb6b9da4f4196459c38bfe122453b34c43c7d460e6fb31e7ca480573595"
+    },
+    "A2_technical-1.png": {
+      "destination_name": "图2_A2检索后文本记忆准入_20261215.png",
+      "sha256": "6c46e3d736c64dd6287a173dfe8b80bb943bf10667930167cb895675be5baa92"
+    },
+    "A2_technical.pdf": {
+      "destination_name": "A2_技术路线与实验结果_20261215.pdf",
+      "sha256": "608a30d8ba8e3491ef692c96e48b4fdef5000f42e1c3a715826ac1d5f44cc81e"
+    },
+    "A2_technical.pptx": {
+      "destination_name": "A2_技术路线与实验结果_20261215.pptx",
+      "pages": [
+        {
+          "objects": 89,
+          "text_boxes": 49
+        },
+        {
+          "objects": 149,
+          "text_boxes": 78
+        },
+        {
+          "objects": 71,
+          "text_boxes": 48
+        },
+        {
+          "objects": 176,
+          "text_boxes": 90
+        },
+        {
+          "objects": 213,
+          "text_boxes": 107
+        },
+        {
+          "objects": 289,
+          "text_boxes": 142
+        }
+      ],
+      "sha256": "92077cd2bb896a8b3028d21958c3c64c9242cbc1e5b4225760b542821f02252d"
+    }
+  },
+  "source_sha256": "d91dd45525b8135b526aed641457e3291c8046a89c3db2afb66a864238af6fc1"
+}

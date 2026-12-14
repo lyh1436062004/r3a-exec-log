@@ -1,0 +1,14 @@
+# Direct package versions in the Windows o1 environment, Python 3.12.13.
+# Original project dependencies and local benchmark caches are not part of this list.
+httpx==0.28.1
+openai==2.37.0
+numpy==2.3.5
+tokenizers==0.22.2
+pyarrow==23.0.1
+requests==2.32.5
+rank-bm25==0.2.2
+nltk==3.9.2
+python-pptx==1.0.2
+markdown-it-py==4.0.0
+playwright==1.51.0
+PyMuPDF==1.28.0

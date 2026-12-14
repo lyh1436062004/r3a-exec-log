@@ -1,0 +1,6 @@
+pool,subset,n,alias_n,eligible_conflicts,both_raw,both_a2,both_mg,raw_hit,a2_hit,mg_hit,mg_refused
+fc,all,160,160,234,134,115,0,94,91,51,0
+loc,all,100,80,6,1,1,0,23,19,15,0
+ruler,all,40,40,0,0,0,0,32,32,32,0
+L,all,500,470,106,74,67,0,242,220,157,4
+L,first50,50,50,2,1,0,0,44,44,44,0

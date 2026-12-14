@@ -1,0 +1,10 @@
+{
+  "evidence_sha256": "54614771d5ad9df482f8e8f59612a6cea338324ea18239823a13b7a750427a16",
+  "gold_sha256": "3a0aaebf2ec45c45771597ed34189f7a0d3b6131e0c731b7e383779e384bad6c",
+  "input_characters": 166124,
+  "max_len": 4965,
+  "n": 45,
+  "subsets": {
+    "knowledge-update": 45
+  }
+}

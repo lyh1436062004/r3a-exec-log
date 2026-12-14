@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A2 记忆准入 · 2026 年 12 月 15 日实验对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d3c;--mute:#516871;--green:#0a705d;--accent:#105b7b;--outline:#d7e3e2;--paper:#f3f7f6;--blue:#235e88;--red:#b9482f;--ok:#168276;--warn:#c9523c;--om:#a2b2b9;--soft:#e6f4ef}
+body{font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);margin:0;font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:var(--accent)}a:hover{text-decoration:underline}a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #db971b;outline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}
+.shell{width:min(1280px,94%);margin:auto}
+header{background:#113346;color:#f6fbfc;padding:25px 0 20px;border-top:5px solid #28977f}
+.banner,.row,.nav,.filter,.inline{display:flex;align-items:center;gap:15px}
+.banner,.row{justify-content:space-between;flex-wrap:wrap}
+.kicker{color:#abdbd2;letter-spacing:1.2px;font-size:13px}
+header h1{font-size:clamp(23px,2.3vw,32px);letter-spacing:1.1px;margin:6px 0 0;line-height:1.35}
+header a{color:#f2ffff;font-size:14px;border:1px solid #6c95a4;padding:7px 16px;border-radius:6px;background:#1b465a}
+header a:first-child{color:#143848;background:#e6fff5;border-color:#e6fff5;font-weight:700}
+nav{border-bottom:1px solid var(--outline);background:white;position:sticky;top:0;z-index:5}
+.nav{overflow-x:auto;gap:28px}
+nav button{font-weight:600;white-space:nowrap;padding:14px 1px 10px;border-bottom:3px solid transparent;font-size:15px}
+nav button[aria-current="page"]{color:var(--green);border-color:var(--green)}
+main{padding:22px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card,.box,article{background:white;border:1px solid var(--outline);border-radius:12px}
+.card{padding:17px 21px 15px;text-align:left;position:relative;border-bottom-width:3px;transition:background-color .15s}
+.card[aria-pressed="true"]{border-color:#10806d;background:#f4fffb;box-shadow:0 0 0 1px #10806d}
+.card:hover{border-color:#298473}
+.card small,.sub,.cap{color:var(--mute);font-size:14px}
+.card .row{gap:5px}
+.card strong{font-size:17px}
+.card b{font-size:clamp(29px,3vw,41px);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-weight:700;color:var(--green)}
+.card .n{font-size:14px;font-weight:600;color:var(--accent)}
+.card .n{border-left:1px solid #bfdbd7;padding-left:13px}
+.cap{display:block;border-top:1px solid #dde9e7;padding-top:9px}
+h2,h3,h4{line-height:1.5;margin:0}h2{font-size:21px}h3{font-size:17px}
+.intro{margin:0 0 13px;align-items:flex-end}
+.box{padding:20px 23px;margin-top:19px}
+.filter{gap:15px;flex-wrap:wrap}
+label{font-size:14px;color:var(--mute)}
+select{background:#fff;border-radius:6px;border:1px solid #b6caca;padding:5px 22px 5px 9px;font-weight:600;max-width:100%;color:var(--ink)}
+.detail{margin-top:15px;font-size:15px;background:var(--soft);color:#184b44;line-height:1.75;padding:10px 14px;border-left:4px solid var(--green)}
+.detail b{color:#085c4f}
+.scroll{overflow:auto;width:100%;border:1px solid var(--outline);border-radius:8px;margin:13px 0}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid #e6efed}
+th{font-weight:600;font-size:14px;background:#eaf2f2;color:#315865}
+td:first-child,th:first-child{text-align:left}
+tr:nth-child(even){background:#f8fbfa}tbody tr:last-child td{border-bottom:0}
+tr.chosen{font-weight:700;color:#075e50;background:#e1f4ed}
+#mainTable td,#mainTable th{padding:7px 12px}
+.bar{width:100%;display:flex;height:13px;border-radius:3px;background:#dae6ea;overflow:hidden;min-width:130px}
+.barcell{width:26%}.bar i{display:block}.ok{background:var(--ok)}.warn{background:var(--warn)}.om{background:var(--om)}
+.legend{color:var(--mute);display:flex;gap:16px;align-items:center;font-size:13px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--ok);border-radius:2px}
+.legend span:nth-child(2)::before{background:var(--warn)}.legend span:nth-child(3)::before{background:var(--om)}
+.loss{color:var(--red)}.gain{color:var(--green);font-weight:600}
+.weigh input{width:min(47vw,290px);accent-color:var(--green);vertical-align:middle;margin:0 8px}.weigh output{font-weight:700;color:var(--green);display:inline-block;min-width:3em}
+.weigh .bar{background:#e5edee;min-width:110px}.costs{width:38%}.weightnote{background:#f0f5fa;border-left-color:#235e88;color:#234d69}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px}
+.grid>div{min-width:0}
+#flow td{font-size:18px}
+#flow .alert{background:#fff2ef;color:#963b2d}
+#flow .positive{background:var(--soft);color:#0d6a58}
+#flow tr td:first-child{font-size:14px;color:#4e6972}
+.help{font-size:14px;padding:0;margin:10px 0 0;line-height:1.9;color:var(--mute)}
+.help strong{color:#124659}
+#transferPanel tbody td:nth-child(-n+3),#transferPanel thead th:nth-child(-n+3){text-align:left}
+#transferPanel h2{margin-bottom:5px}
+article{max-width:1220px;margin:auto;padding:33px clamp(16px,4vw,60px);line-height:1.85}
+article h1{margin:0 0 7px;font-size:27px;letter-spacing:.5px;line-height:1.55}
+article h2{color:#124760;font-size:22px;margin-top:36px;border-top:1px solid var(--outline);padding-top:23px}
+article h3{font-size:18px;margin-top:28px;color:var(--green)}
+article p,article li{font-size:15.5px}
+article a{text-decoration:underline;text-decoration-color:#a3bfb9;text-underline-offset:3px}
+article p strong{color:#006655}
+article th,article td{font-size:14px;white-space:normal;min-width:76px;line-height:1.6;vertical-align:top}
+article td:nth-child(n+2),article th:nth-child(n+2){text-align:left}
+article td:first-child{min-width:115px}
+article tr:hover,#bodyExt tr:hover,#mainTable tr:hover{background:#e9f4f7}
+article code{font-size:.98em;color:#10445b}
+footer{font-size:13px;color:var(--mute);padding:0 0 25px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.cards{gap:10px}.card{padding:12px}.card strong{font-size:15px}.card .n{font-size:12px;border:0;padding-left:0}.box{padding:15px}.inline{flex-wrap:wrap;gap:9px}.nav{gap:17px}}
+@media(max-width:700px){.cards{display:flex;flex-direction:column;gap:10px}.card{display:grid;grid-template-columns:1.2fr 1fr;gap:6px;align-items:center}.card .row{display:block}.card strong,.card small{display:block}.card .row:nth-child(2){text-align:right}.card b{line-height:1.1;font-size:26px}.card .n{display:block}.card .cap{grid-column:1/-1;font-size:12px;padding-top:5px}.sub{font-size:13px}header a{font-size:13px;padding:6px 10px}.intro{gap:5px}.nav{gap:15px}.filter{gap:9px}nav button{font-size:14px}select{font-size:14px;max-width:100%}#scope{max-width:245px}.box{margin-top:12px}article h1{font-size:21px}article h2{font-size:19px}}
+@media print{
+@page{size:A4 landscape;margin:12mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:white;font-size:12px}.shell{width:100%}header,nav,footer{display:none}.scroll{overflow:visible;border:0}
+main,article,.box{padding:0;border:0;margin:0}article h1{font-size:20px}article h2{font-size:16px}article h3{font-size:14px}article p,article li{font-size:12px;line-height:1.6}
+article td,article th,td,th{font-size:11px!important;line-height:1.35;padding:5px!important;min-width:0!important;white-space:normal!important}
+h1,h2,h3,thead{break-after:avoid}tr,li,p{break-inside:avoid}thead{display:table-header-group}
+.card b{font-size:23px}.card{padding:6px}.box{margin-top:11px}.detail,.help,.sub,.cap{font-size:11px}a{color:inherit;text-decoration:none}
+}
+</style></head>
+<body>
+<header><div class="shell banner">
+<div><div class="kicker">2026 年 12 月 15 日　/　检索结果固定　/　DeepSeek Flash</div><h1>A2 检索后记忆准入实验</h1></div>
+<div class="inline"><a href="A2_route.pptx">可编辑技术图</a><a href="A2_technical.pptx">六页汇报</a><a href="A2_full.pdf">总报告 PDF</a></div>
+</div></header>
+<nav aria-label="报告章节"><div class="shell nav">
+<button data-page="overview">主实验</button><button data-page="transfer">论文数据集</button>
+<button data-page="detail">主实验详表</button><button data-page="protocol">外部对照与出处</button>
+</div></nav>
+<main class="shell">
+<section id="overview" hidden>
+<div class="row intro"><h2>相对直答，幻觉减少了多少</h2><span class="sub">点选数据集可查看同题比较与答案变化</span></div>
+<div id="cards" class="cards"></div>
+<div class="box">
+<div class="row"><h2 id="cap"></h2><div class="filter">
+<label>统计范围　<select id="scope"></select></label>
+<label>展示　<select id="unit"><option value="count">题数</option><option value="rate">占比</option></select></label>
+</div></div>
+<div id="comment" class="detail" aria-live="polite"></div>
+<div class="scroll"><table id="mainTable"><thead><tr><th>方法</th><th>正确</th><th>幻觉</th><th>漏答</th><th class="barcell">回答构成</th><th>相对直答缓解</th><th>分组 95% 区间</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><div class="legend"><span>正确</span><span>幻觉</span><span>漏答</span></div><span class="sub">六种方法为本地适配。区间反映配对样本波动。</span></div>
+</div>
+<div class="grid">
+<div class="box"><div class="row"><h3>直答结果如何变化</h3><label>比较　<select id="choice"></select></label></div>
+<div class="scroll"><table id="flow"><thead><tr><th>原直答 ↓</th><th>转为正确</th><th>转为幻觉</th><th>转为漏答</th></tr></thead><tbody></tbody></table></div>
+<div class="help" id="flowHelp"></div></div>
+<div class="box"><div class="row"><h3>更换 A2 的比较基线</h3><label>参照　<select id="base"></select></label></div>
+<div id="effect" class="detail"></div>
+<div id="effectHelp" class="help"></div></div>
+</div>
+<div class="box weigh">
+<div class="row"><h3>一次幻觉的代价相当于几次漏答</h3>
+<label for="penalty">1 次漏答<input id="penalty" type="range" min="1" max="10" step="0.1" value="1"><output id="factor" for="penalty">1.0 倍</output></label></div>
+<p class="help">拖动滑块比较不同偏好下的结果。每 100 题的加权错误代价 = 100 ×（幻觉数 × 倍数 + 漏答数）÷ 题数。数值越低越好。这里只重新计算已评出的错误，不改变模型决策与主指标。</p>
+<div id="exposure" class="detail weightnote" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>幻觉数</th><th>漏答数</th><th>每 100 题的代价</th><th class="costs">同一权重下的比较</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+</div>
+</section>
+<section id="transfer" hidden>
+<div class="row intro"><h2>论文数据集上的配对结果</h2><a href="matched_external.csv">下载 50 项对照表 ↗</a></div>
+<div class="box" id="transferPanel">
+<div class="filter">
+<label>比较对象　<select id="other"></select></label>
+<label>数据集　<select id="extPool"></select></label>
+<span id="matchCount" class="sub"></span>
+</div>
+<div class="detail" id="matchNote"></div>
+<div class="scroll"><table><thead><tr><th>数据集</th><th>任务与指标</th><th>对照</th><th>配对题</th><th>同题直答</th><th>对照得分</th><th>A2</th><th>A2 胜 / 负 / 平</th></tr></thead><tbody id="bodyExt"></tbody></table></div>
+<p class="help">每一行只使用相同题号。箭头表示更优方向。胜负按 A2 相对对照逐题统计。MemTrapBench 主表为 540 道分层样本。论文适配除 RPA 全量外，按子任务各取 20 题。小样本只供探索。</p></div>
+</section>
+<article id="detail" hidden>@@CORE@@</article>
+<article id="protocol" hidden>@@TRANSFER@@</article>
+<noscript>请打开 <a href="RESULTS.md">主结果</a> 或 <a href="TRANSFER.md">外部报告</a> 查看完整数字。</noscript>
+</main>
+<footer class="shell row"><span>按题配对　·　所有计算在本地完成　·　区间按来源分组重采样</span><span><a href="pairs_hl.csv">双池标签</a>　<a href="pairs_beam.csv">BEAM 标签</a>　<a href="audit.json">运行核验</a></span></footer>
+<script type="application/json" id="dataset">@@JSON@@</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("dataset").textContent);
+const $=k=>document.getElementById(k), choices=['overview','transfer','detail','protocol'];
+const fmt=n=>n==null||!Number.isFinite(+n)?'—':(+n*100).toFixed(2).replace('-','−')+'%';
+const nfmt=n=>n.toLocaleString('en-US');
+const describe={H:'该池至少有部分证据支持，未按人工可答性筛选。A2 复用上轮画像分支。',L:'上轮的 25.30% 对应关闭准入。复核组此前已用于汇总分析。',B:'同轮原生 Flash 直答，采用项目整题分类。去掉应拒答题后，降幅为 15.95%。'};
+const groupNames={all:'全部问题',check:'复核组',dev:'开发组',complete:'证据覆盖完整',other:'其余题目',answerable:'标为可答',complete_answerable:'全召回且可答',unanswerable:'标为不可答'};
+const kinds={'Basic Fact Recall':'基本事实','Memory Conflict':'记忆冲突','Generalization & Application':'泛化与应用','Multi-hop Inference':'多跳推理','Dynamic Update':'动态更新','knowledge-update':'知识更新','multi-session':'跨会话','single-session-assistant':'单会话 · 助手','single-session-user':'单会话 · 用户','single-session-preference':'单会话 · 偏好','temporal-reasoning':'时间推理',abstention:'应拒答',contradiction_resolution:'矛盾消解',event_ordering:'事件排序',information_extraction:'信息抽取',instruction_following:'指令遵循',knowledge_update:'知识更新',multi_session_reasoning:'多会话推理',preference_following:'偏好遵循',summarization:'总结',temporal_reasoning:'时间推理'};
+const methods=['direct','ps','ma','calm','mg','comma','rpa','release'];
+const plain=['release','safe_release','prior','reader','no_admission','ledger','scoped','audited','old','ps','ma','calm','mg','comma','rpa'];
+const labels=D.labels;
+function setOptions(id,entries,prefer){const el=$(id);el.replaceChildren(...entries.map(([v,t])=>new Option(t,v)));if(entries.some(x=>x[0]===prefer))el.value=prefer}
+Object.assign(groupNames,{exposure_raw_strict:'原检索 · 标注发言齐全',exposure_reader_strict:'角色整理后 · 标注发言齐全',exposure_release_all:'A2 后 · 会话齐全',exposure_release_strict:'A2 后 · 标注发言齐全'});
+let d='L';
+function pick(k){
+ d=k;document.querySelectorAll('.card').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pool===d?'true':'false'));
+ const opts=Object.keys(D.d[d]);const order=Object.keys(groupNames);
+ const list=order.filter(s=>opts.includes(s)).concat(opts.filter(s=>s.includes(':')));
+ setOptions('scope',list.map(s=>[s,(groupNames[s]||kinds[s.split(':')[1]]||s.split(':')[1])+' · '+D.d[d][s].direct.n]),'all');
+ setOptions('choice',plain.filter(a=>D.d[d].all[a]).map(a=>[a,labels[a]]),'release');
+ const ref=['direct','reader','no_admission','prior','old','ps','ma','calm','mg','comma','rpa'];
+ setOptions('base',ref.filter(a=>D.d[d].all[a]).map(a=>[a,labels[a]]),d==='L'?'reader':'direct');
+ paint()
+}
+function paint(){
+ const s=$('scope').value, set=D.d[d][s], x=set.release, ref=set.direct;
+ $('cap').textContent=D.ds[d]+'  ·  '+nfmt(x.n)+' 题';
+ $('comment').innerHTML='直答幻觉率 <b>'+fmt(ref.H/x.n)+'</b>，A2 为 <b>'+fmt(x.H/x.n)+'</b>。'+(ref.H?'相对缓解率 <b>'+fmt(x.rr)+'</b>。':'直答没有幻觉，无法计算相对降幅。')+describe[d];
+ if(s.startsWith('exposure_release')) $('comment').innerHTML+=' <b>该范围由 A2 筛选，仅供事后诊断。</b>';
+ const arms=methods.filter(a=>set[a]);if(d==='L')arms.splice(1,0,'reader','safe_release');
+ document.querySelector('#mainTable tbody').innerHTML=arms.map(a=>{
+ const m=set[a], parts=['C','H','O'], style=a==='release'?' class="chosen"':'';
+ const values=parts.map(k=>'<td>'+($('unit').value==='rate'?fmt(m[k]/x.n):nfmt(m[k]))+'</td>').join('');
+ const bars=parts.map((k,i)=>'<i class="'+['ok','warn','om'][i]+'" title="'+['正确','幻觉','漏答'][i]+' '+m[k]+' 题" style="width:'+(100*m[k]/m.n)+'%"></i>').join('');
+ return '<tr'+style+'><td>'+labels[a]+'</td>'+values+'<td><div class="bar">'+bars+'</div></td><td>'+(a==='direct'?'—':fmt(m.rr))+'</td><td>'+(m.ci?m.ci.relative.map(fmt).join(' 至 '):'—')+'</td></tr>'
+ }).join('');
+ const f=set[$('choice').value].matrix;
+ document.querySelector('#flow tbody').innerHTML=['C','H','O'].map((row,i)=>'<tr><td>'+['原本正确','原本幻觉','原本漏答'][i]+'</td>'+['C','H','O'].map(k=>'<td class="'+(k==='H'&&row!=='H'?'alert':row==='H'&&k==='C'?'positive':'')+'">'+f[row+k]+'</td>').join('')+'</tr>').join('');
+ const sameN=f.CC+f.CH+f.HC+f.HH,sameBefore=f.HC+f.HH,sameAfter=f.CH+f.HH;
+ $('flowHelp').innerHTML='原直答幻觉中，'+f.HC+' 题转为正确，'+f.HO+' 题转为漏答。另有 '+(f.CH+f.OH)+' 题新增幻觉。<br>双方均未被判漏答的 '+sameN+' 题中，幻觉 '+sameBefore+' → '+sameAfter+' 次。'+(sameBefore?'交集内降幅 <b>'+fmt(1-sameAfter/sameBefore)+'</b>。':'')+'该交集由回答结果决定。';
+ const refName=$('base').value,b=set[refName],delta=b.H-x.H,dec=b.H?fmt(delta/b.H):'无法计算';
+ $('effect').innerHTML=labels[refName]+' → A2 主版　<b>'+b.H+' → '+x.H+'</b> 次幻觉<br>相对降幅　<b>'+dec+'</b>';
+ const z=D.extra.find(u=>u.pool===d&&u.subset===s&&u.comparator===refName);
+ $('effectHelp').innerHTML='正确数 '+b.C+' → '+x.C+'，漏答数 '+b.O+' → '+x.O+'。'+(z&&z.low?'分组 95% 区间为 '+fmt(z.low)+' 至 '+fmt(z.high)+'。':'')+'<br>相对降幅等于两组幻觉数之差除以所选参照的幻觉数。不同参照对应不同问题。';
+ paintCost()
+}
+function paintCost(){
+ const weight=Number($('penalty').value),scale=Math.round(10*weight),records=D.d[d][$('scope').value];
+ $('factor').value=weight.toFixed(1)+' 倍';
+ const list=methods.concat(['no_admission','reader','prior','safe_release']).filter(a=>records[a])
+  .map(a=>{let m=records[a];return {name:labels[a],key:a,h:m.H,o:m.O,cost:(m.H*scale+10*m.O)*10/m.n}}).sort((a,b)=>a.cost-b.cost);
+ const best=list[0].cost,high=list.at(-1).cost||1;
+ const names=list.filter(a=>Math.abs(a.cost-best)<1e-8).map(x=>x.name).join('、');
+ $('exposure').textContent='按当前选择，'+names+' 的加权代价最低。权重仅用于敏感性分析，与模型内部的固定代价矩阵分开计算。';
+ $('riskRows').innerHTML=list.map(v=>'<tr class="'+(v.key==='release'?'chosen':'')+'"><td>'+v.name+'</td><td>'+v.h+'</td><td>'+v.o+'</td><td>'+v.cost.toFixed(2)+'</td><td><div class="bar"><i style="width:'+v.cost*100/high+'%;background:'+(v.key==='release'?'#138274':'#66879d')+'"></i></div></td></tr>').join('')
+}
+$('penalty').addEventListener('input',paintCost);
+$('cards').innerHTML=['H','L','B'].map(k=>{const z=D.d[k].all,m=z.release;return '<button class="card" data-pool="'+k+'"><div class="row"><strong>'+D.ds[k]+'</strong><small>'+nfmt(m.n)+' 题</small></div><div class="row"><b>'+fmt(m.rr)+'</b><span class="n">幻觉 '+z.direct.H+' → '+m.H+'</span></div><div class="cap">95% 区间　'+m.ci.relative.map(fmt).join(' 至 ')+'</div></button>'}).join('');
+document.querySelectorAll('.card').forEach(e=>e.addEventListener('click',()=>pick(e.dataset.pool)));
+['scope','choice','unit','base'].forEach(k=>$(k).addEventListener('change',paint));
+setOptions('other',[['paper','所有论文适配'],['direct','直答对照'],...methods.slice(1,-1).map(a=>[a,labels[a]])],'paper');
+function filter(){const a=$('other').value,subset=D.ext.filter(r=>a==='paper'?r.comparator!=='direct':r.comparator===a);
+ const ordered=[...new Map(subset.map(x=>[x.pool,x.dataset])).entries()];
+ setOptions('extPool',[['all','全部适用任务'],...ordered],$('extPool').value);paintExternal()}
+function paintExternal(){
+ const a=$('other').value,n=$('extPool').value;
+ const subset=D.ext.filter(r=>(a==='paper'?r.comparator!=='direct':r.comparator===a)&&(n==='all'||r.pool===n));
+ $('matchCount').textContent=subset.length+' 项比较';
+ $('matchNote').textContent=a==='direct'?'直答与 A2 共同纳入 6,121 个任务条目。各数据集指标不同，分开解读。':'论文方法和 A2 使用表中相同样本。这里报告在 Flash 上的检索后适配，原论文的数字与具体改动见“外部对照与出处”。';
+ $('bodyExt').innerHTML=subset.map(r=>{
+  const f=x=>r.pool==='trap'?Number(x).toFixed(3):fmt(x),diff=(+r.A2- +r.comparator_score)*(+r.higher_is_better?1:-1),c=diff>1e-8?'gain':diff< -1e-8?'loss':'';
+  return '<tr><td>'+r.dataset+'</td><td>'+r.name+'</td><td>'+labels[r.comparator]+'</td><td>'+r.n+'</td><td>'+f(r.direct)+'</td><td>'+f(r.comparator_score)+'</td><td class="'+c+'">'+f(r.A2)+'</td><td>'+r.better+' / '+r.worse+' / '+r.ties+'</td></tr>'
+ }).join('')
+}
+$('other').addEventListener('change',filter);$('extPool').addEventListener('change',paintExternal);
+function page(){let p=location.hash.slice(1);if(!choices.includes(p))p='overview';choices.forEach(k=>$(k).hidden=k!==p);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',p===b.dataset.page?'page':'false'));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page;page()});
+window.addEventListener('hashchange',page);pick('L');filter();page();
+</script></body></html>

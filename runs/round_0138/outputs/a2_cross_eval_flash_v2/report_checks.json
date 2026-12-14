@@ -1,0 +1,16 @@
+{
+  "documents": {
+    "main_evaluation": {
+      "pages": 10,
+      "sha256": "771a51039b513b10513d70a2c3650f3dff94340fec0f2c7504d58e7f6d6ba25f"
+    },
+    "paper_comparison": {
+      "pages": 8,
+      "sha256": "95b413d7f57c86565883d19ceea5267408f1dfeaa3dcaf194db5f24119268451"
+    }
+  },
+  "network_requests": 0,
+  "page_errors": [],
+  "report": "984ca1d760f3f1ab6eec2d4d1f63b84ed95f10c680c26dd7165ea4fc46534c0b",
+  "views_tested": 147
+}

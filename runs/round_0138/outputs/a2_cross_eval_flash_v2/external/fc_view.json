@@ -1,0 +1,17 @@
+{
+  "evidence_sha256": "11bf01f36111df462ef21e2aee53248a6d59191a65bb3b7c746015015cc571db",
+  "gold_sha256": "36240e3ff93ab87d35b35d76dc0dc611dc8811a7cf47cbcdb4f499e60c70928f",
+  "input_characters": 1137423,
+  "max_len": 1740,
+  "n": 800,
+  "subsets": {
+    "mh_262k": 100,
+    "mh_32k": 100,
+    "mh_64k": 100,
+    "mh_6k": 100,
+    "sh_262k": 100,
+    "sh_32k": 100,
+    "sh_64k": 100,
+    "sh_6k": 100
+  }
+}

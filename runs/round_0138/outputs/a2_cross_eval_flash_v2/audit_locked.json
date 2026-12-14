@@ -1,0 +1,23 @@
+{
+  "arms": [
+    "audited",
+    "scoped"
+  ],
+  "code": "992def16fed021e8b80c56d8461a6d83eebde15c18848aa03c5bbd791066ddee",
+  "conservative": "audited",
+  "dev": {
+    "audited": {
+      "C": 103,
+      "H": 2,
+      "O": 23
+    },
+    "scoped": {
+      "C": 107,
+      "H": 3,
+      "O": 18
+    }
+  },
+  "frozen_utc": "2026-12-14T20:16:09.601942+00:00",
+  "primary": "scoped",
+  "prior_aggregates_seen": true
+}

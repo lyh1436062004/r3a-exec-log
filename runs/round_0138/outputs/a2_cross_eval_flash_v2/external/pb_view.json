@@ -1,0 +1,12 @@
+{
+  "evidence_sha256": "bba64394bd390c2634b742855ed192ca8f90bd1e1304bf9ae9e20aaae1f46083",
+  "gold_sha256": "bb6bad5fcfca1a9a2233643f098e7c04a281aaad73fc2c870959ab0e649a8707",
+  "input_characters": 910849,
+  "max_len": 3136,
+  "n": 500,
+  "subsets": {
+    "beneficial_memory_usage": 100,
+    "cross_domain": 200,
+    "sycophancy": 200
+  }
+}

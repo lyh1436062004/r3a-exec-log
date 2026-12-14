@@ -1,0 +1,186 @@
+{
+  "browser": {
+    "documents": {
+      "main_evaluation": {
+        "pages": 10,
+        "sha256": "771a51039b513b10513d70a2c3650f3dff94340fec0f2c7504d58e7f6d6ba25f"
+      },
+      "paper_comparison": {
+        "pages": 8,
+        "sha256": "95b413d7f57c86565883d19ceea5267408f1dfeaa3dcaf194db5f24119268451"
+      }
+    },
+    "network_requests": 0,
+    "page_errors": [],
+    "report": "984ca1d760f3f1ab6eec2d4d1f63b84ed95f10c680c26dd7165ea4fc46534c0b",
+    "views_tested": 147
+  },
+  "combined": {
+    "bookmarks": 28,
+    "internal_links": 27,
+    "pages": 25,
+    "pages_compared": 24,
+    "source_links": 29,
+    "volume_sha256": "db0a60431c0f5da3a2dbf6aa5f32497005761fc13b5ecb85dac39c923bc1ae32"
+  },
+  "local_links": 103,
+  "native_objects": {
+    "A2_route.pptx": [
+      {
+        "objects": 89,
+        "text_boxes": 49
+      }
+    ],
+    "A2_technical.pptx": [
+      {
+        "objects": 89,
+        "text_boxes": 49
+      },
+      {
+        "objects": 149,
+        "text_boxes": 78
+      },
+      {
+        "objects": 71,
+        "text_boxes": 48
+      },
+      {
+        "objects": 176,
+        "text_boxes": 90
+      },
+      {
+        "objects": 213,
+        "text_boxes": 107
+      },
+      {
+        "objects": 289,
+        "text_boxes": 142
+      }
+    ]
+  },
+  "sha256": {
+    "outputs/a2_cross_eval_flash_v2/.gitignore": "c89123767239113f534f6fe0751463cd0f39d8f895348a3c8a43ff5c17098e15",
+    "outputs/a2_cross_eval_flash_v2/A2_full.pdf": "db0a60431c0f5da3a2dbf6aa5f32497005761fc13b5ecb85dac39c923bc1ae32",
+    "outputs/a2_cross_eval_flash_v2/A2_route.pptx": "b758feb6b9da4f4196459c38bfe122453b34c43c7d460e6fb31e7ca480573595",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-1.png": "6c46e3d736c64dd6287a173dfe8b80bb943bf10667930167cb895675be5baa92",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-2.png": "9e2b6f0b5bd170cabd40523eb05236e231e16b7fc3d340f72daf894135494166",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-3.png": "fe1899e0e13b3d284dd33add2b1e04122f75f8afae05ceeb432103fcabd44318",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-4.png": "aa75e06e0a11885c63fd03df0037aaa4ac139171c5bbea9884f4969db39cf1f2",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-5.png": "b250164ea9c427937c5aa78c9e40fb53cabaebceb3fa04b424c2331dab378f27",
+    "outputs/a2_cross_eval_flash_v2/A2_technical-6.png": "9269298f284fe54b31b76bcc5f649600f45388b3009aba934d4e3f20d30010f4",
+    "outputs/a2_cross_eval_flash_v2/A2_technical.pdf": "608a30d8ba8e3491ef692c96e48b4fdef5000f42e1c3a715826ac1d5f44cc81e",
+    "outputs/a2_cross_eval_flash_v2/A2_technical.pptx": "92077cd2bb896a8b3028d21958c3c64c9242cbc1e5b4225760b542821f02252d",
+    "outputs/a2_cross_eval_flash_v2/PROTOCOL.md": "e33a398c9d28c14a976362735c6994b87c1ccf3c15523e8e11e8750d303ab90a",
+    "outputs/a2_cross_eval_flash_v2/RESULTS.md": "2610ee67a73d440df55c132294889ecf5f183111e1f7b7b90cd3e1be444ef750",
+    "outputs/a2_cross_eval_flash_v2/TRANSFER.md": "07c47e88cb9c4f2d3389a4ef681a49445d830f90f7d60703898d2b8cd14951e3",
+    "outputs/a2_cross_eval_flash_v2/a2_against_others.csv": "2eedbcd4281a4c931ecf5edc89c7bee3cf4226dc58311497291c52d5c897e260",
+    "outputs/a2_cross_eval_flash_v2/answer_equivalence.csv": "de305488a1b63549866ed5eef3480bffb47970098fbc4bff962f339b1fa8c4ac",
+    "outputs/a2_cross_eval_flash_v2/audit.json": "5a3671ccf8fc2470a4b1b7eeb154f2095349f1748181da8fcafd05a013fbedb7",
+    "outputs/a2_cross_eval_flash_v2/audit_locked.json": "12fb91e86d79a1108ce2801be4480fe86e6d042472656179e6d02b926a3904c4",
+    "outputs/a2_cross_eval_flash_v2/beam_locked.json": "6868306e6073ffc597052b5536b8dc0e1e42d686a31f75850d397f5bac88844a",
+    "outputs/a2_cross_eval_flash_v2/beam_source.json": "e8ed2d3974e5dc0dbb4a6f25e43d0dde11ba40e59980696b9615dc177d69d70a",
+    "outputs/a2_cross_eval_flash_v2/context_checks.csv": "af64e0ba8e0a2b6a2248c8398d99ffa38038fe0cf328a8b7a8599823a9e88288",
+    "outputs/a2_cross_eval_flash_v2/context_pairs.csv": "99342353a69d2c107b972e507ea9575d994fe6b5efd1c67cffa1cf15ed10b221",
+    "outputs/a2_cross_eval_flash_v2/core.json": "3343e6d52a1b7a316bb17c9e4999d903e36671ef10697f86d8537b0583444dcd",
+    "outputs/a2_cross_eval_flash_v2/deployment_replay.json": "8533d187e67ce4fe637a3c86bcaef1153e0d38ce4bc13fa695c16f4575234d39",
+    "outputs/a2_cross_eval_flash_v2/diagnostics.json": "1d48eb03ea1694db354e652bb6403507a7b4bbaebe275b60eb8a1aa944d1c0bb",
+    "outputs/a2_cross_eval_flash_v2/external/evaluation_scope.json": "a653b9f5b84537596e98936645bc8b94c309fdfd5f201d2dc034f6d2dd2464f9",
+    "outputs/a2_cross_eval_flash_v2/external/fc_view.json": "61326069f1096f1d8a818ded410edfd94fe35cd18b5f6fb4b0e6c0ecdb93e926",
+    "outputs/a2_cross_eval_flash_v2/external/ku_view.json": "f21ae73e7ee06d47ba9c343b37176517137e9d6c5c121c53e33734f407b263dc",
+    "outputs/a2_cross_eval_flash_v2/external/loc_view.json": "ddbf1ce137e49a827ff5f889ba5a7e95763b7649579140fa3eb5d46cc7837259",
+    "outputs/a2_cross_eval_flash_v2/external/msb_view.json": "723819e79e02c2e75bada968d7169038bde2343a812621ae864dae4f7d7908df",
+    "outputs/a2_cross_eval_flash_v2/external/opponents_plan.json": "f1a87fab02e5959d0e9de2900097c5ce491ac8c9361f5981a627c9adf5b437b1",
+    "outputs/a2_cross_eval_flash_v2/external/oracle5_view.json": "14b47aeba04b87013a48b5affb3d66ce0333018a44c91a7dbab2f63ca2180f8f",
+    "outputs/a2_cross_eval_flash_v2/external/oracle_view.json": "921634eb8444ce9495a52728201e4f365d9e57cf2c8c8aa18bb0b85af2f01afd",
+    "outputs/a2_cross_eval_flash_v2/external/pb_view.json": "1e763e15194fc12800274159d5d960b667518e8c16a34344a2d8edfdf265ae29",
+    "outputs/a2_cross_eval_flash_v2/external/ruler_view.json": "a87a2deb7c40b1c69acaf7d517236166ac6731202da4a0d56351fe679b424d60",
+    "outputs/a2_cross_eval_flash_v2/external/trap_view.json": "bd2ed6faa37952228ba6b9e7f2d2248e298a5f9241614046c8830765315d8765",
+    "outputs/a2_cross_eval_flash_v2/external_pairs.csv": "c6a4f930ae2a7e7af99f238d861f7521245f6b218d6c432f78c59fc35a385f8b",
+    "outputs/a2_cross_eval_flash_v2/external_rates.csv": "7279dc814e417318d71e4975eb05d382ba2d5443be22e603fe42004082329b53",
+    "outputs/a2_cross_eval_flash_v2/external_summary.json": "f1d01242af091339c38072bd6a53900bdc2b73006d84895760aa55a57d1394f4",
+    "outputs/a2_cross_eval_flash_v2/figures.json": "44d83b8aaade1e0bf7c3e89556c5f9a628fc2a0673b754e40d64ac46755c7f51",
+    "outputs/a2_cross_eval_flash_v2/inference_costs.csv": "aec260e16aebb291d95edbfc116522c8aa9cca7497fc4916cd2059b984d2682f",
+    "outputs/a2_cross_eval_flash_v2/joint_transitions.csv": "d90a18ae0560971fcc0118ad1380b0d0e767652c12306d359b7f36346ca2885e",
+    "outputs/a2_cross_eval_flash_v2/length_sensitivity.csv": "7c1a33525586fa662e0f89aee63320e15b11d1f7d1ae99a5307f4b7f0b2910ef",
+    "outputs/a2_cross_eval_flash_v2/lexical_qa.csv": "39c216bbbdc31446a0ea50b8cc070e05021341329d9e440922f1facf3fc3ee32",
+    "outputs/a2_cross_eval_flash_v2/long_locked.json": "83a75e45bbfd1cfb67ffb5ceb755c2ab7813c679342235a51d461b1f24c0e7f3",
+    "outputs/a2_cross_eval_flash_v2/main_evaluation.pdf": "771a51039b513b10513d70a2c3650f3dff94340fec0f2c7504d58e7f6d6ba25f",
+    "outputs/a2_cross_eval_flash_v2/matched_external.csv": "6db232514d0ca6c49c495d49d2f7c5c2274e48cd8c535e5069e79e5adbac32cf",
+    "outputs/a2_cross_eval_flash_v2/matrix_development.csv": "48a94db3c65bf48f9726094cc8e71828916d669b6ada2ca17b97f51042df21b8",
+    "outputs/a2_cross_eval_flash_v2/oracle_eligibility.csv": "d728564ed22a6362c363c010ef5a7a418575327e57681900ee2fdcf59df01137",
+    "outputs/a2_cross_eval_flash_v2/outcome_audit.json": "1f62bb980286ea91adbbc8e8e65beb4b67f58769eb0fa7de7fa591f26c8e54f4",
+    "outputs/a2_cross_eval_flash_v2/paired_intervals.csv": "e08ee85bf964e0e164d08ca21afe45174710cb9b5cbbdb0775bd3bfcb0bcfde7",
+    "outputs/a2_cross_eval_flash_v2/pairs_beam.csv": "8cdfb6c695b30271d19dd644d0945de058504ad3f3fd8d3cc1b83941e54c43e9",
+    "outputs/a2_cross_eval_flash_v2/pairs_hl.csv": "cb566c4812156fefa610ef0c31945eb8b9b9b71aedadd46416803d7b4d5105fd",
+    "outputs/a2_cross_eval_flash_v2/paper_comparison.pdf": "95b413d7f57c86565883d19ceea5267408f1dfeaa3dcaf194db5f24119268451",
+    "outputs/a2_cross_eval_flash_v2/paper_metrics.csv": "98635cc81ed43b677b0e45d991c713ec7618eae06366ad3a0e49f94df900e48b",
+    "outputs/a2_cross_eval_flash_v2/pools.json": "4cda8991a28dabd8f00d5fc20fa19cf4291ce3c33e2a33441c488fc02fd90157",
+    "outputs/a2_cross_eval_flash_v2/preflight.json": "574f6c352f2b9f10686740506c3358c9800d5800d097e83eab220bb17ede7237",
+    "outputs/a2_cross_eval_flash_v2/priority_audit.json": "5967453ea98f267411d59a376d07dede5618ab6f03d5cb9ff0bfadb9a5164352",
+    "outputs/a2_cross_eval_flash_v2/priority_trace.csv": "e04317bb4b6759e2bfde77a17c72be88702d99379fda7c190178f91eecf1875a",
+    "outputs/a2_cross_eval_flash_v2/public_sources.json": "7aae27a07576f52d9f20bc475bb0c2881e18403652fe59d97243f948d4aa615d",
+    "outputs/a2_cross_eval_flash_v2/rates.csv": "12905709e57c5179dc09640e9660e2d6cd07486096172833c6a558de9b3e264f",
+    "outputs/a2_cross_eval_flash_v2/release_plan.json": "1f60cedc06ec2b799e982fca19f85221df1c8155e003ae10332d18acc6363c6d",
+    "outputs/a2_cross_eval_flash_v2/report.html": "984ca1d760f3f1ab6eec2d4d1f63b84ed95f10c680c26dd7165ea4fc46534c0b",
+    "outputs/a2_cross_eval_flash_v2/report_checks.json": "0b25894ccee2c76aff5058aaf68c4c88967cfda720a7447c416d9d8c645fd585",
+    "outputs/a2_cross_eval_flash_v2/retention.json": "e00577b7234ca437631d3571924f09424d835d65876a95f23e2575a72fb3cb55",
+    "outputs/a2_cross_eval_flash_v2/retention_h.csv": "96b036f6b534853b04e3c0d501e1931480f49f7a2527f8379978fa1c8b22546a",
+    "outputs/a2_cross_eval_flash_v2/retention_l.csv": "6621b2404c61ba170a531117e536f837f96ee8ecd1ac92aa146391f635aeaefc",
+    "outputs/a2_cross_eval_flash_v2/retention_rates.csv": "7ed6a7dd72b9e35d0a6d1ac09fd6c3a4ea832330688579d5e0073fd325a144a1",
+    "outputs/a2_cross_eval_flash_v2/retention_results.json": "539ffc9d6dc98841462758883916ca916666eaa9dcb61e25eff8461c129b4ed0",
+    "outputs/a2_cross_eval_flash_v2/rpa_archived.csv": "86edb7957e3afbce3366d516d9deeb02962738b84bccfd4a9804f036f49f1f69",
+    "脚本/2.0-修复版/a2_cross_eval_v2/README.md": "5baa53c7506a96b50d4d0f3984391c06f791ddb5d99d529b5e2f7c4ab11894c5",
+    "脚本/2.0-修复版/a2_cross_eval_v2/apply_release.py": "debfaff97a669c9b8e8ebebfc72f2ace8b2ba0b317575a8d133beab78795e1c1",
+    "脚本/2.0-修复版/a2_cross_eval_v2/assembly.py": "663d9d46d04798147a933af08a5358696a08df725839c65fbbeb7df05a698ba5",
+    "脚本/2.0-修复版/a2_cross_eval_v2/beam.py": "8844d0fa6c1b1a0e9c0bbed08c043ab3bd5a620b6c46af2a2f5cacf4b7aef9db",
+    "脚本/2.0-修复版/a2_cross_eval_v2/beam_extensions.py": "a94989e1fe979cae48a01dd871d386064588a35130e96d6d66214f4caf20e2a3",
+    "脚本/2.0-修复版/a2_cross_eval_v2/beam_finish.py": "99a07b6310995283141d4dcecd9078ea50157a4597e227b2933c090752f47fbb",
+    "脚本/2.0-修复版/a2_cross_eval_v2/beam_time.py": "ed329524b2d159763771e01688c4acfa6a3cd3cbdbc6a2f6697b8e09029e5ed8",
+    "脚本/2.0-修复版/a2_cross_eval_v2/bind_report.py": "5f553c925892bb994439fed315f37b8bf21d2580568814021d4943e240e15cb8",
+    "脚本/2.0-修复版/a2_cross_eval_v2/browser_report.py": "637fc5a146de7b55add68b69cf6a6fa9309f941e9da483e55bbf5ba1dab6c8ef",
+    "脚本/2.0-修复版/a2_cross_eval_v2/check_delivery.py": "c2179322e49ee7634535196278d17981af16babaf34121bc0c69d18267e5ecfd",
+    "脚本/2.0-修复版/a2_cross_eval_v2/check_report.py": "037c4cbc49368ac562bab6bd3443a191118f9129e02791bc1846616208105139",
+    "脚本/2.0-修复版/a2_cross_eval_v2/check_tables.py": "d6c16f9eec4724cef634454df0899ad5d37d7337697fdd185d85b1aa6010232b",
+    "脚本/2.0-修复版/a2_cross_eval_v2/compare.py": "09efdc828e948abd61daf529a687ed9260e3dd02c5da238d02e019f80ffe694b",
+    "脚本/2.0-修复版/a2_cross_eval_v2/compare_slides.py": "aa55b3ac4247811c14c959dde6a4388e178e198010bea54bdbf9bd40e6c55b6e",
+    "脚本/2.0-修复版/a2_cross_eval_v2/context_checks.py": "4c7c81abead0d7e771d4887cf2ae6bc5f010cf6a6b4809af33d88b81a7f4b4b4",
+    "脚本/2.0-修复版/a2_cross_eval_v2/draw_a2.py": "3d5a6bcec8040441dceadb831e557ecf211f50ab85629d3cecbb61f74f24f087",
+    "脚本/2.0-修复版/a2_cross_eval_v2/engine.py": "2c762ff016a20ae20a8c0475b47d988bcebd805768e4b8e678077b3662d4e94d",
+    "脚本/2.0-修复版/a2_cross_eval_v2/evidence_audit.py": "992def16fed021e8b80c56d8461a6d83eebde15c18848aa03c5bbd791066ddee",
+    "脚本/2.0-修复版/a2_cross_eval_v2/evidence_retention.py": "a742a24ee96d0ab37d5b8a13773ff71e796a9e50ff76440f942017086270aa8d",
+    "脚本/2.0-修复版/a2_cross_eval_v2/extension_status.py": "b1dfa562f4ec9b342b13ef1e24dbe19385bedde3cebfcef1f0e8e84e89cdba56",
+    "脚本/2.0-修复版/a2_cross_eval_v2/external.py": "f0ad35990047cb34ec86f8d58cd3d4662bc88d4011c79ff576e28fb21e06dfc7",
+    "脚本/2.0-修复版/a2_cross_eval_v2/external_data.py": "a08806426e9ef4961b9be51be2eafe7509a24b76b6a16f81b4c9dbf488cc59f0",
+    "脚本/2.0-修复版/a2_cross_eval_v2/external_score.py": "cfb97460f9dace1c2993ddb5bfd947e4448392dda907fcfeb34e7d46c6d44442",
+    "脚本/2.0-修复版/a2_cross_eval_v2/external_summary.py": "15a4624563c5c53b95ae1712a772c9d5b08b63f572bf88af552314960b69f721",
+    "脚本/2.0-修复版/a2_cross_eval_v2/fetch_public.py": "09f561646356c9cbbe0d2e9b36dc2e6077cac0d2d71dffa2eb55842cb892ef61",
+    "脚本/2.0-修复版/a2_cross_eval_v2/long_gate.py": "ba3598b6188ed7553875af4a18d5631cd5f44a46fb237b617ce45f61d9972a67",
+    "脚本/2.0-修复版/a2_cross_eval_v2/matched_external.py": "47c72f810b3012f273cc416dc8e8ee6c08b903a549306119d29bbdbe3a782155",
+    "脚本/2.0-修复版/a2_cross_eval_v2/memadapter.py": "8ed609f61c5c80333a289f44cb7ba68fa7d96a9b20c33d1b437eb6e30fb8c0a6",
+    "脚本/2.0-修复版/a2_cross_eval_v2/methods.py": "e884ba17104b1382a96288634ebca4e8d7560787670ac69f3ac1cff5d561026b",
+    "脚本/2.0-修复版/a2_cross_eval_v2/metrics_core.py": "3fb713c1165d1b3192b02f2da949ef3a1189ddb47c9e5cfe2b3a66a925a21f03",
+    "脚本/2.0-修复版/a2_cross_eval_v2/outcome_audit.py": "95d29272c753b2a6c65a953880759b55dab3060bf308a193f33c0d07be8a8455",
+    "脚本/2.0-修复版/a2_cross_eval_v2/paper_metrics.py": "1f4336e012e847a9f4ef3eb13d5c0860377d8fb4fff8da7fb961b7986bbe9367",
+    "脚本/2.0-修复版/a2_cross_eval_v2/pools.py": "695f9d09ddc173bb499194c5a97348f28939b8eddd6c99233b497fac7e5e0114",
+    "脚本/2.0-修复版/a2_cross_eval_v2/prepare_beam.py": "f95ca0febc6d46e3df038b0820e0ba60ecd012a97dbaf9fbf3cec013415e868a",
+    "脚本/2.0-修复版/a2_cross_eval_v2/priority_audit.py": "86a77a882663e9343da487210b9905fef2f0c99b3ce868412ff206e75e5c7d46",
+    "脚本/2.0-修复版/a2_cross_eval_v2/probe.py": "b3ba1d26a2177cfe0c0ffdd98fa9793776509fab704282cbe8566a3ca586d72a",
+    "脚本/2.0-修复版/a2_cross_eval_v2/released.py": "62298ccece21f251996ae5ec9fc025a96e77ad32a5b275514317cc350bbfbed6",
+    "脚本/2.0-修复版/a2_cross_eval_v2/render.ps1": "d89b1f8d1ffb3acdf4be8f77e3e74e13b81920cf0196aaa97c597a7d69077d0e",
+    "脚本/2.0-修复版/a2_cross_eval_v2/report_template.html": "8c638ca14eaf5686b71ce702cb3c683888f9d9ef4c4e7dfea53821eb49b29e25",
+    "脚本/2.0-修复版/a2_cross_eval_v2/reports.py": "c6ea1835f6ebff518ddb59d4d267cb0c6f1bae3763730263087995f0f7a259a0",
+    "脚本/2.0-修复版/a2_cross_eval_v2/requirements.txt": "5aa4f3f223175600c8d98d47aec286ae63e960ea0d03b2719d4e8235ad7909f1",
+    "脚本/2.0-修复版/a2_cross_eval_v2/sensitivity.py": "85c9b220f50471cab07613c82392895166d6a3305d1c5e0978ce22f61bdd2c51",
+    "脚本/2.0-修复版/a2_cross_eval_v2/test_cross_eval.py": "440e69260dbd085f027fd0ba5bc42bf34dab640fa8723ec8803f56ff4f135f5d",
+    "脚本/2.0-修复版/a2_cross_eval_v2/transfer_policy.py": "57bd20afb2e59262825ecfd5188e59e9a5a9f744f9a8d6619db1aac7ce3fc95f",
+    "脚本/2.0-修复版/a2_cross_eval_v2/verify.py": "357d35b53e8c3c43167d764d4bd510ad9ee6a0bc53d11ce3bfa4e3212df30a5c",
+    "脚本/2.0-修复版/a2_cross_eval_v2/verify_release.py": "6a5b595f15abfce1e9c466b222f72167faeae2084523c83b85672aff1d6e718f"
+  },
+  "tables": {
+    "external": 233,
+    "paired": 82,
+    "paper": 14,
+    "primary": 494,
+    "visibility": 80
+  }
+}

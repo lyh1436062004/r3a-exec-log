@@ -1,0 +1,14 @@
+{
+  "evidence_sha256": "980277f7a0ebac460b075175bd6f14a97c9b7fcbf9f08fb85aa65466f454e722",
+  "gold_sha256": "e743628c57947359653f97ac237bdd6dbce6f191d04cc66df6264b7bb18b9450",
+  "input_characters": 9704937,
+  "max_len": 12084,
+  "n": 1550,
+  "subsets": {
+    "contextual_scope_control": 300,
+    "memory_evidence_conflict": 300,
+    "objective_fact_judgment": 300,
+    "personalized_memory_use": 300,
+    "valid_memory_selection": 350
+  }
+}

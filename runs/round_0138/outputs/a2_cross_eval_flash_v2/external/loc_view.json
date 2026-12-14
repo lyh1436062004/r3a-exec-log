@@ -1,0 +1,14 @@
+{
+  "evidence_sha256": "5d51ce5d84a8e323f47d6be1f5caa09b99d9440ece1cc07bc8918b6564993c4b",
+  "gold_sha256": "34e34c4303f14e0b158779116a2f55f1721dec698ff093e042a34d21a5ceced8",
+  "input_characters": 8423011,
+  "max_len": 5866,
+  "n": 1986,
+  "subsets": {
+    "1": 282,
+    "2": 321,
+    "3": 96,
+    "4": 841,
+    "5": 446
+  }
+}

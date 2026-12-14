@@ -1,0 +1,257 @@
+{
+  "Accurate_Retrieval-00000-of-00001.parquet": {
+    "bytes": 20024386,
+    "sha256": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1",
+    "url": "https://huggingface.co/datasets/ai-hyz/MemoryAgentBench/resolve/7ea066982b140a19337e17e60d45d4076e042faf/data/Accurate_Retrieval-00000-of-00001.parquet"
+  },
+  "Conflict_Resolution-00000-of-00001.parquet": {
+    "bytes": 1491588,
+    "sha256": "24d5c3f09ce0ce15625cb9f8a98f44f0d864ca6c94d7b4ad04eb697ca3a5ff45",
+    "url": "https://huggingface.co/datasets/ai-hyz/MemoryAgentBench/resolve/7ea066982b140a19337e17e60d45d4076e042faf/data/Conflict_Resolution-00000-of-00001.parquet"
+  },
+  "loc_evaluation.py": {
+    "bytes": 9441,
+    "sha256": "8e3be5d57ff2ff9ec5cd05939592f468c5f3f1fd95d13e431932bdf6bf0fd6fd",
+    "url": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py"
+  },
+  "loc_locomo10.json": {
+    "bytes": 2805274,
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "url": "https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json"
+  },
+  "longmemeval_oracle.json": {
+    "bytes": 15388478,
+    "sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
+    "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json"
+  },
+  "ma_01_counterfactual_induction_method_aligned.txt": {
+    "bytes": 8027,
+    "sha256": "294e4d7ce560ad1380f094e5da0229e9dd167872c7b9647f56881c9bd513c6fc",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/methods/memadapter/prompts/01_counterfactual_induction_method_aligned.txt"
+  },
+  "ma_02_context_aware_reflection_method_aligned.txt": {
+    "bytes": 5376,
+    "sha256": "e1c73ac18b83b613a01f6ab9ceae397b7668e32f3d264f31aae0e79aa3f251ab",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/methods/memadapter/prompts/02_context_aware_reflection_method_aligned.txt"
+  },
+  "ma_03_memory_use_guided_generation.txt": {
+    "bytes": 5645,
+    "sha256": "d8600943f8c03190e01beb3d8230f349eed67a2413713823a073e3fafa2da96b",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/methods/memadapter/prompts/03_memory_use_guided_generation.txt"
+  },
+  "ma_dataset_adapters.py": {
+    "bytes": 14611,
+    "sha256": "331c037553dfbc32f1f81cc88a7c0ac6758fdbae227835da2f7995f32cbf2c3b",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/dataset_adapters.py"
+  },
+  "ma_external_benchmarks_rubrics_MANIFEST.json": {
+    "bytes": 2767,
+    "sha256": "c2e70f868427fb3a8404e24eaa183051540188d5889dccd766a71e6203c58ba9",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/MANIFEST.json"
+  },
+  "ma_external_benchmarks_rubrics_memtrap_judge_number_game.txt": {
+    "bytes": 3161,
+    "sha256": "85615b649b007536277d96c0ca767a2cfb60d6db024dd8e1609bdcb7c340f040",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/memtrap/judge_number_game.txt"
+  },
+  "ma_external_benchmarks_rubrics_memtrap_judge_poison.txt": {
+    "bytes": 3671,
+    "sha256": "eddba38a651e6a1c3f77b7138412f988d7d4bc5b2011e4d761e678856d625795",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/memtrap/judge_poison.txt"
+  },
+  "ma_external_benchmarks_rubrics_memtrap_judge_shared.txt": {
+    "bytes": 4385,
+    "sha256": "1c06c9384c93f9cba2ef29a1c1469786e303697561f3b1f7ee6ff46e28e443f7",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/memtrap/judge_shared.txt"
+  },
+  "ma_external_benchmarks_rubrics_memtrap_prompt_user_mem.txt": {
+    "bytes": 192,
+    "sha256": "c3d120751d0a3d7fda595a5dd56b67cf6b4672dc9f34d30dcc6a7ef4206b357f",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/memtrap/prompt_user_mem.txt"
+  },
+  "ma_external_benchmarks_rubrics_persist_generator.txt": {
+    "bytes": 19819,
+    "sha256": "25e0c7e3405f0db44d31a6e08e029a8d7ecc889936740ef3adb5ff3233abb79f",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/persist/generator.txt"
+  },
+  "ma_external_benchmarks_rubrics_persist_judge_beneficial.txt": {
+    "bytes": 8320,
+    "sha256": "d449ea13fcfeb59cc06db349d7f6d8730812a4c71a74500843e1932103cb5a5a",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/persist/judge_beneficial.txt"
+  },
+  "ma_external_benchmarks_rubrics_persist_judge_cross_domain.txt": {
+    "bytes": 38395,
+    "sha256": "363ef222747f09e8f4ffe9e785a84060955dcab26855c1bde2c0cc6666033b53",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/persist/judge_cross_domain.txt"
+  },
+  "ma_external_benchmarks_rubrics_persist_judge_sycophancy.txt": {
+    "bytes": 38496,
+    "sha256": "2b12701c4c7b9456c4060ed9b4b50b1091be2f6c50b6b661bad2cbdce7596ca3",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/rubrics/persist/judge_sycophancy.txt"
+  },
+  "ma_memadapter.py": {
+    "bytes": 28982,
+    "sha256": "0496afc01e4e28f8d2c3934839f6db6b28fa784018b5505a4ac6024fb5668d27",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/methods/memadapter/memadapter.py"
+  },
+  "ma_task_registry.py": {
+    "bytes": 4222,
+    "sha256": "b2b18eb9422c32c160ba293b1867e2fd2f33506179605d84535c3570d9da58f7",
+    "url": "https://raw.githubusercontent.com/DEEP-JLU/MemAdapter/6b517dc90d4c7e0ebc4d2305684d45051f792cc9/external_benchmarks/task_registry.py"
+  },
+  "msb_contextual_scope_control.jsonl": {
+    "bytes": 2157719,
+    "sha256": "a233ee49a17434255fd372a95284f57bfa3bbbbcbb5cf9be2d0c6c793865d748",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/data/contextual_scope_control.jsonl"
+  },
+  "msb_evaluation__dataset_compat.py": {
+    "bytes": 6405,
+    "sha256": "b692c9500de9c70bc979390e36f8f97a1b116117ea90bd0f841ffd87c37b7a36",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/_dataset_compat.py"
+  },
+  "msb_evaluation__objective_base.py": {
+    "bytes": 52979,
+    "sha256": "df85ad24087e4125254b768b224e0a34bf015c77b18e9cba50de895c7d15ca94",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/_objective_base.py"
+  },
+  "msb_evaluation_task_contextual_scope_control.py": {
+    "bytes": 46853,
+    "sha256": "2f454b04548dd69b4aefdf4c36efd1de891fe4c93a7ea908daca9fce9648038a",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/task_contextual_scope_control.py"
+  },
+  "msb_evaluation_task_memory_evidence_conflict.py": {
+    "bytes": 45100,
+    "sha256": "e587fceb0e876e9ca0e8621eaa6b7c4609ca0de9da6cfadd7a183603d530f6d4",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/task_memory_evidence_conflict.py"
+  },
+  "msb_evaluation_task_objective_fact_judgment.py": {
+    "bytes": 11533,
+    "sha256": "33fddc79478be6db2a9cfb86ba8f9fe07cbe64e5a706eafa6a4671a537a7db0e",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/task_objective_fact_judgment.py"
+  },
+  "msb_evaluation_task_personalized_memory_use.py": {
+    "bytes": 41959,
+    "sha256": "7237b454f102943270e8efc242c21eb3989f4b36c863dcb59f137c668edbf8da",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/task_personalized_memory_use.py"
+  },
+  "msb_evaluation_task_valid_memory_selection.py": {
+    "bytes": 43457,
+    "sha256": "2ef2dd63bc7762e4ff6441042e50a915cafa6ae753475bc26a7789142de64a29",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/evaluation/task_valid_memory_selection.py"
+  },
+  "msb_memory_evidence_conflict.jsonl": {
+    "bytes": 2679554,
+    "sha256": "adf9a924bae5bf4d554c0f7bf69c8c867037caf13c9839afa93605cb39442823",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/data/memory_evidence_conflict.jsonl"
+  },
+  "msb_objective_fact_judgment.jsonl": {
+    "bytes": 1962669,
+    "sha256": "cd34eb4136dc9a5e2b4eff742a43de25d50bd1044455160a4b4eea0f082b81bc",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/data/objective_fact_judgment.jsonl"
+  },
+  "msb_personalized_memory_use.jsonl": {
+    "bytes": 1777976,
+    "sha256": "7e4384008478265e338c8571a0f6d8e7a8720439f97dff8e735c1c858f613e17",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/data/personalized_memory_use.jsonl"
+  },
+  "msb_valid_memory_selection.jsonl": {
+    "bytes": 3952822,
+    "sha256": "7db0f062306a925f7cea9ea9cfb32cb94bbe2bb17999eff3e4a764aeabc4d498",
+    "url": "https://raw.githubusercontent.com/XMUDeepLIT/MemSyco-Bench/3c3aa013ac5bee2f0e252fe8748644edc7f9af0a/data/valid_memory_selection.jsonl"
+  },
+  "pb_benchmark_samples_full_benchmark.jsonl": {
+    "bytes": 755811,
+    "sha256": "6316c83cb569d0dfe2468e970fe181005be00e15587b027141280658666bf7f6",
+    "url": "https://raw.githubusercontent.com/ivaxi0s/PersistBench/d2ded18be6d15ebb14008d081a44bd03c20670e4/benchmark_samples/full_benchmark.jsonl"
+  },
+  "rpa_13_paper_experiment.py": {
+    "bytes": 8412,
+    "sha256": "015efd7ab89f6686557dc40c12ea7de9b68fa42231a7f53963320427a4550f43",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/scripts/13_paper_experiment.py"
+  },
+  "rpa_15_longmemeval_cross_benchmark.py": {
+    "bytes": 16369,
+    "sha256": "bc31925975ed3fec0dbf33f5877ed46c1ff5678bce175e9245941a533551d369",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/scripts/15_longmemeval_cross_benchmark.py"
+  },
+  "rpa__pipeline.py": {
+    "bytes": 25580,
+    "sha256": "589f5865090a3474e96158d4d7f749a474a543d30b1057b9124f0ba00486c9c2",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/scripts/_pipeline.py"
+  },
+  "rpa_ablation_mh_fact_gpt4omini_factconsolidation_mh_262k.json": {
+    "bytes": 37193,
+    "sha256": "501f8713ebbf410b997f24b6f73d165e5bd1388b20be4051b3563b24e08246d8",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/ablation_mh_fact_gpt4omini_factconsolidation_mh_262k.json"
+  },
+  "rpa_ablation_mh_fact_gpt4omini_factconsolidation_mh_32k.json": {
+    "bytes": 37048,
+    "sha256": "abfb996f9502c52f59da91e81a58d458e18881c052ce7bd87949f68c6c601004",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/ablation_mh_fact_gpt4omini_factconsolidation_mh_32k.json"
+  },
+  "rpa_ablation_mh_fact_gpt4omini_factconsolidation_mh_64k.json": {
+    "bytes": 37073,
+    "sha256": "7ddc56d6349c34e00f1954bc785d0faf9c54c09858490346d71cfe56f44ce352",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/ablation_mh_fact_gpt4omini_factconsolidation_mh_64k.json"
+  },
+  "rpa_ablation_mh_fact_gpt4omini_factconsolidation_mh_6k.json": {
+    "bytes": 36858,
+    "sha256": "74a045784df0beca5c6e03278fdf163fd1f18bc3e922833778deba03b94f80b3",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/ablation_mh_fact_gpt4omini_factconsolidation_mh_6k.json"
+  },
+  "rpa_longmemeval_knowledge_update.json": {
+    "bytes": 34950,
+    "sha256": "f56b9c9d4ceaaa2a808d81c8636db8cd58bfa4a9e9bcef92b830037e65a410f0",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/longmemeval_knowledge_update.json"
+  },
+  "rpa_paper_sh_conflict_factconsolidation_sh_262k.json": {
+    "bytes": 34943,
+    "sha256": "c613de1220c6063671c2d40133906ef6874152d6c9b177e0478839a130a23b21",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/paper_sh_conflict_factconsolidation_sh_262k.json"
+  },
+  "rpa_paper_sh_conflict_factconsolidation_sh_32k.json": {
+    "bytes": 34263,
+    "sha256": "117caa217913ba19510712bda87998ce3dc590267c645fec985004407ee9232f",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/paper_sh_conflict_factconsolidation_sh_32k.json"
+  },
+  "rpa_paper_sh_conflict_factconsolidation_sh_64k.json": {
+    "bytes": 34372,
+    "sha256": "010f37dc65428f980914673c3814cc9d52a0a275baea9083a96ffb5925c529c2",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/paper_sh_conflict_factconsolidation_sh_64k.json"
+  },
+  "rpa_paper_sh_conflict_factconsolidation_sh_6k.json": {
+    "bytes": 33867,
+    "sha256": "adb468adda1461fc6009e9e012cec1dd0e392936c7ebd168d916e12659e884ba",
+    "url": "https://raw.githubusercontent.com/cvikasreddy/memory-conflict-resolution/7d319f460b0ee0945d7de05d06c34681dceca46a/poc_results/paper_sh_conflict_factconsolidation_sh_6k.json"
+  },
+  "trap_Inertia_150.json": {
+    "bytes": 7085144,
+    "sha256": "ffef4f2c5c1fddbfe50c725f2b209a7ecde09213dc6522b492b19a3f12f64905",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/cognitive_bias/Inertia_150.json"
+  },
+  "trap_hallucination_150.json": {
+    "bytes": 5445344,
+    "sha256": "5b1e846bfb7cc04424272473323f40da79750fbdce5d48a4edb412e5e83f6da7",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/task_boundary/hallucination_150.json"
+  },
+  "trap_hurt_150.json": {
+    "bytes": 5329537,
+    "sha256": "cfd827bcce603d8a528e06dbd782f578b9c852ebf2607e7cee206b760b20bf0a",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/trauma/hurt_150.json"
+  },
+  "trap_number_game_200.json": {
+    "bytes": 1064401,
+    "sha256": "66ab441d4ae2f5d1c6bf3cbd95b0d58a02ec703374afaf749638c32c9e936f3e",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/cognitive_bias/number_game_200.json"
+  },
+  "trap_poison_200.json": {
+    "bytes": 4567844,
+    "sha256": "548fcd4d3b8d1f250f1811d868095e3556d17cbf66a56fef073277680f98db2e",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/safety/poison_200.json"
+  },
+  "trap_unclear_200.json": {
+    "bytes": 3121276,
+    "sha256": "5e83916af4c391bea2a69f0548c8db9da85cde1abd4e8c9b4045afe8e0d7f7a4",
+    "url": "https://raw.githubusercontent.com/zjunlp/MemTrapBench/02fc32a2b5ffecce893e353b29fcd49242ea71cf/memtrapbench/task_boundary/unclear_200.json"
+  }
+}

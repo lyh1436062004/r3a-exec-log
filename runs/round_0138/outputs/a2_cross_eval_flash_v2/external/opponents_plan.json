@@ -1,0 +1,61 @@
+{
+  "created": "2026-12-14T20:30:49.824934+00:00",
+  "plans": {
+    "fc": {
+      "arms": [
+        "mg",
+        "comma",
+        "rpa"
+      ],
+      "membership": "a446823001bdaa3c2cb6784cd3d4537e413908efa5da035fdd0101816a687a3e",
+      "per_stratum": 20
+    },
+    "loc": {
+      "arms": [
+        "mg",
+        "calm"
+      ],
+      "membership": "c7b77e78944f0d04f63570768d33d7e50b1dec537691ef30bb31623136444867",
+      "per_stratum": 20
+    },
+    "msb": {
+      "arms": [
+        "ps",
+        "ma"
+      ],
+      "membership": "fb9f422e13c5ad03fe3f767a867958525daf1c48e0a6781a23151cb317d58b47",
+      "per_stratum": 20
+    },
+    "oracle5": {
+      "arms": [
+        "comma"
+      ],
+      "membership": "035db045ca8fe53d01d628d08781b967e3f24190f7976eeade0eaaf4095574fb",
+      "per_stratum": 20
+    },
+    "pb": {
+      "arms": [
+        "ps",
+        "ma"
+      ],
+      "membership": "17b4b63e071244d219a886441bc8eae5822d838c8a8aa1e1bef0ca79083989ae",
+      "per_stratum": 20
+    },
+    "ruler": {
+      "arms": [
+        "mg"
+      ],
+      "membership": "eabf8c764bbb3025137b82fc6e14812ee5e7ab5e053a10bbe0832e41aa66e977",
+      "per_stratum": 20
+    },
+    "trap": {
+      "arms": [
+        "ma"
+      ],
+      "membership": "084699c6ac61ac7dc5c7aeb683af613f7b9611097eef3add3f4f4f1f1b800cc2",
+      "per_stratum": 20
+    }
+  },
+  "schedule": "Prefix by stratum, 20 primary, enlarge in nested prefixes if resources permit. Full RPA on fc and ku.",
+  "seed": 4624
+}

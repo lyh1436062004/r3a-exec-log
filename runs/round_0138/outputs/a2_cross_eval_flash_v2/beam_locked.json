@@ -1,0 +1,33 @@
+{
+  "arms": [
+    "direct",
+    "contract"
+  ],
+  "chosen": "contract",
+  "code": "8844d0fa6c1b1a0e9c0bbed08c043ab3bd5a620b6c46af2a2f5cacf4b7aef9db",
+  "dev": {
+    "cautious": {
+      "C": 107,
+      "H": 75,
+      "O": 178
+    },
+    "contract": {
+      "C": 121,
+      "H": 58,
+      "O": 181
+    },
+    "direct": {
+      "C": 65,
+      "H": 110,
+      "O": 185
+    },
+    "transfer": {
+      "C": 116,
+      "H": 78,
+      "O": 166
+    }
+  },
+  "extension": "a94989e1fe979cae48a01dd871d386064588a35130e96d6d66214f4caf20e2a3",
+  "frozen_utc": "2026-12-14T19:55:21.065000+00:00",
+  "source": "d2141bb60182943c274aab4d53c2eb62a71af00f062b7d755706c1017369e0bb"
+}

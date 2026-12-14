@@ -1,0 +1,15 @@
+{
+  "evidence_sha256": "132d48effccb7b316c79eed794dc21d3fc52e4fe3fcae1373e9cfc32a26b6e27",
+  "gold_sha256": "b740387da0c572312e71c193b999318d37e253f029414b5b358dc32444535863",
+  "input_characters": 13670066,
+  "max_len": 111662,
+  "n": 500,
+  "subsets": {
+    "knowledge-update": 78,
+    "multi-session": 133,
+    "single-session-assistant": 56,
+    "single-session-preference": 30,
+    "single-session-user": 70,
+    "temporal-reasoning": 133
+  }
+}

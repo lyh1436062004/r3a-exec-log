@@ -1,0 +1,32 @@
+[
+  {
+    "provider": "dashscope",
+    "model": "deepseek-v4.1-flash-1017",
+    "utc": "2026-12-14T19:39:40.510477+00:00",
+    "same_as_previous_bailian": false,
+    "ok": false,
+    "status": 401,
+    "error_code": "invalid_api_key"
+  },
+  {
+    "provider": "workspace",
+    "model": "deepseek-v4.1-flash-1017",
+    "utc": "2026-12-14T19:39:41.548488+00:00",
+    "same_as_previous_bailian": false,
+    "ok": false,
+    "status": 401,
+    "error_code": "invalid_api_key"
+  },
+  {
+    "provider": "native",
+    "model": "deepseek-flash",
+    "utc": "2026-12-14T19:39:42.307154+00:00",
+    "same_as_previous_bailian": false,
+    "ok": true,
+    "status": 200,
+    "returned": "deepseek-flash",
+    "valid_json": true,
+    "no_thinking": true,
+    "tokens": 47
+  }
+]

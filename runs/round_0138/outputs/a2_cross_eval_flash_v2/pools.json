@@ -1,0 +1,35 @@
+{
+  "H": {
+    "chars": 13490614,
+    "max_chars": 9219,
+    "memory_counts": {
+      "10": 153,
+      "11": 455,
+      "12": 1327,
+      "6": 6,
+      "7": 23,
+      "8": 35,
+      "9": 34
+    },
+    "n": 2033,
+    "split": {
+      "check": 1559,
+      "dev": 474
+    },
+    "view_signature": "8140f4a3a46bf7a618fbeff96d18501294edd47663646a1663efa52d883b6c4a"
+  },
+  "L": {
+    "chars": 29104314,
+    "max_chars": 266456,
+    "memory_counts": {
+      "19": 11,
+      "20": 489
+    },
+    "n": 500,
+    "split": {
+      "check": 372,
+      "dev": 128
+    },
+    "view_signature": "e63c67e63ee178f97cc0c4d6bddd9b5c80d2034c0515ef9f95a6df675034e3d3"
+  }
+}

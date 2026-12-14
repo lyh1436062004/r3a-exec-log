@@ -1,0 +1,11 @@
+{
+  "evidence_sha256": "b70d9c129faf92bb99c69e16c9fbc6583b314d0b9d27943abe0425b201e1b63c",
+  "gold_sha256": "076858c993be20781a1b2a382f9b22010c3b72f81ed4d26d47016726ce54d14c",
+  "input_characters": 1479526,
+  "max_len": 11274,
+  "n": 200,
+  "subsets": {
+    "ruler_qa1_197K": 100,
+    "ruler_qa2_421K": 100
+  }
+}

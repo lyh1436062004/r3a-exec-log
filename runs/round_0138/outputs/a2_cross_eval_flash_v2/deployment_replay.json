@@ -1,0 +1,28 @@
+{
+  "code": "debfaff97a669c9b8e8ebebfc72f2ace8b2ba0b317575a8d133beab78795e1c1",
+  "conservative_long": {
+    "matched": 500,
+    "visible_units": 18895,
+    "withheld": 45
+  },
+  "interpretation": "Replay of cached posteriors, admission decisions, pre-judge requests and exact answers. Not a fresh model run.",
+  "mismatches": 0,
+  "network_calls": 0,
+  "profiles": {
+    "B": {
+      "matched": 1800,
+      "visible_units": 132528,
+      "withheld": 0
+    },
+    "H": {
+      "matched": 2033,
+      "visible_units": 23242,
+      "withheld": 0
+    },
+    "L": {
+      "matched": 500,
+      "visible_units": 20506,
+      "withheld": 18
+    }
+  }
+}
