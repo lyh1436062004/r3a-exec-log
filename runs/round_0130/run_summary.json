@@ -1,0 +1,27 @@
+{
+  "round": "round_0130",
+  "date": "2026-12-15",
+  "task": "更正研究一的范围，恢复 A2 多关系决策定义并另存图 2",
+  "scope": "A2 逐条估计支持、反驳、已被取代、当前有效、错绑、证据不足六类关系，以六动作代价矩阵权衡幻觉和漏答，并结合时间与条件约束。多模态的拟议贡献在于跨模态的属性取代判断和证据组合验证。",
+  "reference": "核对脚本/3.0 及 longmemeval_flash_v1 中的 a2_schema.py、a2_stage1_estimator.py、a2_stage2_decision.py。未改动原文件。",
+  "verification": "原生 PowerPoint 对象排版，双页无位图。已在 PowerPoint 渲染和逐页检查。主图 PDF 为单页矢量图，PNG 为 3600 × 2325。",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "D": 29,
+    "??": 171,
+    "M": 9
+  },
+  "outputs": [
+    "framework.pptx",
+    "framework.pdf",
+    "framework.png",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "sha256": {
+    "framework.pdf": "B6960901866DB4A920D5798EAF1CE51935F7794353A74432BDDDC45274FACF28",
+    "framework.png": "0C6EBECECCFD7E55DCD68A8099069C7D1E8E046C8FA51C01F77A9C4EB96CC432",
+    "framework.pptx": "D91DD45525B8135B526AED641457E3291C8046A89C3DB2AFB66A864238AF6FC1"
+  }
+}
