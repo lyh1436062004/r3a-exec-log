@@ -1,0 +1,142 @@
+{
+  "round": "round_0134",
+  "date": "2026-12-15",
+  "task": "复核 7 月 UA3 的 1.81% 与 53.29% 并对齐正确率口径",
+  "historical_source": "https://github.com/lyh1436062004/r3a-exec-log/tree/34358f2/runs/round_0042",
+  "original_experiment_date": "2026-07-14",
+  "findings": [
+    "36/1987 为历史原本不正确题的 A0 复跑翻正数；462/867 为严格支持且 A0 仍失误子集的 UA3 恢复数。",
+    "同分母 896 题的准确率从 29/896 提高到 480/896，净增加 451 道正确题，绝对提升 50.33 个百分点。",
+    "UA3 使用审计先验选择记忆，额外加关系使用提示在 867 题中较 UA2 净多答对 37 道。",
+    "12 月 24.20% 指实际召回的 Medium 支持证据池上的直答幻觉率。"
+  ],
+  "counts": {
+    "july": {
+      "before_frozen_medium_long": {
+        "n": 1987,
+        "counts": {
+          "A0": {
+            "correct": 36,
+            "hallucination": 1557,
+            "omission": 394
+          }
+        },
+        "selection": "all archived baseline non-correct"
+      },
+      "strict_supported": {
+        "n": 896,
+        "counts": {
+          "A0": {
+            "correct": 29,
+            "hallucination": 770,
+            "omission": 97
+          },
+          "A6": {
+            "correct": 293,
+            "hallucination": 567,
+            "omission": 36
+          },
+          "UA1": {
+            "correct": 298,
+            "hallucination": 555,
+            "omission": 43
+          },
+          "UA2": {
+            "correct": 443,
+            "hallucination": 370,
+            "omission": 83
+          },
+          "UA3": {
+            "correct": 480,
+            "hallucination": 332,
+            "omission": 84
+          }
+        },
+        "transitions_A0_to_UA3": {
+          "hallucination -> correct": 416,
+          "hallucination -> hallucination": 312,
+          "omission -> correct": 46,
+          "hallucination -> omission": 42,
+          "omission -> omission": 40,
+          "omission -> hallucination": 11,
+          "correct -> correct": 18,
+          "correct -> hallucination": 9,
+          "correct -> omission": 2
+        },
+        "net_correct_pp": 50.334821
+      },
+      "strict_with_A0_still_wrong": {
+        "n": 867,
+        "counts": {
+          "A0": {
+            "correct": 0,
+            "hallucination": 770,
+            "omission": 97
+          },
+          "A6": {
+            "correct": 271,
+            "hallucination": 560,
+            "omission": 36
+          },
+          "UA1": {
+            "correct": 278,
+            "hallucination": 546,
+            "omission": 43
+          },
+          "UA2": {
+            "correct": 425,
+            "hallucination": 361,
+            "omission": 81
+          },
+          "UA3": {
+            "correct": 462,
+            "hallucination": 323,
+            "omission": 82
+          }
+        }
+      },
+      "strict_with_every_annotated_evidence_supported_on_archival_audit": 681,
+      "judge_snapshot_labels": {
+        "A0": {
+          "deepseek-chat": 1987
+        },
+        "A6": {
+          "deepseek-chat": 896
+        },
+        "UA1": {
+          "deepseek-chat": 896
+        },
+        "UA2": {
+          "deepseek-chat": 896
+        },
+        "UA3": {
+          "deepseek-chat": 896
+        }
+      }
+    },
+    "flash": {
+      "n": 2033,
+      "direct": {
+        "H": 492,
+        "C": 1386,
+        "O": 155
+      },
+      "A2": {
+        "C": 1427,
+        "O": 180,
+        "H": 426
+      },
+      "wrong_to_correct": 150,
+      "correct_to_wrong": 109,
+      "baseline_wrong": 647
+    }
+  },
+  "model_requests": 0,
+  "project_files_modified": [],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
