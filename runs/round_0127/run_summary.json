@@ -1,0 +1,28 @@
+{
+  "round": "round_0127",
+  "date": "2026-12-15",
+  "task": "以多模态交互类型衔接文本反证、跨模态冲突裁决与跨模态证据组合，梳理开题报告框架",
+  "scope": "文献定义核对、已有结果梳理、研究框架与验证方案。未进行新的模型或数据集评测。",
+  "sources": [
+    "https://proceedings.iclr.cc/paper_files/paper/2026/hash/13192e17060e78eee6c5425740989181-Abstract-Conference.html",
+    "https://arxiv.org/html/2509.23744v4#S2.SS2",
+    "https://arxiv.org/html/2512.13564v2#S5.SS3.SSS4",
+    "https://aclanthology.org/2026.acl-long.1892/",
+    "https://arxiv.org/html/2601.03515#A1.SS3",
+    "runs/round_0118/SUMMARY.md",
+    "runs/round_0125/SUMMARY.md",
+    "runs/round_0126/SUMMARY.md"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
