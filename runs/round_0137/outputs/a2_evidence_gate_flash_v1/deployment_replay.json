@@ -1,0 +1,17 @@
+{
+  "matched": {
+    "H": {
+      "conservative": 2033,
+      "no_count_veto": 2033,
+      "primary": 2033
+    },
+    "L": {
+      "conservative": 500,
+      "no_count_veto": 500,
+      "primary": 500
+    }
+  },
+  "mismatches": 0,
+  "network_calls": 0,
+  "scope": "Cached Flash estimates and completions. Replay checks action, prompt digest, pre-judge request hashes and exact answer text for all deployment presets."
+}

@@ -1,0 +1,10 @@
+{
+  "model": "deepseek-flash",
+  "primary_changed": false,
+  "goal": "Post hoc judge stability audit after both primary results were available. No candidate updates or new answer generation.",
+  "population": "All 2033 + 500 original pairs, all stored direct and locked answers, identical same-case strings graded once within this repeat.",
+  "order": "Ascending SHA256 of 4624/case/text within case. Case ID, order and arm labels never enter any API message.",
+  "cache": "New local namespace fresh-v1. Reuse inside this audit only, all original rating caches excluded.",
+  "scoring": "Unchanged gold-only HaluMem judge and official LongMemEval QA templates with the original error classification and tiebreak.",
+  "report": "Each dataset separately. Recompute relative reduction against regraded direct labels and label crossovers. This uses the same automated judge family, not independent human review."
+}

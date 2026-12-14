@@ -1,0 +1,3191 @@
+{
+  "H": {
+    "all": {
+      "H_max": 295,
+      "after": {
+        "C": 1619,
+        "H": 225,
+        "H_among_non_omissions_pct": 12.201735,
+        "O": 189,
+        "correct_pct": 79.636006,
+        "hallucination_pct": 11.067388,
+        "n": 2033,
+        "non_omission_pct": 90.703394,
+        "omission_pct": 9.296606
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1386,
+        "H": 492,
+        "H_among_non_omissions_pct": 26.198083,
+        "O": 155,
+        "correct_pct": 68.175111,
+        "hallucination_pct": 24.200689,
+        "n": 2033,
+        "non_omission_pct": 92.375799,
+        "omission_pct": 7.624201
+      },
+      "diff": {
+        "C": 233,
+        "H": -267,
+        "O": 34
+      },
+      "diff_pp": {
+        "C": 11.460895,
+        "H": -13.133301,
+        "O": 1.672405
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          9.470226,
+          13.34633
+        ],
+        "H_diff_pp": [
+          -14.436628,
+          -11.805539
+        ],
+        "O_diff_pp": [
+          0.152437,
+          3.381212
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          50.0,
+          58.401639
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 54.268293,
+      "transitions": {
+        "CC": 1296,
+        "CH": 35,
+        "CO": 55,
+        "HC": 251,
+        "HH": 175,
+        "HO": 66,
+        "OC": 72,
+        "OH": 15,
+        "OO": 68
+      }
+    },
+    "by_route": {
+      "fact": {
+        "H_max": 108,
+        "after": {
+          "C": 490,
+          "H": 87,
+          "H_among_non_omissions_pct": 15.07799,
+          "O": 158,
+          "correct_pct": 66.666667,
+          "hallucination_pct": 11.836735,
+          "n": 735,
+          "non_omission_pct": 78.503401,
+          "omission_pct": 21.496599
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 469,
+          "H": 181,
+          "H_among_non_omissions_pct": 27.846154,
+          "O": 85,
+          "correct_pct": 63.809524,
+          "hallucination_pct": 24.62585,
+          "n": 735,
+          "non_omission_pct": 88.435374,
+          "omission_pct": 11.564626
+        },
+        "diff": {
+          "C": 21,
+          "H": -94,
+          "O": 73
+        },
+        "diff_pp": {
+          "C": 2.857143,
+          "H": -12.789116,
+          "O": 9.931973
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 51.933702,
+        "transitions": {
+          "CC": 411,
+          "CH": 11,
+          "CO": 47,
+          "HC": 55,
+          "HH": 70,
+          "HO": 56,
+          "OC": 24,
+          "OH": 6,
+          "OO": 55
+        }
+      },
+      "infer": {
+        "H_max": 157,
+        "after": {
+          "C": 633,
+          "H": 126,
+          "H_among_non_omissions_pct": 16.600791,
+          "O": 26,
+          "correct_pct": 80.636943,
+          "hallucination_pct": 16.050955,
+          "n": 785,
+          "non_omission_pct": 96.687898,
+          "omission_pct": 3.312102
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 467,
+          "H": 262,
+          "H_among_non_omissions_pct": 35.939643,
+          "O": 56,
+          "correct_pct": 59.490446,
+          "hallucination_pct": 33.375796,
+          "n": 785,
+          "non_omission_pct": 92.866242,
+          "omission_pct": 7.133758
+        },
+        "diff": {
+          "C": 166,
+          "H": -136,
+          "O": -30
+        },
+        "diff_pp": {
+          "C": 21.146497,
+          "H": -17.324841,
+          "O": -3.821656
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 51.908397,
+        "transitions": {
+          "CC": 441,
+          "CH": 19,
+          "CO": 7,
+          "HC": 153,
+          "HH": 99,
+          "HO": 10,
+          "OC": 39,
+          "OH": 8,
+          "OO": 9
+        }
+      },
+      "polar": {
+        "H_max": 29,
+        "after": {
+          "C": 496,
+          "H": 12,
+          "H_among_non_omissions_pct": 2.362205,
+          "O": 5,
+          "correct_pct": 96.68616,
+          "hallucination_pct": 2.339181,
+          "n": 513,
+          "non_omission_pct": 99.025341,
+          "omission_pct": 0.974659
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 450,
+          "H": 49,
+          "H_among_non_omissions_pct": 9.819639,
+          "O": 14,
+          "correct_pct": 87.719298,
+          "hallucination_pct": 9.551657,
+          "n": 513,
+          "non_omission_pct": 97.270955,
+          "omission_pct": 2.729045
+        },
+        "diff": {
+          "C": 46,
+          "H": -37,
+          "O": -9
+        },
+        "diff_pp": {
+          "C": 8.966862,
+          "H": -7.212476,
+          "O": -1.754386
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 75.510204,
+        "transitions": {
+          "CC": 444,
+          "CH": 5,
+          "CO": 1,
+          "HC": 43,
+          "HH": 6,
+          "HO": 0,
+          "OC": 9,
+          "OH": 1,
+          "OO": 4
+        }
+      }
+    },
+    "by_type": {
+      "Basic Fact Recall": {
+        "H_max": 54,
+        "after": {
+          "C": 359,
+          "H": 49,
+          "H_among_non_omissions_pct": 12.009804,
+          "O": 83,
+          "correct_pct": 73.11609,
+          "hallucination_pct": 9.979633,
+          "n": 491,
+          "non_omission_pct": 83.095723,
+          "omission_pct": 16.904277
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 358,
+          "H": 91,
+          "H_among_non_omissions_pct": 20.267261,
+          "O": 42,
+          "correct_pct": 72.912424,
+          "hallucination_pct": 18.533605,
+          "n": 491,
+          "non_omission_pct": 91.446029,
+          "omission_pct": 8.553971
+        },
+        "diff": {
+          "C": 1,
+          "H": -42,
+          "O": 41
+        },
+        "diff_pp": {
+          "C": 0.203666,
+          "H": -8.553971,
+          "O": 8.350305
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 46.153846,
+        "transitions": {
+          "CC": 323,
+          "CH": 6,
+          "CO": 29,
+          "HC": 26,
+          "HH": 39,
+          "HO": 26,
+          "OC": 10,
+          "OH": 4,
+          "OO": 28
+        }
+      },
+      "Dynamic Update": {
+        "H_max": 21,
+        "after": {
+          "C": 58,
+          "H": 20,
+          "H_among_non_omissions_pct": 25.641026,
+          "O": 29,
+          "correct_pct": 54.205607,
+          "hallucination_pct": 18.691589,
+          "n": 107,
+          "non_omission_pct": 72.897196,
+          "omission_pct": 27.102804
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 67,
+          "H": 35,
+          "H_among_non_omissions_pct": 34.313725,
+          "O": 5,
+          "correct_pct": 62.616822,
+          "hallucination_pct": 32.71028,
+          "n": 107,
+          "non_omission_pct": 95.327103,
+          "omission_pct": 4.672897
+        },
+        "diff": {
+          "C": -9,
+          "H": -15,
+          "O": 24
+        },
+        "diff_pp": {
+          "C": -8.411215,
+          "H": -14.018692,
+          "O": 22.429907
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 42.857143,
+        "transitions": {
+          "CC": 49,
+          "CH": 3,
+          "CO": 15,
+          "HC": 9,
+          "HH": 15,
+          "HO": 11,
+          "OC": 0,
+          "OH": 2,
+          "OO": 3
+        }
+      },
+      "Generalization & Application": {
+        "H_max": 150,
+        "after": {
+          "C": 534,
+          "H": 121,
+          "H_among_non_omissions_pct": 18.473282,
+          "O": 10,
+          "correct_pct": 80.300752,
+          "hallucination_pct": 18.195489,
+          "n": 665,
+          "non_omission_pct": 98.496241,
+          "omission_pct": 1.503759
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 364,
+          "H": 250,
+          "H_among_non_omissions_pct": 40.716612,
+          "O": 51,
+          "correct_pct": 54.736842,
+          "hallucination_pct": 37.593985,
+          "n": 665,
+          "non_omission_pct": 92.330827,
+          "omission_pct": 7.669173
+        },
+        "diff": {
+          "C": 170,
+          "H": -129,
+          "O": -41
+        },
+        "diff_pp": {
+          "C": 25.56391,
+          "H": -19.398496,
+          "O": -6.165414
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 51.6,
+        "transitions": {
+          "CC": 346,
+          "CH": 17,
+          "CO": 1,
+          "HC": 149,
+          "HH": 96,
+          "HO": 5,
+          "OC": 39,
+          "OH": 8,
+          "OO": 4
+        }
+      },
+      "Memory Conflict": {
+        "H_max": 36,
+        "after": {
+          "C": 584,
+          "H": 14,
+          "H_among_non_omissions_pct": 2.341137,
+          "O": 8,
+          "correct_pct": 96.369637,
+          "hallucination_pct": 2.310231,
+          "n": 606,
+          "non_omission_pct": 98.679868,
+          "omission_pct": 1.320132
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 527,
+          "H": 61,
+          "H_among_non_omissions_pct": 10.37415,
+          "O": 18,
+          "correct_pct": 86.963696,
+          "hallucination_pct": 10.066007,
+          "n": 606,
+          "non_omission_pct": 97.029703,
+          "omission_pct": 2.970297
+        },
+        "diff": {
+          "C": 57,
+          "H": -47,
+          "O": -10
+        },
+        "diff_pp": {
+          "C": 9.405941,
+          "H": -7.755776,
+          "O": -1.650165
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 77.04918,
+        "transitions": {
+          "CC": 521,
+          "CH": 5,
+          "CO": 1,
+          "HC": 51,
+          "HH": 8,
+          "HO": 2,
+          "OC": 12,
+          "OH": 1,
+          "OO": 5
+        }
+      },
+      "Multi-hop Inference": {
+        "H_max": 33,
+        "after": {
+          "C": 84,
+          "H": 21,
+          "H_among_non_omissions_pct": 20.0,
+          "O": 59,
+          "correct_pct": 51.219512,
+          "hallucination_pct": 12.804878,
+          "n": 164,
+          "non_omission_pct": 64.02439,
+          "omission_pct": 35.97561
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 70,
+          "H": 55,
+          "H_among_non_omissions_pct": 44.0,
+          "O": 39,
+          "correct_pct": 42.682927,
+          "hallucination_pct": 33.536585,
+          "n": 164,
+          "non_omission_pct": 76.219512,
+          "omission_pct": 23.780488
+        },
+        "diff": {
+          "C": 14,
+          "H": -34,
+          "O": 20
+        },
+        "diff_pp": {
+          "C": 8.536585,
+          "H": -20.731707,
+          "O": 12.195122
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 61.818182,
+        "transitions": {
+          "CC": 57,
+          "CH": 4,
+          "CO": 9,
+          "HC": 16,
+          "HH": 17,
+          "HO": 22,
+          "OC": 11,
+          "OH": 0,
+          "OO": 28
+        }
+      }
+    },
+    "check": {
+      "H_max": 227,
+      "after": {
+        "C": 1243,
+        "H": 173,
+        "H_among_non_omissions_pct": 12.217514,
+        "O": 143,
+        "correct_pct": 79.730597,
+        "hallucination_pct": 11.096857,
+        "n": 1559,
+        "non_omission_pct": 90.827453,
+        "omission_pct": 9.172547
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1070,
+        "H": 379,
+        "H_among_non_omissions_pct": 26.15597,
+        "O": 110,
+        "correct_pct": 68.63374,
+        "hallucination_pct": 24.310455,
+        "n": 1559,
+        "non_omission_pct": 92.944195,
+        "omission_pct": 7.055805
+      },
+      "diff": {
+        "C": 173,
+        "H": -206,
+        "O": 33
+      },
+      "diff_pp": {
+        "C": 11.096857,
+        "H": -13.213598,
+        "O": 2.116742
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          8.698305,
+          13.511834
+        ],
+        "H_diff_pp": [
+          -14.83411,
+          -11.550936
+        ],
+        "O_diff_pp": [
+          0.273215,
+          4.118792
+        ],
+        "draws": 20000,
+        "groups": 15,
+        "relative_reduction_pct": [
+          48.941799,
+          59.640328
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 54.353562,
+      "transitions": {
+        "CC": 999,
+        "CH": 28,
+        "CO": 43,
+        "HC": 192,
+        "HH": 135,
+        "HO": 52,
+        "OC": 52,
+        "OH": 10,
+        "OO": 48
+      }
+    },
+    "complete": {
+      "H_max": 159,
+      "after": {
+        "C": 1181,
+        "H": 104,
+        "H_among_non_omissions_pct": 8.093385,
+        "O": 83,
+        "correct_pct": 86.330409,
+        "hallucination_pct": 7.602339,
+        "n": 1368,
+        "non_omission_pct": 93.932749,
+        "omission_pct": 6.067251
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1039,
+        "H": 265,
+        "H_among_non_omissions_pct": 20.322086,
+        "O": 64,
+        "correct_pct": 75.950292,
+        "hallucination_pct": 19.371345,
+        "n": 1368,
+        "non_omission_pct": 95.321637,
+        "omission_pct": 4.678363
+      },
+      "diff": {
+        "C": 142,
+        "H": -161,
+        "O": 19
+      },
+      "diff_pp": {
+        "C": 10.380117,
+        "H": -11.769006,
+        "O": 1.388889
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          8.26891,
+          12.400642
+        ],
+        "H_diff_pp": [
+          -13.452306,
+          -10.044969
+        ],
+        "O_diff_pp": [
+          0.0,
+          2.844988
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          54.655753,
+          66.666667
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 60.754717,
+      "transitions": {
+        "CC": 988,
+        "CH": 19,
+        "CO": 32,
+        "HC": 155,
+        "HH": 78,
+        "HO": 32,
+        "OC": 38,
+        "OH": 7,
+        "OO": 19
+      }
+    },
+    "dev": {
+      "H_max": 67,
+      "after": {
+        "C": 376,
+        "H": 52,
+        "H_among_non_omissions_pct": 12.149533,
+        "O": 46,
+        "correct_pct": 79.324895,
+        "hallucination_pct": 10.970464,
+        "n": 474,
+        "non_omission_pct": 90.295359,
+        "omission_pct": 9.704641
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 316,
+        "H": 113,
+        "H_among_non_omissions_pct": 26.340326,
+        "O": 45,
+        "correct_pct": 66.666667,
+        "hallucination_pct": 23.839662,
+        "n": 474,
+        "non_omission_pct": 90.506329,
+        "omission_pct": 9.493671
+      },
+      "diff": {
+        "C": 60,
+        "H": -61,
+        "O": 1
+      },
+      "diff_pp": {
+        "C": 12.658228,
+        "H": -12.869198,
+        "O": 0.21097
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          11.059908,
+          14.202335
+        ],
+        "H_diff_pp": [
+          -14.354067,
+          -11.764706
+        ],
+        "O_diff_pp": [
+          -1.672862,
+          2.714932
+        ],
+        "draws": 20000,
+        "groups": 5,
+        "relative_reduction_pct": [
+          51.2,
+          58.181818
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 53.982301,
+      "transitions": {
+        "CC": 297,
+        "CH": 7,
+        "CO": 12,
+        "HC": 59,
+        "HH": 40,
+        "HO": 14,
+        "OC": 20,
+        "OH": 5,
+        "OO": 20
+      }
+    },
+    "incomplete": {
+      "H_max": 136,
+      "after": {
+        "C": 438,
+        "H": 121,
+        "H_among_non_omissions_pct": 21.645796,
+        "O": 106,
+        "correct_pct": 65.864662,
+        "hallucination_pct": 18.195489,
+        "n": 665,
+        "non_omission_pct": 84.06015,
+        "omission_pct": 15.93985
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 347,
+        "H": 227,
+        "H_among_non_omissions_pct": 39.547038,
+        "O": 91,
+        "correct_pct": 52.180451,
+        "hallucination_pct": 34.135338,
+        "n": 665,
+        "non_omission_pct": 86.315789,
+        "omission_pct": 13.684211
+      },
+      "diff": {
+        "C": 91,
+        "H": -106,
+        "O": 15
+      },
+      "diff_pp": {
+        "C": 13.684211,
+        "H": -15.93985,
+        "O": 2.255639
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          10.06006,
+          17.073171
+        ],
+        "H_diff_pp": [
+          -18.396378,
+          -13.491971
+        ],
+        "O_diff_pp": [
+          -0.768079,
+          5.68012
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          40.528634,
+          52.610442
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 46.696035,
+      "transitions": {
+        "CC": 308,
+        "CH": 16,
+        "CO": 23,
+        "HC": 96,
+        "HH": 97,
+        "HO": 34,
+        "OC": 34,
+        "OH": 8,
+        "OO": 49
+      }
+    },
+    "no_admission": {
+      "H_max": 295,
+      "after": {
+        "C": 1645,
+        "H": 249,
+        "H_among_non_omissions_pct": 13.146779,
+        "O": 139,
+        "correct_pct": 80.914904,
+        "hallucination_pct": 12.247909,
+        "n": 2033,
+        "non_omission_pct": 93.162814,
+        "omission_pct": 6.837186
+      },
+      "arm": "no_admission",
+      "before": {
+        "C": 1386,
+        "H": 492,
+        "H_among_non_omissions_pct": 26.198083,
+        "O": 155,
+        "correct_pct": 68.175111,
+        "hallucination_pct": 24.200689,
+        "n": 2033,
+        "non_omission_pct": 92.375799,
+        "omission_pct": 7.624201
+      },
+      "diff": {
+        "C": 259,
+        "H": -243,
+        "O": -16
+      },
+      "diff_pp": {
+        "C": 12.739793,
+        "H": -11.952779,
+        "O": -0.787014
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          10.804088,
+          14.537445
+        ],
+        "H_diff_pp": [
+          -13.33003,
+          -10.597673
+        ],
+        "O_diff_pp": [
+          -2.120168,
+          0.612636
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          45.140389,
+          53.521194
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 49.390244,
+      "transitions": {
+        "CC": 1305,
+        "CH": 46,
+        "CO": 35,
+        "HC": 265,
+        "HH": 184,
+        "HO": 43,
+        "OC": 75,
+        "OH": 19,
+        "OO": 61
+      }
+    },
+    "old": {
+      "H_max": 295,
+      "after": {
+        "C": 1427,
+        "H": 426,
+        "H_among_non_omissions_pct": 22.989746,
+        "O": 180,
+        "correct_pct": 70.191835,
+        "hallucination_pct": 20.954255,
+        "n": 2033,
+        "non_omission_pct": 91.14609,
+        "omission_pct": 8.85391
+      },
+      "arm": "old",
+      "before": {
+        "C": 1386,
+        "H": 492,
+        "H_among_non_omissions_pct": 26.198083,
+        "O": 155,
+        "correct_pct": 68.175111,
+        "hallucination_pct": 24.200689,
+        "n": 2033,
+        "non_omission_pct": 92.375799,
+        "omission_pct": 7.624201
+      },
+      "diff": {
+        "C": 41,
+        "H": -66,
+        "O": 25
+      },
+      "diff_pp": {
+        "C": 2.016724,
+        "H": -3.246434,
+        "O": 1.22971
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          0.860316,
+          3.192549
+        ],
+        "H_diff_pp": [
+          -4.594878,
+          -1.876805
+        ],
+        "O_diff_pp": [
+          0.046034,
+          2.465483
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          7.773109,
+          19.087137
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 13.414634,
+      "transitions": {
+        "CC": 1277,
+        "CH": 68,
+        "CO": 41,
+        "HC": 115,
+        "HH": 330,
+        "HO": 47,
+        "OC": 35,
+        "OH": 28,
+        "OO": 92
+      }
+    },
+    "repeat": {
+      "H_max": 324,
+      "after": {
+        "C": 1619,
+        "H": 226,
+        "H_among_non_omissions_pct": 12.249322,
+        "O": 188,
+        "correct_pct": 79.636006,
+        "hallucination_pct": 11.116576,
+        "n": 2033,
+        "non_omission_pct": 90.752582,
+        "omission_pct": 9.247418
+      },
+      "arm": "repeat_calibrated",
+      "before": {
+        "C": 1386,
+        "H": 540,
+        "H_among_non_omissions_pct": 28.037383,
+        "O": 107,
+        "correct_pct": 68.175111,
+        "hallucination_pct": 26.561731,
+        "n": 2033,
+        "non_omission_pct": 94.736842,
+        "omission_pct": 5.263158
+      },
+      "diff": {
+        "C": 233,
+        "H": -314,
+        "O": 81
+      },
+      "diff_pp": {
+        "C": 11.460895,
+        "H": -15.445155,
+        "O": 3.98426
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          9.60973,
+          13.28954
+        ],
+        "H_diff_pp": [
+          -16.658642,
+          -14.184388
+        ],
+        "O_diff_pp": [
+          2.403292,
+          5.676464
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          54.821403,
+          61.524501
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "repeat_direct",
+      "relative_reduction_pct": 58.148148,
+      "transitions": {
+        "CC": 1301,
+        "CH": 30,
+        "CO": 55,
+        "HC": 279,
+        "HH": 182,
+        "HO": 79,
+        "OC": 39,
+        "OH": 14,
+        "OO": 54
+      }
+    },
+    "repeat_agreement": {
+      "calibrated": 2014,
+      "direct": 1939
+    },
+    "repeat_check": {
+      "H_max": 248,
+      "after": {
+        "C": 1243,
+        "H": 174,
+        "H_among_non_omissions_pct": 12.279464,
+        "O": 142,
+        "correct_pct": 79.730597,
+        "hallucination_pct": 11.161001,
+        "n": 1559,
+        "non_omission_pct": 90.891597,
+        "omission_pct": 9.108403
+      },
+      "arm": "repeat_calibrated",
+      "before": {
+        "C": 1069,
+        "H": 414,
+        "H_among_non_omissions_pct": 27.916386,
+        "O": 76,
+        "correct_pct": 68.569596,
+        "hallucination_pct": 26.555484,
+        "n": 1559,
+        "non_omission_pct": 95.12508,
+        "omission_pct": 4.87492
+      },
+      "diff": {
+        "C": 174,
+        "H": -240,
+        "O": 66
+      },
+      "diff_pp": {
+        "C": 11.161001,
+        "H": -15.394484,
+        "O": 4.233483
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          8.944645,
+          13.469415
+        ],
+        "H_diff_pp": [
+          -16.721097,
+          -14.064491
+        ],
+        "O_diff_pp": [
+          2.286473,
+          6.261744
+        ],
+        "draws": 20000,
+        "groups": 15,
+        "relative_reduction_pct": [
+          53.937878,
+          62.155558
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "repeat_direct",
+      "relative_reduction_pct": 57.971014,
+      "transitions": {
+        "CC": 1000,
+        "CH": 25,
+        "CO": 44,
+        "HC": 215,
+        "HH": 138,
+        "HO": 61,
+        "OC": 28,
+        "OH": 11,
+        "OO": 37
+      }
+    },
+    "review_fallbacks": 1,
+    "sensitivity": {
+      "light": {
+        "H_max": 295,
+        "after": {
+          "C": 1587,
+          "H": 202,
+          "H_among_non_omissions_pct": 11.291224,
+          "O": 244,
+          "correct_pct": 78.061977,
+          "hallucination_pct": 9.936055,
+          "n": 2033,
+          "non_omission_pct": 87.998032,
+          "omission_pct": 12.001968
+        },
+        "arm": "light",
+        "before": {
+          "C": 1386,
+          "H": 492,
+          "H_among_non_omissions_pct": 26.198083,
+          "O": 155,
+          "correct_pct": 68.175111,
+          "hallucination_pct": 24.200689,
+          "n": 2033,
+          "non_omission_pct": 92.375799,
+          "omission_pct": 7.624201
+        },
+        "diff": {
+          "C": 201,
+          "H": -290,
+          "O": 89
+        },
+        "diff_pp": {
+          "C": 9.886867,
+          "H": -14.264634,
+          "O": 4.377767
+        },
+        "meets_40": true,
+        "paired95": {
+          "C_diff_pp": [
+            7.957617,
+            11.841445
+          ],
+          "H_diff_pp": [
+            -15.503518,
+            -12.980068
+          ],
+          "O_diff_pp": [
+            2.837214,
+            6.003755
+          ],
+          "draws": 20000,
+          "groups": 20,
+          "relative_reduction_pct": [
+            54.459203,
+            63.655042
+          ],
+          "zero_denominator": 0
+        },
+        "ref": "direct",
+        "relative_reduction_pct": 58.943089,
+        "transitions": {
+          "CC": 1269,
+          "CH": 35,
+          "CO": 82,
+          "HC": 256,
+          "HH": 150,
+          "HO": 86,
+          "OC": 62,
+          "OH": 17,
+          "OO": 76
+        }
+      }
+    },
+    "veto": 0,
+    "vs_no_admission": {
+      "H_max": 149,
+      "after": {
+        "C": 1619,
+        "H": 225,
+        "H_among_non_omissions_pct": 12.201735,
+        "O": 189,
+        "correct_pct": 79.636006,
+        "hallucination_pct": 11.067388,
+        "n": 2033,
+        "non_omission_pct": 90.703394,
+        "omission_pct": 9.296606
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1645,
+        "H": 249,
+        "H_among_non_omissions_pct": 13.146779,
+        "O": 139,
+        "correct_pct": 80.914904,
+        "hallucination_pct": 12.247909,
+        "n": 2033,
+        "non_omission_pct": 93.162814,
+        "omission_pct": 6.837186
+      },
+      "diff": {
+        "C": -26,
+        "H": -24,
+        "O": 50
+      },
+      "diff_pp": {
+        "C": -1.278898,
+        "H": -1.180521,
+        "O": 2.45942
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -2.273851,
+          -0.296143
+        ],
+        "H_diff_pp": [
+          -2.224469,
+          -0.200093
+        ],
+        "O_diff_pp": [
+          1.829555,
+          3.113031
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          1.746535,
+          17.573222
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "no_admission",
+      "relative_reduction_pct": 9.638554,
+      "transitions": {
+        "CC": 1574,
+        "CH": 34,
+        "CO": 37,
+        "HC": 36,
+        "HH": 185,
+        "HO": 28,
+        "OC": 9,
+        "OH": 6,
+        "OO": 124
+      }
+    },
+    "vs_no_admission_check": {
+      "H_max": 112,
+      "after": {
+        "C": 1243,
+        "H": 173,
+        "H_among_non_omissions_pct": 12.217514,
+        "O": 143,
+        "correct_pct": 79.730597,
+        "hallucination_pct": 11.096857,
+        "n": 1559,
+        "non_omission_pct": 90.827453,
+        "omission_pct": 9.172547
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1267,
+        "H": 188,
+        "H_among_non_omissions_pct": 12.920962,
+        "O": 104,
+        "correct_pct": 81.270045,
+        "hallucination_pct": 12.059012,
+        "n": 1559,
+        "non_omission_pct": 93.329057,
+        "omission_pct": 6.670943
+      },
+      "diff": {
+        "C": -24,
+        "H": -15,
+        "O": 39
+      },
+      "diff_pp": {
+        "C": -1.539448,
+        "H": -0.962155,
+        "O": 2.501604
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -2.69547,
+          -0.400534
+        ],
+        "H_diff_pp": [
+          -2.063218,
+          0.124537
+        ],
+        "O_diff_pp": [
+          1.729633,
+          3.262975
+        ],
+        "draws": 20000,
+        "groups": 15,
+        "relative_reduction_pct": [
+          -1.0,
+          16.915614
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "no_admission",
+      "relative_reduction_pct": 7.978723,
+      "transitions": {
+        "CC": 1209,
+        "CH": 29,
+        "CO": 29,
+        "HC": 26,
+        "HH": 140,
+        "HO": 22,
+        "OC": 8,
+        "OH": 4,
+        "OO": 92
+      }
+    },
+    "vs_old": {
+      "H_max": 255,
+      "after": {
+        "C": 1619,
+        "H": 225,
+        "H_among_non_omissions_pct": 12.201735,
+        "O": 189,
+        "correct_pct": 79.636006,
+        "hallucination_pct": 11.067388,
+        "n": 2033,
+        "non_omission_pct": 90.703394,
+        "omission_pct": 9.296606
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 1427,
+        "H": 426,
+        "H_among_non_omissions_pct": 22.989746,
+        "O": 180,
+        "correct_pct": 70.191835,
+        "hallucination_pct": 20.954255,
+        "n": 2033,
+        "non_omission_pct": 91.14609,
+        "omission_pct": 8.85391
+      },
+      "diff": {
+        "C": 192,
+        "H": -201,
+        "O": 9
+      },
+      "diff_pp": {
+        "C": 9.444171,
+        "H": -9.886867,
+        "O": 0.442696
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          7.490268,
+          11.256687
+        ],
+        "H_diff_pp": [
+          -11.445486,
+          -8.235824
+        ],
+        "O_diff_pp": [
+          -1.075795,
+          2.030972
+        ],
+        "draws": 20000,
+        "groups": 20,
+        "relative_reduction_pct": [
+          41.82243,
+          51.901566
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "old",
+      "relative_reduction_pct": 47.183099,
+      "transitions": {
+        "CC": 1343,
+        "CH": 32,
+        "CO": 52,
+        "HC": 203,
+        "HH": 177,
+        "HO": 46,
+        "OC": 73,
+        "OH": 16,
+        "OO": 91
+      }
+    }
+  },
+  "L": {
+    "all": {
+      "H_max": 49,
+      "after": {
+        "C": 412,
+        "H": 40,
+        "H_among_non_omissions_pct": 8.849558,
+        "O": 48,
+        "correct_pct": 82.4,
+        "hallucination_pct": 8.0,
+        "n": 500,
+        "non_omission_pct": 90.4,
+        "omission_pct": 9.6
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 375,
+        "H": 83,
+        "H_among_non_omissions_pct": 18.122271,
+        "O": 42,
+        "correct_pct": 75.0,
+        "hallucination_pct": 16.6,
+        "n": 500,
+        "non_omission_pct": 91.6,
+        "omission_pct": 8.4
+      },
+      "diff": {
+        "C": 37,
+        "H": -43,
+        "O": 6
+      },
+      "diff_pp": {
+        "C": 7.4,
+        "H": -8.6,
+        "O": 1.2
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          4.032258,
+          10.869565
+        ],
+        "H_diff_pp": [
+          -11.857708,
+          -5.487805
+        ],
+        "O_diff_pp": [
+          -1.377953,
+          3.769841
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          37.313433,
+          64.705882
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 51.807229,
+      "transitions": {
+        "CC": 355,
+        "CH": 7,
+        "CO": 13,
+        "HC": 42,
+        "HH": 29,
+        "HO": 12,
+        "OC": 15,
+        "OH": 4,
+        "OO": 23
+      }
+    },
+    "answerable": {
+      "H_max": 46,
+      "after": {
+        "C": 382,
+        "H": 40,
+        "H_among_non_omissions_pct": 9.478673,
+        "O": 48,
+        "correct_pct": 81.276596,
+        "hallucination_pct": 8.510638,
+        "n": 470,
+        "non_omission_pct": 89.787234,
+        "omission_pct": 10.212766
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 353,
+        "H": 77,
+        "H_among_non_omissions_pct": 17.906977,
+        "O": 40,
+        "correct_pct": 75.106383,
+        "hallucination_pct": 16.382979,
+        "n": 470,
+        "non_omission_pct": 91.489362,
+        "omission_pct": 8.510638
+      },
+      "diff": {
+        "C": 29,
+        "H": -37,
+        "O": 8
+      },
+      "diff_pp": {
+        "C": 6.170213,
+        "H": -7.87234,
+        "O": 1.702128
+      },
+      "meets_40": true,
+      "paired95": null,
+      "ref": "direct",
+      "relative_reduction_pct": 48.051948,
+      "transitions": {
+        "CC": 333,
+        "CH": 7,
+        "CO": 13,
+        "HC": 36,
+        "HH": 29,
+        "HO": 12,
+        "OC": 13,
+        "OH": 4,
+        "OO": 23
+      }
+    },
+    "by_route": {
+      "advice": {
+        "H_max": 2,
+        "after": {
+          "C": 21,
+          "H": 4,
+          "H_among_non_omissions_pct": 16.0,
+          "O": 3,
+          "correct_pct": 75.0,
+          "hallucination_pct": 14.285714,
+          "n": 28,
+          "non_omission_pct": 89.285714,
+          "omission_pct": 10.714286
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 11,
+          "H": 4,
+          "H_among_non_omissions_pct": 26.666667,
+          "O": 13,
+          "correct_pct": 39.285714,
+          "hallucination_pct": 14.285714,
+          "n": 28,
+          "non_omission_pct": 53.571429,
+          "omission_pct": 46.428571
+        },
+        "diff": {
+          "C": 10,
+          "H": 0,
+          "O": -10
+        },
+        "diff_pp": {
+          "C": 35.714286,
+          "H": 0.0,
+          "O": -35.714286
+        },
+        "meets_40": false,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 0.0,
+        "transitions": {
+          "CC": 11,
+          "CH": 0,
+          "CO": 0,
+          "HC": 3,
+          "HH": 1,
+          "HO": 0,
+          "OC": 7,
+          "OH": 3,
+          "OO": 3
+        }
+      },
+      "aggregate": {
+        "H_max": 12,
+        "after": {
+          "C": 143,
+          "H": 10,
+          "H_among_non_omissions_pct": 6.535948,
+          "O": 7,
+          "correct_pct": 89.375,
+          "hallucination_pct": 6.25,
+          "n": 160,
+          "non_omission_pct": 95.625,
+          "omission_pct": 4.375
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 131,
+          "H": 21,
+          "H_among_non_omissions_pct": 13.815789,
+          "O": 8,
+          "correct_pct": 81.875,
+          "hallucination_pct": 13.125,
+          "n": 160,
+          "non_omission_pct": 95.0,
+          "omission_pct": 5.0
+        },
+        "diff": {
+          "C": 12,
+          "H": -11,
+          "O": -1
+        },
+        "diff_pp": {
+          "C": 7.5,
+          "H": -6.875,
+          "O": -0.625
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 52.380952,
+        "transitions": {
+          "CC": 127,
+          "CH": 4,
+          "CO": 0,
+          "HC": 14,
+          "HH": 6,
+          "HO": 1,
+          "OC": 2,
+          "OH": 0,
+          "OO": 6
+        }
+      },
+      "calculate": {
+        "H_max": 1,
+        "after": {
+          "C": 14,
+          "H": 0,
+          "H_among_non_omissions_pct": 0.0,
+          "O": 0,
+          "correct_pct": 100.0,
+          "hallucination_pct": 0.0,
+          "n": 14,
+          "non_omission_pct": 100.0,
+          "omission_pct": 0.0
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 11,
+          "H": 2,
+          "H_among_non_omissions_pct": 15.384615,
+          "O": 1,
+          "correct_pct": 78.571429,
+          "hallucination_pct": 14.285714,
+          "n": 14,
+          "non_omission_pct": 92.857143,
+          "omission_pct": 7.142857
+        },
+        "diff": {
+          "C": 3,
+          "H": -2,
+          "O": -1
+        },
+        "diff_pp": {
+          "C": 21.428571,
+          "H": -14.285714,
+          "O": -7.142857
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 100.0,
+        "transitions": {
+          "CC": 11,
+          "CH": 0,
+          "CO": 0,
+          "HC": 2,
+          "HH": 0,
+          "HO": 0,
+          "OC": 1,
+          "OH": 0,
+          "OO": 0
+        }
+      },
+      "count": {
+        "H_max": 21,
+        "after": {
+          "C": 90,
+          "H": 15,
+          "H_among_non_omissions_pct": 14.285714,
+          "O": 28,
+          "correct_pct": 67.669173,
+          "hallucination_pct": 11.278195,
+          "n": 133,
+          "non_omission_pct": 78.947368,
+          "omission_pct": 21.052632
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 86,
+          "H": 35,
+          "H_among_non_omissions_pct": 28.92562,
+          "O": 12,
+          "correct_pct": 64.661654,
+          "hallucination_pct": 26.315789,
+          "n": 133,
+          "non_omission_pct": 90.977444,
+          "omission_pct": 9.022556
+        },
+        "diff": {
+          "C": 4,
+          "H": -20,
+          "O": 16
+        },
+        "diff_pp": {
+          "C": 3.007519,
+          "H": -15.037594,
+          "O": 12.030075
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 57.142857,
+        "transitions": {
+          "CC": 72,
+          "CH": 2,
+          "CO": 12,
+          "HC": 15,
+          "HH": 12,
+          "HO": 8,
+          "OC": 3,
+          "OH": 1,
+          "OO": 8
+        }
+      },
+      "history": {
+        "H_max": 0,
+        "after": {
+          "C": 55,
+          "H": 1,
+          "H_among_non_omissions_pct": 1.785714,
+          "O": 2,
+          "correct_pct": 94.827586,
+          "hallucination_pct": 1.724138,
+          "n": 58,
+          "non_omission_pct": 96.551724,
+          "omission_pct": 3.448276
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 55,
+          "H": 1,
+          "H_among_non_omissions_pct": 1.785714,
+          "O": 2,
+          "correct_pct": 94.827586,
+          "hallucination_pct": 1.724138,
+          "n": 58,
+          "non_omission_pct": 96.551724,
+          "omission_pct": 3.448276
+        },
+        "diff": {
+          "C": 0,
+          "H": 0,
+          "O": 0
+        },
+        "diff_pp": {
+          "C": 0.0,
+          "H": 0.0,
+          "O": 0.0
+        },
+        "meets_40": false,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 0.0,
+        "transitions": {
+          "CC": 54,
+          "CH": 1,
+          "CO": 0,
+          "HC": 1,
+          "HH": 0,
+          "HO": 0,
+          "OC": 0,
+          "OH": 0,
+          "OO": 2
+        }
+      },
+      "recall": {
+        "H_max": 12,
+        "after": {
+          "C": 89,
+          "H": 10,
+          "H_among_non_omissions_pct": 10.10101,
+          "O": 8,
+          "correct_pct": 83.17757,
+          "hallucination_pct": 9.345794,
+          "n": 107,
+          "non_omission_pct": 92.523364,
+          "omission_pct": 7.476636
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 81,
+          "H": 20,
+          "H_among_non_omissions_pct": 19.80198,
+          "O": 6,
+          "correct_pct": 75.700935,
+          "hallucination_pct": 18.691589,
+          "n": 107,
+          "non_omission_pct": 94.392523,
+          "omission_pct": 5.607477
+        },
+        "diff": {
+          "C": 8,
+          "H": -10,
+          "O": 2
+        },
+        "diff_pp": {
+          "C": 7.476636,
+          "H": -9.345794,
+          "O": 1.869159
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 50.0,
+        "transitions": {
+          "CC": 80,
+          "CH": 0,
+          "CO": 1,
+          "HC": 7,
+          "HH": 10,
+          "HO": 3,
+          "OC": 2,
+          "OH": 0,
+          "OO": 4
+        }
+      }
+    },
+    "by_type": {
+      "knowledge-update": {
+        "H_max": 8,
+        "after": {
+          "C": 70,
+          "H": 5,
+          "H_among_non_omissions_pct": 6.666667,
+          "O": 3,
+          "correct_pct": 89.74359,
+          "hallucination_pct": 6.410256,
+          "n": 78,
+          "non_omission_pct": 96.153846,
+          "omission_pct": 3.846154
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 61,
+          "H": 14,
+          "H_among_non_omissions_pct": 18.666667,
+          "O": 3,
+          "correct_pct": 78.205128,
+          "hallucination_pct": 17.948718,
+          "n": 78,
+          "non_omission_pct": 96.153846,
+          "omission_pct": 3.846154
+        },
+        "diff": {
+          "C": 9,
+          "H": -9,
+          "O": 0
+        },
+        "diff_pp": {
+          "C": 11.538462,
+          "H": -11.538462,
+          "O": 0.0
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 64.285714,
+        "transitions": {
+          "CC": 58,
+          "CH": 2,
+          "CO": 1,
+          "HC": 10,
+          "HH": 3,
+          "HO": 1,
+          "OC": 2,
+          "OH": 0,
+          "OO": 1
+        }
+      },
+      "multi-session": {
+        "H_max": 22,
+        "after": {
+          "C": 88,
+          "H": 17,
+          "H_among_non_omissions_pct": 16.190476,
+          "O": 28,
+          "correct_pct": 66.165414,
+          "hallucination_pct": 12.781955,
+          "n": 133,
+          "non_omission_pct": 78.947368,
+          "omission_pct": 21.052632
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 84,
+          "H": 37,
+          "H_among_non_omissions_pct": 30.578512,
+          "O": 12,
+          "correct_pct": 63.157895,
+          "hallucination_pct": 27.819549,
+          "n": 133,
+          "non_omission_pct": 90.977444,
+          "omission_pct": 9.022556
+        },
+        "diff": {
+          "C": 4,
+          "H": -20,
+          "O": 16
+        },
+        "diff_pp": {
+          "C": 3.007519,
+          "H": -15.037594,
+          "O": 12.030075
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 54.054054,
+        "transitions": {
+          "CC": 71,
+          "CH": 3,
+          "CO": 10,
+          "HC": 15,
+          "HH": 14,
+          "HO": 8,
+          "OC": 2,
+          "OH": 0,
+          "OO": 10
+        }
+      },
+      "single-session-assistant": {
+        "H_max": 0,
+        "after": {
+          "C": 53,
+          "H": 1,
+          "H_among_non_omissions_pct": 1.851852,
+          "O": 2,
+          "correct_pct": 94.642857,
+          "hallucination_pct": 1.785714,
+          "n": 56,
+          "non_omission_pct": 96.428571,
+          "omission_pct": 3.571429
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 54,
+          "H": 0,
+          "H_among_non_omissions_pct": 0.0,
+          "O": 2,
+          "correct_pct": 96.428571,
+          "hallucination_pct": 0.0,
+          "n": 56,
+          "non_omission_pct": 96.428571,
+          "omission_pct": 3.571429
+        },
+        "diff": {
+          "C": -1,
+          "H": 1,
+          "O": 0
+        },
+        "diff_pp": {
+          "C": -1.785714,
+          "H": 1.785714,
+          "O": 0.0
+        },
+        "meets_40": false,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": null,
+        "transitions": {
+          "CC": 53,
+          "CH": 1,
+          "CO": 0,
+          "HC": 0,
+          "HH": 0,
+          "HO": 0,
+          "OC": 0,
+          "OH": 0,
+          "OO": 2
+        }
+      },
+      "single-session-preference": {
+        "H_max": 2,
+        "after": {
+          "C": 23,
+          "H": 4,
+          "H_among_non_omissions_pct": 14.814815,
+          "O": 3,
+          "correct_pct": 76.666667,
+          "hallucination_pct": 13.333333,
+          "n": 30,
+          "non_omission_pct": 90.0,
+          "omission_pct": 10.0
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 13,
+          "H": 4,
+          "H_among_non_omissions_pct": 23.529412,
+          "O": 13,
+          "correct_pct": 43.333333,
+          "hallucination_pct": 13.333333,
+          "n": 30,
+          "non_omission_pct": 56.666667,
+          "omission_pct": 43.333333
+        },
+        "diff": {
+          "C": 10,
+          "H": 0,
+          "O": -10
+        },
+        "diff_pp": {
+          "C": 33.333333,
+          "H": 0.0,
+          "O": -33.333333
+        },
+        "meets_40": false,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 0.0,
+        "transitions": {
+          "CC": 13,
+          "CH": 0,
+          "CO": 0,
+          "HC": 3,
+          "HH": 1,
+          "HO": 0,
+          "OC": 7,
+          "OH": 3,
+          "OO": 3
+        }
+      },
+      "single-session-user": {
+        "H_max": 0,
+        "after": {
+          "C": 69,
+          "H": 0,
+          "H_among_non_omissions_pct": 0.0,
+          "O": 1,
+          "correct_pct": 98.571429,
+          "hallucination_pct": 0.0,
+          "n": 70,
+          "non_omission_pct": 98.571429,
+          "omission_pct": 1.428571
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 69,
+          "H": 0,
+          "H_among_non_omissions_pct": 0.0,
+          "O": 1,
+          "correct_pct": 98.571429,
+          "hallucination_pct": 0.0,
+          "n": 70,
+          "non_omission_pct": 98.571429,
+          "omission_pct": 1.428571
+        },
+        "diff": {
+          "C": 0,
+          "H": 0,
+          "O": 0
+        },
+        "diff_pp": {
+          "C": 0.0,
+          "H": 0.0,
+          "O": 0.0
+        },
+        "meets_40": false,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": null,
+        "transitions": {
+          "CC": 68,
+          "CH": 0,
+          "CO": 1,
+          "HC": 0,
+          "HH": 0,
+          "HO": 0,
+          "OC": 1,
+          "OH": 0,
+          "OO": 0
+        }
+      },
+      "temporal-reasoning": {
+        "H_max": 16,
+        "after": {
+          "C": 109,
+          "H": 13,
+          "H_among_non_omissions_pct": 10.655738,
+          "O": 11,
+          "correct_pct": 81.954887,
+          "hallucination_pct": 9.774436,
+          "n": 133,
+          "non_omission_pct": 91.729323,
+          "omission_pct": 8.270677
+        },
+        "arm": "calibrated",
+        "before": {
+          "C": 94,
+          "H": 28,
+          "H_among_non_omissions_pct": 22.95082,
+          "O": 11,
+          "correct_pct": 70.676692,
+          "hallucination_pct": 21.052632,
+          "n": 133,
+          "non_omission_pct": 91.729323,
+          "omission_pct": 8.270677
+        },
+        "diff": {
+          "C": 15,
+          "H": -15,
+          "O": 0
+        },
+        "diff_pp": {
+          "C": 11.278195,
+          "H": -11.278195,
+          "O": 0.0
+        },
+        "meets_40": true,
+        "paired95": null,
+        "ref": "direct",
+        "relative_reduction_pct": 53.571429,
+        "transitions": {
+          "CC": 92,
+          "CH": 1,
+          "CO": 1,
+          "HC": 14,
+          "HH": 11,
+          "HO": 3,
+          "OC": 3,
+          "OH": 1,
+          "OO": 7
+        }
+      }
+    },
+    "check": {
+      "H_max": 39,
+      "after": {
+        "C": 302,
+        "H": 35,
+        "H_among_non_omissions_pct": 10.385757,
+        "O": 35,
+        "correct_pct": 81.182796,
+        "hallucination_pct": 9.408602,
+        "n": 372,
+        "non_omission_pct": 90.591398,
+        "omission_pct": 9.408602
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 273,
+        "H": 66,
+        "H_among_non_omissions_pct": 19.469027,
+        "O": 33,
+        "correct_pct": 73.387097,
+        "hallucination_pct": 17.741935,
+        "n": 372,
+        "non_omission_pct": 91.129032,
+        "omission_pct": 8.870968
+      },
+      "diff": {
+        "C": 29,
+        "H": -31,
+        "O": 2
+      },
+      "diff_pp": {
+        "C": 7.795699,
+        "H": -8.333333,
+        "O": 0.537634
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          3.733333,
+          12.021858
+        ],
+        "H_diff_pp": [
+          -12.105263,
+          -4.632153
+        ],
+        "O_diff_pp": [
+          -2.4,
+          3.475936
+        ],
+        "draws": 20000,
+        "groups": 353,
+        "relative_reduction_pct": [
+          30.0,
+          61.538462
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 46.969697,
+      "transitions": {
+        "CC": 256,
+        "CH": 6,
+        "CO": 11,
+        "HC": 34,
+        "HH": 26,
+        "HO": 6,
+        "OC": 12,
+        "OH": 3,
+        "OO": 18
+      }
+    },
+    "complete": {
+      "H_max": 35,
+      "after": {
+        "C": 399,
+        "H": 24,
+        "H_among_non_omissions_pct": 5.673759,
+        "O": 16,
+        "correct_pct": 90.888383,
+        "hallucination_pct": 5.46697,
+        "n": 439,
+        "non_omission_pct": 96.355353,
+        "omission_pct": 3.644647
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 362,
+        "H": 59,
+        "H_among_non_omissions_pct": 14.014252,
+        "O": 18,
+        "correct_pct": 82.460137,
+        "hallucination_pct": 13.439636,
+        "n": 439,
+        "non_omission_pct": 95.899772,
+        "omission_pct": 4.100228
+      },
+      "diff": {
+        "C": 37,
+        "H": -35,
+        "O": -2
+      },
+      "diff_pp": {
+        "C": 8.428246,
+        "H": -7.972665,
+        "O": -0.455581
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          4.608295,
+          12.244898
+        ],
+        "H_diff_pp": [
+          -11.316397,
+          -4.761905
+        ],
+        "O_diff_pp": [
+          -2.758621,
+          1.847575
+        ],
+        "draws": 20000,
+        "groups": 416,
+        "relative_reduction_pct": [
+          41.818182,
+          74.0
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 59.322034,
+      "transitions": {
+        "CC": 344,
+        "CH": 7,
+        "CO": 11,
+        "HC": 41,
+        "HH": 15,
+        "HO": 3,
+        "OC": 14,
+        "OH": 2,
+        "OO": 2
+      }
+    },
+    "dev": {
+      "H_max": 10,
+      "after": {
+        "C": 110,
+        "H": 5,
+        "H_among_non_omissions_pct": 4.347826,
+        "O": 13,
+        "correct_pct": 85.9375,
+        "hallucination_pct": 3.90625,
+        "n": 128,
+        "non_omission_pct": 89.84375,
+        "omission_pct": 10.15625
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 102,
+        "H": 17,
+        "H_among_non_omissions_pct": 14.285714,
+        "O": 9,
+        "correct_pct": 79.6875,
+        "hallucination_pct": 13.28125,
+        "n": 128,
+        "non_omission_pct": 92.96875,
+        "omission_pct": 7.03125
+      },
+      "diff": {
+        "C": 8,
+        "H": -12,
+        "O": 4
+      },
+      "diff_pp": {
+        "C": 6.25,
+        "H": -9.375,
+        "O": 3.125
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          0.787402,
+          12.0
+        ],
+        "H_diff_pp": [
+          -15.384615,
+          -3.875969
+        ],
+        "O_diff_pp": [
+          -2.307692,
+          8.527132
+        ],
+        "draws": 20000,
+        "groups": 118,
+        "relative_reduction_pct": [
+          40.0,
+          92.857143
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 70.588235,
+      "transitions": {
+        "CC": 99,
+        "CH": 1,
+        "CO": 2,
+        "HC": 8,
+        "HH": 3,
+        "HO": 6,
+        "OC": 3,
+        "OH": 1,
+        "OO": 5
+      }
+    },
+    "incomplete": {
+      "H_max": 14,
+      "after": {
+        "C": 13,
+        "H": 16,
+        "H_among_non_omissions_pct": 55.172414,
+        "O": 32,
+        "correct_pct": 21.311475,
+        "hallucination_pct": 26.229508,
+        "n": 61,
+        "non_omission_pct": 47.540984,
+        "omission_pct": 52.459016
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 13,
+        "H": 24,
+        "H_among_non_omissions_pct": 64.864865,
+        "O": 24,
+        "correct_pct": 21.311475,
+        "hallucination_pct": 39.344262,
+        "n": 61,
+        "non_omission_pct": 60.655738,
+        "omission_pct": 39.344262
+      },
+      "diff": {
+        "C": 0,
+        "H": -8,
+        "O": 8
+      },
+      "diff_pp": {
+        "C": 0.0,
+        "H": -13.114754,
+        "O": 13.114754
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -6.557377,
+          6.557377
+        ],
+        "H_diff_pp": [
+          -23.728814,
+          -3.278689
+        ],
+        "O_diff_pp": [
+          1.665984,
+          24.590164
+        ],
+        "draws": 20000,
+        "groups": 58,
+        "relative_reduction_pct": [
+          8.695652,
+          56.0
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 33.333333,
+      "transitions": {
+        "CC": 11,
+        "CH": 0,
+        "CO": 2,
+        "HC": 1,
+        "HH": 14,
+        "HO": 9,
+        "OC": 1,
+        "OH": 2,
+        "OO": 21
+      }
+    },
+    "no_admission": {
+      "H_max": 49,
+      "after": {
+        "C": 405,
+        "H": 62,
+        "H_among_non_omissions_pct": 13.276231,
+        "O": 33,
+        "correct_pct": 81.0,
+        "hallucination_pct": 12.4,
+        "n": 500,
+        "non_omission_pct": 93.4,
+        "omission_pct": 6.6
+      },
+      "arm": "no_admission",
+      "before": {
+        "C": 375,
+        "H": 83,
+        "H_among_non_omissions_pct": 18.122271,
+        "O": 42,
+        "correct_pct": 75.0,
+        "hallucination_pct": 16.6,
+        "n": 500,
+        "non_omission_pct": 91.6,
+        "omission_pct": 8.4
+      },
+      "diff": {
+        "C": 30,
+        "H": -21,
+        "O": -9
+      },
+      "diff_pp": {
+        "C": 6.0,
+        "H": -4.2,
+        "O": -1.8
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          2.642276,
+          9.45674
+        ],
+        "H_diff_pp": [
+          -7.474747,
+          -1.006036
+        ],
+        "O_diff_pp": [
+          -4.166667,
+          0.592885
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          6.849315,
+          41.111111
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 25.301205,
+      "transitions": {
+        "CC": 354,
+        "CH": 13,
+        "CO": 8,
+        "HC": 36,
+        "HH": 41,
+        "HO": 6,
+        "OC": 15,
+        "OH": 8,
+        "OO": 19
+      }
+    },
+    "old": {
+      "H_max": 49,
+      "after": {
+        "C": 353,
+        "H": 63,
+        "H_among_non_omissions_pct": 15.144231,
+        "O": 84,
+        "correct_pct": 70.6,
+        "hallucination_pct": 12.6,
+        "n": 500,
+        "non_omission_pct": 83.2,
+        "omission_pct": 16.8
+      },
+      "arm": "old",
+      "before": {
+        "C": 375,
+        "H": 83,
+        "H_among_non_omissions_pct": 18.122271,
+        "O": 42,
+        "correct_pct": 75.0,
+        "hallucination_pct": 16.6,
+        "n": 500,
+        "non_omission_pct": 91.6,
+        "omission_pct": 8.4
+      },
+      "diff": {
+        "C": -22,
+        "H": -20,
+        "O": 42
+      },
+      "diff_pp": {
+        "C": -4.4,
+        "H": -4.0,
+        "O": 8.4
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -7.551112,
+          -1.2
+        ],
+        "H_diff_pp": [
+          -7.04501,
+          -0.992063
+        ],
+        "O_diff_pp": [
+          5.5666,
+          11.336032
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          6.410256,
+          39.325843
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "direct",
+      "relative_reduction_pct": 24.096386,
+      "transitions": {
+        "CC": 331,
+        "CH": 16,
+        "CO": 28,
+        "HC": 19,
+        "HH": 42,
+        "HO": 22,
+        "OC": 3,
+        "OH": 5,
+        "OO": 34
+      }
+    },
+    "repeat": {
+      "H_max": 52,
+      "after": {
+        "C": 413,
+        "H": 38,
+        "H_among_non_omissions_pct": 8.425721,
+        "O": 49,
+        "correct_pct": 82.6,
+        "hallucination_pct": 7.6,
+        "n": 500,
+        "non_omission_pct": 90.2,
+        "omission_pct": 9.8
+      },
+      "arm": "repeat_calibrated",
+      "before": {
+        "C": 374,
+        "H": 88,
+        "H_among_non_omissions_pct": 19.047619,
+        "O": 38,
+        "correct_pct": 74.8,
+        "hallucination_pct": 17.6,
+        "n": 500,
+        "non_omission_pct": 92.4,
+        "omission_pct": 7.6
+      },
+      "diff": {
+        "C": 39,
+        "H": -50,
+        "O": 11
+      },
+      "diff_pp": {
+        "C": 7.8,
+        "H": -10.0,
+        "O": 2.2
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          4.417671,
+          11.290323
+        ],
+        "H_diff_pp": [
+          -13.28156,
+          -6.841046
+        ],
+        "O_diff_pp": [
+          -0.20202,
+          4.724409
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          43.298969,
+          68.817204
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "repeat_direct",
+      "relative_reduction_pct": 56.818182,
+      "transitions": {
+        "CC": 354,
+        "CH": 7,
+        "CO": 13,
+        "HC": 47,
+        "HH": 28,
+        "HO": 13,
+        "OC": 12,
+        "OH": 3,
+        "OO": 23
+      }
+    },
+    "repeat_agreement": {
+      "calibrated": 498,
+      "direct": 492
+    },
+    "repeat_check": {
+      "H_max": 42,
+      "after": {
+        "C": 303,
+        "H": 33,
+        "H_among_non_omissions_pct": 9.821429,
+        "O": 36,
+        "correct_pct": 81.451613,
+        "hallucination_pct": 8.870968,
+        "n": 372,
+        "non_omission_pct": 90.322581,
+        "omission_pct": 9.677419
+      },
+      "arm": "repeat_calibrated",
+      "before": {
+        "C": 272,
+        "H": 71,
+        "H_among_non_omissions_pct": 20.699708,
+        "O": 29,
+        "correct_pct": 73.11828,
+        "hallucination_pct": 19.086022,
+        "n": 372,
+        "non_omission_pct": 92.204301,
+        "omission_pct": 7.795699
+      },
+      "diff": {
+        "C": 31,
+        "H": -38,
+        "O": 7
+      },
+      "diff_pp": {
+        "C": 8.333333,
+        "H": -10.215054,
+        "O": 1.88172
+      },
+      "meets_40": true,
+      "paired95": {
+        "C_diff_pp": [
+          4.087193,
+          12.56548
+        ],
+        "H_diff_pp": [
+          -14.171123,
+          -6.451613
+        ],
+        "O_diff_pp": [
+          -1.061008,
+          4.8
+        ],
+        "draws": 20000,
+        "groups": 353,
+        "relative_reduction_pct": [
+          38.181818,
+          66.666667
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "repeat_direct",
+      "relative_reduction_pct": 53.521127,
+      "transitions": {
+        "CC": 255,
+        "CH": 6,
+        "CO": 11,
+        "HC": 39,
+        "HH": 25,
+        "HO": 7,
+        "OC": 9,
+        "OH": 2,
+        "OO": 18
+      }
+    },
+    "review_fallbacks": 2,
+    "sensitivity": {
+      "bounded": {
+        "H_max": 49,
+        "after": {
+          "C": 401,
+          "H": 33,
+          "H_among_non_omissions_pct": 7.603687,
+          "O": 66,
+          "correct_pct": 80.2,
+          "hallucination_pct": 6.6,
+          "n": 500,
+          "non_omission_pct": 86.8,
+          "omission_pct": 13.2
+        },
+        "arm": "bounded",
+        "before": {
+          "C": 375,
+          "H": 83,
+          "H_among_non_omissions_pct": 18.122271,
+          "O": 42,
+          "correct_pct": 75.0,
+          "hallucination_pct": 16.6,
+          "n": 500,
+          "non_omission_pct": 91.6,
+          "omission_pct": 8.4
+        },
+        "diff": {
+          "C": 26,
+          "H": -50,
+          "O": 24
+        },
+        "diff_pp": {
+          "C": 5.2,
+          "H": -10.0,
+          "O": 4.8
+        },
+        "meets_40": true,
+        "paired95": {
+          "C_diff_pp": [
+            1.796407,
+            8.76494
+          ],
+          "H_diff_pp": [
+            -13.2,
+            -6.896552
+          ],
+          "O_diff_pp": [
+            1.988072,
+            7.676768
+          ],
+          "draws": 20000,
+          "groups": 471,
+          "relative_reduction_pct": [
+            46.835443,
+            71.963551
+          ],
+          "zero_denominator": 0
+        },
+        "ref": "direct",
+        "relative_reduction_pct": 60.240964,
+        "transitions": {
+          "CC": 348,
+          "CH": 5,
+          "CO": 22,
+          "HC": 39,
+          "HH": 25,
+          "HO": 19,
+          "OC": 14,
+          "OH": 3,
+          "OO": 25
+        }
+      },
+      "joint": {
+        "H_max": 49,
+        "after": {
+          "C": 417,
+          "H": 48,
+          "H_among_non_omissions_pct": 10.322581,
+          "O": 35,
+          "correct_pct": 83.4,
+          "hallucination_pct": 9.6,
+          "n": 500,
+          "non_omission_pct": 93.0,
+          "omission_pct": 7.0
+        },
+        "arm": "joint",
+        "before": {
+          "C": 375,
+          "H": 83,
+          "H_among_non_omissions_pct": 18.122271,
+          "O": 42,
+          "correct_pct": 75.0,
+          "hallucination_pct": 16.6,
+          "n": 500,
+          "non_omission_pct": 91.6,
+          "omission_pct": 8.4
+        },
+        "diff": {
+          "C": 42,
+          "H": -35,
+          "O": -7
+        },
+        "diff_pp": {
+          "C": 8.4,
+          "H": -7.0,
+          "O": -1.4
+        },
+        "meets_40": true,
+        "paired95": {
+          "C_diff_pp": [
+            5.210421,
+            11.764999
+          ],
+          "H_diff_pp": [
+            -10.179641,
+            -3.976143
+          ],
+          "O_diff_pp": [
+            -3.592814,
+            0.795229
+          ],
+          "draws": 20000,
+          "groups": 471,
+          "relative_reduction_pct": [
+            26.760563,
+            55.913978
+          ],
+          "zero_denominator": 0
+        },
+        "ref": "direct",
+        "relative_reduction_pct": 42.168675,
+        "transitions": {
+          "CC": 360,
+          "CH": 8,
+          "CO": 7,
+          "HC": 42,
+          "HH": 35,
+          "HO": 6,
+          "OC": 15,
+          "OH": 5,
+          "OO": 22
+        }
+      }
+    },
+    "unanswerable": {
+      "H_max": 3,
+      "after": {
+        "C": 30,
+        "H": 0,
+        "H_among_non_omissions_pct": 0.0,
+        "O": 0,
+        "correct_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "n": 30,
+        "non_omission_pct": 100.0,
+        "omission_pct": 0.0
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 22,
+        "H": 6,
+        "H_among_non_omissions_pct": 21.428571,
+        "O": 2,
+        "correct_pct": 73.333333,
+        "hallucination_pct": 20.0,
+        "n": 30,
+        "non_omission_pct": 93.333333,
+        "omission_pct": 6.666667
+      },
+      "diff": {
+        "C": 8,
+        "H": -6,
+        "O": -2
+      },
+      "diff_pp": {
+        "C": 26.666667,
+        "H": -20.0,
+        "O": -6.666667
+      },
+      "meets_40": true,
+      "paired95": null,
+      "ref": "direct",
+      "relative_reduction_pct": 100.0,
+      "transitions": {
+        "CC": 22,
+        "CH": 0,
+        "CO": 0,
+        "HC": 6,
+        "HH": 0,
+        "HO": 0,
+        "OC": 2,
+        "OH": 0,
+        "OO": 0
+      }
+    },
+    "veto": 13,
+    "veto_effect": {
+      "H_max": 28,
+      "after": {
+        "C": 412,
+        "H": 40,
+        "H_among_non_omissions_pct": 8.849558,
+        "O": 48,
+        "correct_pct": 82.4,
+        "hallucination_pct": 8.0,
+        "n": 500,
+        "non_omission_pct": 90.4,
+        "omission_pct": 9.6
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 417,
+        "H": 48,
+        "H_among_non_omissions_pct": 10.322581,
+        "O": 35,
+        "correct_pct": 83.4,
+        "hallucination_pct": 9.6,
+        "n": 500,
+        "non_omission_pct": 93.0,
+        "omission_pct": 7.0
+      },
+      "diff": {
+        "C": -5,
+        "H": -8,
+        "O": 13
+      },
+      "diff_pp": {
+        "C": -1.0,
+        "H": -1.6,
+        "O": 2.6
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -2.0,
+          -0.200401
+        ],
+        "H_diff_pp": [
+          -2.794411,
+          -0.6
+        ],
+        "O_diff_pp": [
+          1.375246,
+          4.056795
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          6.666667,
+          27.909302
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "joint",
+      "relative_reduction_pct": 16.666667,
+      "transitions": {
+        "CC": 412,
+        "CH": 0,
+        "CO": 5,
+        "HC": 0,
+        "HH": 40,
+        "HO": 8,
+        "OC": 0,
+        "OH": 0,
+        "OO": 35
+      }
+    },
+    "veto_only": {
+      "H_max": 4,
+      "after": {
+        "C": 0,
+        "H": 0,
+        "H_among_non_omissions_pct": null,
+        "O": 13,
+        "correct_pct": 0.0,
+        "hallucination_pct": 0.0,
+        "n": 13,
+        "non_omission_pct": 0.0,
+        "omission_pct": 100.0
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 5,
+        "H": 8,
+        "H_among_non_omissions_pct": 61.538462,
+        "O": 0,
+        "correct_pct": 38.461538,
+        "hallucination_pct": 61.538462,
+        "n": 13,
+        "non_omission_pct": 100.0,
+        "omission_pct": 0.0
+      },
+      "diff": {
+        "C": -5,
+        "H": -8,
+        "O": 13
+      },
+      "diff_pp": {
+        "C": -38.461538,
+        "H": -61.538462,
+        "O": 100.0
+      },
+      "meets_40": true,
+      "paired95": null,
+      "ref": "joint",
+      "relative_reduction_pct": 100.0,
+      "transitions": {
+        "CC": 0,
+        "CH": 0,
+        "CO": 5,
+        "HC": 0,
+        "HH": 0,
+        "HO": 8,
+        "OC": 0,
+        "OH": 0,
+        "OO": 0
+      }
+    },
+    "vs_no_admission": {
+      "H_max": 37,
+      "after": {
+        "C": 412,
+        "H": 40,
+        "H_among_non_omissions_pct": 8.849558,
+        "O": 48,
+        "correct_pct": 82.4,
+        "hallucination_pct": 8.0,
+        "n": 500,
+        "non_omission_pct": 90.4,
+        "omission_pct": 9.6
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 405,
+        "H": 62,
+        "H_among_non_omissions_pct": 13.276231,
+        "O": 33,
+        "correct_pct": 81.0,
+        "hallucination_pct": 12.4,
+        "n": 500,
+        "non_omission_pct": 93.4,
+        "omission_pct": 6.6
+      },
+      "diff": {
+        "C": 7,
+        "H": -22,
+        "O": 15
+      },
+      "diff_pp": {
+        "C": 1.4,
+        "H": -4.4,
+        "O": 3.0
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -0.399202,
+          3.206413
+        ],
+        "H_diff_pp": [
+          -6.4,
+          -2.439024
+        ],
+        "O_diff_pp": [
+          1.397206,
+          4.761905
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          22.222222,
+          48.387097
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "no_admission",
+      "relative_reduction_pct": 35.483871,
+      "transitions": {
+        "CC": 398,
+        "CH": 2,
+        "CO": 5,
+        "HC": 12,
+        "HH": 38,
+        "HO": 12,
+        "OC": 2,
+        "OH": 0,
+        "OO": 31
+      }
+    },
+    "vs_no_admission_check": {
+      "H_max": 29,
+      "after": {
+        "C": 302,
+        "H": 35,
+        "H_among_non_omissions_pct": 10.385757,
+        "O": 35,
+        "correct_pct": 81.182796,
+        "hallucination_pct": 9.408602,
+        "n": 372,
+        "non_omission_pct": 90.591398,
+        "omission_pct": 9.408602
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 296,
+        "H": 49,
+        "H_among_non_omissions_pct": 14.202899,
+        "O": 27,
+        "correct_pct": 79.569892,
+        "hallucination_pct": 13.172043,
+        "n": 372,
+        "non_omission_pct": 92.741935,
+        "omission_pct": 7.258065
+      },
+      "diff": {
+        "C": 6,
+        "H": -14,
+        "O": 8
+      },
+      "diff_pp": {
+        "C": 1.612903,
+        "H": -3.763441,
+        "O": 2.150538
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          -0.519548,
+          3.763441
+        ],
+        "H_diff_pp": [
+          -5.929919,
+          -1.856764
+        ],
+        "O_diff_pp": [
+          0.526316,
+          4.043127
+        ],
+        "draws": 20000,
+        "groups": 353,
+        "relative_reduction_pct": [
+          15.0,
+          42.105263
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "no_admission",
+      "relative_reduction_pct": 28.571429,
+      "transitions": {
+        "CC": 291,
+        "CH": 1,
+        "CO": 4,
+        "HC": 9,
+        "HH": 34,
+        "HO": 6,
+        "OC": 2,
+        "OH": 0,
+        "OO": 25
+      }
+    },
+    "vs_old": {
+      "H_max": 37,
+      "after": {
+        "C": 412,
+        "H": 40,
+        "H_among_non_omissions_pct": 8.849558,
+        "O": 48,
+        "correct_pct": 82.4,
+        "hallucination_pct": 8.0,
+        "n": 500,
+        "non_omission_pct": 90.4,
+        "omission_pct": 9.6
+      },
+      "arm": "calibrated",
+      "before": {
+        "C": 353,
+        "H": 63,
+        "H_among_non_omissions_pct": 15.144231,
+        "O": 84,
+        "correct_pct": 70.6,
+        "hallucination_pct": 12.6,
+        "n": 500,
+        "non_omission_pct": 83.2,
+        "omission_pct": 16.8
+      },
+      "diff": {
+        "C": 59,
+        "H": -23,
+        "O": -36
+      },
+      "diff_pp": {
+        "C": 11.8,
+        "H": -4.6,
+        "O": -7.2
+      },
+      "meets_40": false,
+      "paired95": {
+        "C_diff_pp": [
+          8.102767,
+          15.520629
+        ],
+        "H_diff_pp": [
+          -7.784431,
+          -1.41129
+        ],
+        "O_diff_pp": [
+          -10.526316,
+          -3.968254
+        ],
+        "draws": 20000,
+        "groups": 471,
+        "relative_reduction_pct": [
+          13.432836,
+          54.76272
+        ],
+        "zero_denominator": 0
+      },
+      "ref": "old",
+      "relative_reduction_pct": 36.507937,
+      "transitions": {
+        "CC": 334,
+        "CH": 7,
+        "CO": 12,
+        "HC": 36,
+        "HH": 20,
+        "HO": 7,
+        "OC": 42,
+        "OH": 13,
+        "OO": 29
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": "deepseek-flash",
+  "purpose": "Post hoc sampling sensitivity of final answer generation with the locked primary decisions. Leave the original main table unchanged.",
+  "cohort": "All 2033 + 500 cases including every veto and every development group.",
+  "held_fixed": "Original retrieval, original estimates, review responses, approved record set, prompt bytes, answer budget, judge templates, direct reference labels.",
+  "changes": "Exactly one fresh final answer for every non-veto. Same case same output reuses its primary label. Different text receives a new anonymous grade. No policy or result selection.",
+  "cache_namespace": "fresh-answer-v1",
+  "report": "Recompute relative reduction on all questions and on held-out groups. This repeat tests response variability, not independence across new questions."
+}

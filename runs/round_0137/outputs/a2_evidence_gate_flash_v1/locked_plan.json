@@ -1,0 +1,91 @@
+{
+  "config": {
+    "allowed": {
+      "bounded": "L",
+      "calibrated": "HL",
+      "joint": "L",
+      "light": "H",
+      "no_admission": "HL"
+    },
+    "code_sha256_lf": {
+      "22_judge.py": "57cd43a2d3880b4c1cd2df37f48ffde4ddea1d7bc8b1e31808026882a62525c4",
+      "a2_schema.py": "b9c42626002f1544a669068e51adcf01f6e3b4d0b6388ad6077de6bc844fcfe9",
+      "a2_stage0_adapter.py": "7b4141f476dd0660f1e35d1a2acd8a425b39696f258fa66e8800d01e56629532",
+      "a2_stage1_estimator.py": "13f2755bc93cb65d6828a48ac4e9b661337efc3f2615cd805a417f336228d466",
+      "a2_stage2_decision.py": "9d557afe5d353a75e82261ecf38d7aaebf77d47036aff3629d62d718227e28e4",
+      "admission.py": "76f76f285fc3d73c8d43f6307800e29ac7a0feb77ae83c5d3cb1418fc8710692",
+      "control.py": "db759c0e7f13fb3f841cc446f05c5dbe7250c7189904a6be1f6747cec31321cf",
+      "controller.py": "15723dd123499190ec80ccf1031c41ee3a9181941fadd3522ea32d7c2abad224",
+      "e1_memos_oracle_common.py": "810d27095e39ea2c6a8a07bea3347f370de52c36af547db87a949d04200609c1",
+      "flash.py": "e8512985c26870b205d92ac165643d98483b84d2a1fcabebf70b58065388884b",
+      "freeze.py": "9ef03c744814fbae259e2653b4d27715aeb6adc76df3415b6605c907a819fa23",
+      "frozen.py": "a5b7a7374daef6bb3b1fe70f2f50b51017179030989a0a39d7cef6ae00f656b6",
+      "gate.py": "e3e794a96c063e48bd3903df24a2822ca8eb0aa10c46e4129be20ba806fc7933",
+      "license.py": "49b23df1c30ffed27a6113021ed145c3fd7e08254ac4924e86bb404a1979381b",
+      "prompts.py": "641a9e89c8a42cedb83feed47543ab35cbd80cb80fb515c0a7afab60fe259a58",
+      "run_gate.py": "47b21c3fd895ae64fd39ce3bf313b18d586241faa9e3fab975c44eea9a470fe4",
+      "scoped.py": "cfd101a80c760bf5a45163f62444dd3707021199f077607f7addcb4ac069183a"
+    },
+    "control": "no_admission fixes the question-driven answer style and source view, removes priority, review, confidence-based restrictions and veto together",
+    "index_sha256": {
+      "H": "8e8cc06d95a3de1e9d2b229385dd85ae1bb8ae73eba519df24cfc44144bbf8a9",
+      "L": "5715fd9b8e38d6936e465965303b7bd4f499732f488517008c91f12006cfeee8"
+    },
+    "input_sha256": {
+      "H": "d7cee7d676670a3d37e82b9dd82118cc1176a86ccb3e1538079c29adfb43c6c8",
+      "L": "e927f1dc52baac2e0653311825afbc35facba571acf73e9f99a6cc26ab4c6e40"
+    },
+    "labels": {
+      "H": {
+        "direct": [
+          1386,
+          492,
+          155
+        ],
+        "old": [
+          1427,
+          426,
+          180
+        ]
+      },
+      "L": {
+        "direct": [
+          375,
+          83,
+          42
+        ],
+        "old": [
+          353,
+          63,
+          84
+        ]
+      }
+    },
+    "model": "deepseek-flash",
+    "primary": "calibrated",
+    "protocol_sha256": "a9115bd567c5a40a6c66c4798068f429dc2e3189b0fc9d4d136f23dc12f0b003",
+    "selection": "Among candidates passing both development targets without losing net correct, prefer low 2H+O, with an error margin below the limit. Count veto only for open enumeration, sufficiency < 0.5, strength <= 2, scope missing, <3 sessions. For facts, request support review and use stricter instructions when a key attribute is missing. No hard veto for MemOS.",
+    "sensitivity": "joint disables the count veto, bounded extends it to all weak open enumerations. light on H uses the stricter fact and original application prompts."
+  },
+  "dev": {
+    "H": {
+      "counts_CHO": [
+        376,
+        52,
+        46
+      ],
+      "digest": "4961a6157a1d8bf93f87f1a0de1bfda04853cea3f0aa2deed59604f84e8cac7d",
+      "n": 474
+    },
+    "L": {
+      "counts_CHO": [
+        110,
+        5,
+        13
+      ],
+      "digest": "6980556384e65356c7d0d842af60eb2c3bfe2d8c372665323f2d193f61b3ce2a",
+      "n": 128
+    }
+  },
+  "utc": "2026-12-14T18:40:09.730515+00:00"
+}
