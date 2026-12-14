@@ -1,0 +1,60 @@
+diff --git a/runs/round_0125/SUMMARY.md b/runs/round_0125/SUMMARY.md
+new file mode 100644
+index 0000000..b240d52
+--- /dev/null
++++ b/runs/round_0125/SUMMARY.md
+@@ -0,0 +1,15 @@
++# 智能体长期记忆交付阶段的幻觉缓解方法研究
++
++## 开题研究主线
++
++在保持记忆库、检索器和候选记忆不变的条件下，研究如何在检索完成后、生成回答前判断证据的使用资格与组合方式，减少智能体在长期记忆问答中的幻觉。总题目以记忆交付阶段统领三个研究点，纯文本和多模态的区别放到分题中。
++
++## 三个研究点
++
++| 研究点 | 主要研究问题 |
++| --- | --- |
++| 文本记忆中的反证准入与幻觉缓解 | 用户问题包含错误前提时，如何让智能体采纳历史文本中足以纠正该前提的反证？ |
++| 多模态记忆中的冲突裁决与幻觉缓解 | 图文记录对同一对象给出相互冲突的状态时，如何依据查询时点、来源和更正关系判断哪条证据有效？ |
++| 多模态记忆中的互补证据组合与幻觉缓解 | 单一模态不足以作答时，如何验证图文指向同一对象或事件，并判断它们能否共同支持答案？ |
++
++第一项关注提问前提与历史证据的关系，第二项关注候选证据之间的冲突，第三项关注相容证据的联合使用。记忆交付是方法的干预位置，最终回答是幻觉评估的对象。以上是开题命名与研究设计建议。
+diff --git a/runs/round_0125/file_change.txt b/runs/round_0125/file_change.txt
+new file mode 100644
+index 0000000..3b9fcf1
+--- /dev/null
++++ b/runs/round_0125/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0125/SUMMARY.md
++A runs/round_0125/run_summary.json
++A runs/round_0125/file_change.txt
++A runs/round_0125/diff.txt
+diff --git a/runs/round_0125/run_summary.json b/runs/round_0125/run_summary.json
+new file mode 100644
+index 0000000..6865b7f
+--- /dev/null
++++ b/runs/round_0125/run_summary.json
+@@ -0,0 +1,23 @@
++{
++  "round": "round_0125",
++  "date": "2026-12-14",
++  "task": "拟定智能体长期记忆交付阶段的幻觉缓解开题题目及三个研究点",
++  "proposal_title": "智能体长期记忆交付阶段的幻觉缓解方法研究",
++  "research_topics": [
++    "文本记忆中的反证准入",
++    "多模态记忆中的冲突裁决",
++    "多模态记忆中的互补证据组合"
++  ],
++  "project_files_modified": [],
++  "project_status_counts": {
++    "M": 9,
++    "D": 29,
++    "??": 171
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}

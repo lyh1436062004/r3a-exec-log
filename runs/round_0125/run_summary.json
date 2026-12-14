@@ -1,0 +1,23 @@
+{
+  "round": "round_0125",
+  "date": "2026-12-14",
+  "task": "拟定智能体长期记忆交付阶段的幻觉缓解开题题目及三个研究点",
+  "proposal_title": "智能体长期记忆交付阶段的幻觉缓解方法研究",
+  "research_topics": [
+    "文本记忆中的反证准入",
+    "多模态记忆中的冲突裁决",
+    "多模态记忆中的互补证据组合"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
