@@ -1,0 +1,22 @@
+{
+  "round": "round_0122",
+  "date": "2026-12-14",
+  "task": "厘清跨月份图文错绑、检索漏召回和证据协同失效的边界",
+  "sources": [
+    "https://arxiv.org/pdf/2609.32590#page=30",
+    "https://arxiv.org/pdf/2612.18117#page=26"
+  ],
+  "scope": "场景分析与归因建议，未执行实验。",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
