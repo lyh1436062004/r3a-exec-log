@@ -1,0 +1,28 @@
+{
+  "round": "round_0119",
+  "date": "2026-12-14",
+  "task": "核查多模态长期记忆在检索后使用前的冲突、错绑与互补证据利用研究",
+  "scope": "文献核查与可检验的研究假设，不运行模型或改动项目",
+  "direct_evidence": [
+    "https://arxiv.org/abs/2609.32590",
+    "https://arxiv.org/abs/2612.18117"
+  ],
+  "findings": [
+    "图文配对变化在固定内容下影响回答准确率。",
+    "图文证据均可用时仍有无依据补全的公开案例。",
+    "时间冲突、信息互补与错绑是可交叉的维度。"
+  ],
+  "limits": "没有将不正确率等同于幻觉率，未估算自然时间错绑频率，未认定方法首创。",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
