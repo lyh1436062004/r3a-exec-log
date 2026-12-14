@@ -1,0 +1,212 @@
+diff --git a/runs/round_0133/SUMMARY.md b/runs/round_0133/SUMMARY.md
+new file mode 100644
+index 0000000..88cd84e
+--- /dev/null
++++ b/runs/round_0133/SUMMARY.md
+@@ -0,0 +1,19 @@
++# HaluMem-Medium 直答幻觉率 24.20% 的统计范围
++
++24.20% 来自冻结的 MemOS 实际检索结果及随后生成的直接回答，计数为 492/2,033。原始 3,467 道历史 Medium 题中，审计没有找到任何支持的 606 题、原始标注证据字段为空的 828 题在建池时被排除。基线读取归档直答上下文。Flash 版 A2 与基线共用同一批召回结果、回答模型和评分规则。
++
++| 统计范围 | 题数 | 直答幻觉数／率 | Flash 版 A2 幻觉数／率 |
++| --- | ---: | ---: | ---: |
++| 原报告支持证据池 | 2,033 | 492／24.20% | 426／20.95% |
++| 至少有一项标注证据获完整支持，包括其他项未获支持的题 | 1,749 | 375／21.44% | 328／18.75% |
++| 只有部分支持 | 284 | 117／41.20% | 98／34.51% |
++| 每项标注证据都由检索结果完整支持，事后重算 | 1,368 | 265／19.37% | 229／16.74% |
++
++1,368 题的判定沿用历史逐项检索审计，每个标注证据项均为 `supported`，且引用至少一条有效的召回记录。该条件核查原始检索结果对已有标注的覆盖。审计可能引用多条记录共同支撑一项证据，某条记录的部分文本进入直答上下文也无法证明其全部支撑事实可见。此分组可用来近似讨论检索证据齐全时的表现。完整必要证据和输入可见性的人工核验仍缺失。
++
++## 复核依据
++
++- `outputs/halumem_a2_rule_estimator_v1/RESULTS.md` 与 `paired_cases.json` 给出同题直答和 Flash 版 A2 的判分。
++- `outputs/a2_mvp_v1/pools/memos_pool.jsonl` 中的 2,033 条 Medium 记录与逐题评分按 `case_id` 对齐，文件哈希与实验协议一致。
++- `outputs/a2_mvp_v1/pools/memos_source_snapshot.jsonl` 的 Medium 分区记录入池条件和排除原因。
++- `脚本/3.0/20_build_pool.py` 对至少一项严格支持和仅部分支持的题分别分层。逐项审计结果供离线分组使用。
+diff --git a/runs/round_0133/file_change.txt b/runs/round_0133/file_change.txt
+new file mode 100644
+index 0000000..d8b70bf
+--- /dev/null
++++ b/runs/round_0133/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0133/SUMMARY.md
++A runs/round_0133/run_summary.json
++A runs/round_0133/file_change.txt
++A runs/round_0133/diff.txt
+diff --git a/runs/round_0133/run_summary.json b/runs/round_0133/run_summary.json
+new file mode 100644
+index 0000000..4401eda
+--- /dev/null
++++ b/runs/round_0133/run_summary.json
+@@ -0,0 +1,171 @@
++{
++  "round": "round_0133",
++  "date": "2026-12-15",
++  "task": "核对 HaluMem-Medium 24.20% 直答幻觉率的分母和证据覆盖条件",
++  "annotation_id": "ebd00ec5-17fe-486c-b902-bfcce282fa5a",
++  "summary": "固定真实召回结果上的筛选题池直答比例。2,033 道题中 1,749 道至少一项获完整支持，284 道只有部分支持。全部标注项获支持的 1,368 道题中，直答幻觉率 19.37%。",
++  "cohort": {
++    "historical_medium_count": 3467,
++    "excluded_medium_counts": {
++      "empty_gold_evidence": 828,
++      "no_gold_retrieved": 606
++    },
++    "frozen_pool_sha256": "d7cee7d676670a3d37e82b9dd82118cc1176a86ccb3e1538079c29adfb43c6c8",
++    "historical_audit_sources": {
++      "input_hashed_audit": 1468,
++      "frozen_legacy_audit": 565
++    },
++    "support_status_counts_in_selected_pool": {
++      "status_not_supported": 304,
++      "status_supported": 2835,
++      "status_partially_supported": 649,
++      "status_contradicted": 14
++    }
++  },
++  "existing_label_counts": {
++    "frozen_medium_pool": {
++      "n": 2033,
++      "counts": {
++        "baseline": {
++          "C": 1386,
++          "H": 492,
++          "O": 155
++        },
++        "flash_A2": {
++          "C": 1427,
++          "H": 426,
++          "O": 180
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 24.2007,
++        "flash_A2": 20.9543
++      },
++      "reduction_pp": 3.2464,
++      "relative_pct": 13.4146
++    },
++    "any_strict_support": {
++      "n": 1749,
++      "counts": {
++        "baseline": {
++          "C": 1273,
++          "H": 375,
++          "O": 101
++        },
++        "flash_A2": {
++          "C": 1309,
++          "H": 328,
++          "O": 112
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 21.4408,
++        "flash_A2": 18.7536
++      },
++      "reduction_pp": 2.6872,
++      "relative_pct": 12.5333
++    },
++    "only_partial_support": {
++      "n": 284,
++      "counts": {
++        "baseline": {
++          "C": 113,
++          "H": 117,
++          "O": 54
++        },
++        "flash_A2": {
++          "C": 118,
++          "H": 98,
++          "O": 68
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 41.1972,
++        "flash_A2": 34.507
++      },
++      "reduction_pp": 6.6901,
++      "relative_pct": 16.2393
++    },
++    "every_audited_evidence_supported_by_retrieval": {
++      "n": 1368,
++      "counts": {
++        "baseline": {
++          "C": 1039,
++          "H": 265,
++          "O": 64
++        },
++        "flash_A2": {
++          "C": 1060,
++          "H": 229,
++          "O": 79
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 19.3713,
++        "flash_A2": 16.7398
++      },
++      "reduction_pp": 2.6316,
++      "relative_pct": 13.5849
++    },
++    "every_audited_evidence_supported_all_cited_records_visible": {
++      "n": 741,
++      "counts": {
++        "baseline": {
++          "C": 585,
++          "H": 134,
++          "O": 22
++        },
++        "flash_A2": {
++          "C": 584,
++          "H": 120,
++          "O": 37
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 18.0837,
++        "flash_A2": 16.1943
++      },
++      "reduction_pp": 1.8893,
++      "relative_pct": 10.4478
++    },
++    "every_audited_evidence_supported_at_least_one_cited_record_visible": {
++      "n": 1209,
++      "counts": {
++        "baseline": {
++          "C": 959,
++          "H": 208,
++          "O": 42
++        },
++        "flash_A2": {
++          "C": 971,
++          "H": 179,
++          "O": 59
++        }
++      },
++      "hallucination_pct": {
++        "baseline": 17.2043,
++        "flash_A2": 14.8056
++      },
++      "reduction_pp": 2.3987,
++      "relative_pct": 13.9423
++    }
++  },
++  "visibility_note": "记录级可见性基于序列化时有非空内容输出。审计使用原检索记录中的多个字段。记录可见不足以证明审计所用的全部字段或事实可见。",
++  "recompute_definition": "按 case_id 对齐。逐项全覆盖需每项历史标注证据的 status 为 supported，且 best_memory_ids 非空并全在该题实际召回记录范围内。结果只用于离线统计。",
++  "local_inputs": [
++    "outputs/halumem_a2_rule_estimator_v1/paired_cases.json",
++    "outputs/halumem_a2_rule_estimator_v1/protocol.json",
++    "outputs/a2_mvp_v1/pools/memos_pool.jsonl",
++    "outputs/a2_mvp_v1/pools/memos_source_snapshot.jsonl",
++    "脚本/3.0/20_build_pool.py",
++    "脚本/3.0/audit_gold_evidence_semantic_retrieval.py"
++  ],
++  "model_requests": 0,
++  "project_files_modified": [],
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
