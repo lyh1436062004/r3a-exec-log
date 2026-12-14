@@ -1,0 +1,57 @@
+diff --git a/runs/round_0128/file_change.txt b/runs/round_0128/file_change.txt
+new file mode 100644
+index 0000000..e5235fa
+--- /dev/null
++++ b/runs/round_0128/file_change.txt
+@@ -0,0 +1,6 @@
++A runs/round_0128/framework.pptx
++A runs/round_0128/framework.pdf
++A runs/round_0128/framework.png
++A runs/round_0128/run_summary.json
++A runs/round_0128/file_change.txt
++A runs/round_0128/diff.txt
+diff --git a/runs/round_0128/framework.pdf b/runs/round_0128/framework.pdf
+new file mode 100644
+index 0000000..72bb43c
+Binary files /dev/null and b/runs/round_0128/framework.pdf differ
+diff --git a/runs/round_0128/framework.png b/runs/round_0128/framework.png
+new file mode 100644
+index 0000000..b9b28da
+Binary files /dev/null and b/runs/round_0128/framework.png differ
+diff --git a/runs/round_0128/framework.pptx b/runs/round_0128/framework.pptx
+new file mode 100644
+index 0000000..01b3fa0
+Binary files /dev/null and b/runs/round_0128/framework.pptx differ
+diff --git a/runs/round_0128/run_summary.json b/runs/round_0128/run_summary.json
+new file mode 100644
+index 0000000..bd733fe
+--- /dev/null
++++ b/runs/round_0128/run_summary.json
+@@ -0,0 +1,27 @@
++{
++  "round": "round_0128",
++  "date": "2026-12-15",
++  "task": "绘制智能体长期记忆交付阶段的幻觉缓解研究框架图",
++  "scope": "单模态文本反证采纳为概念基础，多模态冲突裁决和证据组合并列。每项分别列出现实问题、核心挑战、科学问题和研究目标。",
++  "reference": "用户提供的开题报告图 2 与相关段落仅供结构参考。原文件未改动，未归档。",
++  "verification": "原生 PowerPoint 对象排版，双页无位图。已在 PowerPoint 渲染和逐页检查。主图 PDF 为单页矢量图，PNG 为 3600 × 2325。",
++  "project_files_modified": [],
++  "project_status_counts": {
++    "D": 29,
++    "M": 9,
++    "??": 171
++  },
++  "outputs": [
++    "framework.pptx",
++    "framework.pdf",
++    "framework.png",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ],
++  "sha256": {
++    "framework.pptx": "6E8CC23E039CF6E77E61B9134050850BDC8AB9AC026F5DF3D2F7CCD1CC4B1CAC",
++    "framework.png": "665C160487774F757802CAD3A19972DC0787C96D339FF3EC2500F591C3D84CAC",
++    "framework.pdf": "EC45F0707699E1EE02BEA38DD5986F24400B62A32C13399A6C2364BA71EB8EEF"
++  }
++}
