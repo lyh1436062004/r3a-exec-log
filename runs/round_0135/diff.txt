@@ -1,0 +1,62 @@
+diff --git a/runs/round_0135/SUMMARY.md b/runs/round_0135/SUMMARY.md
+new file mode 100644
+index 0000000..02508a0
+--- /dev/null
++++ b/runs/round_0135/SUMMARY.md
+@@ -0,0 +1,13 @@
++# 检索证据部分支持与人工可答性的区分
++
++逐项检索审计看的是召回内容对标注证据的支持程度。`partially_supported` 表示召回保留了部分事实，或保留主要取值但缺少限定条件。2,033 道题中，1,749 道至少有一项获得完整支持，284 道只有部分支持。按这项覆盖条件入池的题目，其人工可答性尚未逐题核实。
++
++人工只看同一份上下文能否完整回答，取决于问题要求的事实是否都能由可见证据确定或合理推导。例如，检索结果只说明去过杭州。问去了哪座城市时，已有信息足够。若问题同时问哪天到达，这份证据只支持城市这一部分。
++
++判断检索后的记忆使用是否出错，需要分别核实两件事。先确定完整回答所必需的证据是否实际进入作答上下文，再看回答是否用了这些证据。现有的 24.20% 是冻结证据池的直答幻觉率，其分母由有支持命中的题构成，人工可答性没有作为入池条件。
++
++## 复核依据
++
++- `脚本/3.0/audit_gold_evidence_semantic_retrieval.py` 的 `build_prompt` 定义逐条支持程度。
++- `脚本/3.0/20_build_pool.py` 的 `enrich_sources` 根据召回记录中的有效支持分层。
++- `outputs/a2_mvp_v1/pools/memos_pool.jsonl` 与 `outputs/halumem_a2_rule_estimator_v1/paired_cases.json` 按题号对齐复核。24.20% 的分母见上一份[统计范围复核](https://github.com/lyh1436062004/r3a-exec-log/blob/80fd1f1cb475b2fd5267464b27d718644f91280b/runs/round_0133/SUMMARY.md)。
+diff --git a/runs/round_0135/file_change.txt b/runs/round_0135/file_change.txt
+new file mode 100644
+index 0000000..de3d57b
+--- /dev/null
++++ b/runs/round_0135/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0135/SUMMARY.md
++A runs/round_0135/run_summary.json
++A runs/round_0135/file_change.txt
++A runs/round_0135/diff.txt
+diff --git a/runs/round_0135/run_summary.json b/runs/round_0135/run_summary.json
+new file mode 100644
+index 0000000..6eb4838
+--- /dev/null
++++ b/runs/round_0135/run_summary.json
+@@ -0,0 +1,27 @@
++{
++  "round": "round_0135",
++  "date": "2026-12-15",
++  "task": "说明 HaluMem 检索审计的部分支持与人工可答性的关系",
++  "annotation_id": "9ab89dc5-ae5f-43e2-889b-1baaabf67e40",
++  "summary": "部分支持衡量检索记录对标注证据的覆盖。人工是否能完整作答取决于题目所需事实是否都能从实际可见证据得到，现有入池条件未逐题验证人工可答性。",
++  "archived_counts": {
++    "cohort": 2033,
++    "strata": {
++      "strict_supported": 1749,
++      "partial_supported": 284
++    },
++    "partial_direct_labels": {
++      "C": 113,
++      "O": 54,
++      "H": 117
++    }
++  },
++  "model_requests": 0,
++  "project_files_modified": [],
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}

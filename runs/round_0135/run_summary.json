@@ -1,0 +1,27 @@
+{
+  "round": "round_0135",
+  "date": "2026-12-15",
+  "task": "说明 HaluMem 检索审计的部分支持与人工可答性的关系",
+  "annotation_id": "9ab89dc5-ae5f-43e2-889b-1baaabf67e40",
+  "summary": "部分支持衡量检索记录对标注证据的覆盖。人工是否能完整作答取决于题目所需事实是否都能从实际可见证据得到，现有入池条件未逐题验证人工可答性。",
+  "archived_counts": {
+    "cohort": 2033,
+    "strata": {
+      "strict_supported": 1749,
+      "partial_supported": 284
+    },
+    "partial_direct_labels": {
+      "C": 113,
+      "O": 54,
+      "H": 117
+    }
+  },
+  "model_requests": 0,
+  "project_files_modified": [],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
