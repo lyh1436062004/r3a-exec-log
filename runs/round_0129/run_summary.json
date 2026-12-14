@@ -1,0 +1,24 @@
+{
+  "round": "round_0129",
+  "date": "2026-12-15",
+  "task": "比较两份多模态技术路线与此前的研究框架",
+  "scope": "仅技术路线评议与实验建议。两份原稿只读，未运行模型实验。",
+  "sources": [
+    "https://arxiv.org/html/2609.04801v1",
+    "https://arxiv.org/html/2607.16019v1",
+    "https://arxiv.org/html/2509.23744v4#S2.SS2",
+    "runs/round_0127/SUMMARY.md"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
