@@ -1,0 +1,24 @@
+{
+  "round": "round_0124",
+  "date": "2026-12-14",
+  "task": "区分多模态长期记忆使用与当前工作上下文，明确检索后准入的研究边界",
+  "sources": [
+    "https://arxiv.org/html/2309.02427#S4.SS1",
+    "https://arxiv.org/html/2601.03515#A1.SS1",
+    "https://arxiv.org/html/2410.10813#S5.SS5",
+    "https://arxiv.org/abs/2611.41580",
+    "https://arxiv.org/abs/2609.05518"
+  ],
+  "project_files_modified": [],
+  "project_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 171
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
