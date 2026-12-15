@@ -1,0 +1,42 @@
+{
+  "round": "round_0139",
+  "date": "2026-12-15",
+  "task": "核对截图中的六个数据集和 A2 本轮实验的输入模态",
+  "original_text_only": [
+    "MemSyco-Bench",
+    "PersistBench",
+    "MemTrapBench",
+    "LongMemEval-Oracle",
+    "FactConsolidation-SH"
+  ],
+  "original_image_and_text": [
+    "LoCoMo"
+  ],
+  "this_A2_run_text_only": 6,
+  "locomo": {
+    "qa_samples": 1986,
+    "used_turn_fields": [
+      "text",
+      "speaker"
+    ],
+    "used_session_date": true,
+    "read_image_pixels": false,
+    "used_standalone_image_caption_field": false,
+    "original_paper_qa": "image captions replace images",
+    "original_paper_raw_images": "multimodal dialog generation"
+  },
+  "project_files_modified": [],
+  "status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 175
+  },
+  "status_sha256": "19fa05c3b51bbb8fa51582d19affa16d3e3aefc96a1f0060d3df92dccfbe9656",
+  "model_calls": 0,
+  "outputs": [
+    "MODALITY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
