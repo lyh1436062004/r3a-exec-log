@@ -1,0 +1,56 @@
+diff --git a/runs/round_0144/SUMMARY.md b/runs/round_0144/SUMMARY.md
+new file mode 100644
+index 0000000..45cf823
+--- /dev/null
++++ b/runs/round_0144/SUMMARY.md
+@@ -0,0 +1,12 @@
++# 跨模态记忆冲突裁决（文字讨论稿）
++
++沿用单模态部分的四栏结构，聚焦冲突记忆对问题所指时刻的有效性。
++
++| 维度 | 建议表述 |
++| --- | --- |
++| 现实问题 | 必要证据已检索齐全，面对不一致的图文记忆，模型仍可能把已失效的信息当作当前事实。 |
++| 核心挑战 | 图文记录的生成时间与事实的生效时间可能不一致，难以区分先后发生的状态更新与同一时刻的事实矛盾。 |
++| 科学问题 | 当图文记忆对同一对象的同一属性给出不同取值时，如何判定哪条记忆在问题所指的时刻有效？ |
++| 研究目标 | 缓解因误判跨模态记忆的有效性而产生的回答幻觉。 |
++
++示例：周一的通知截图写着会议室为 301，周二的文字通知说明周三起改到 502。周四有人再次转发周一的截图。问周四在哪里开会，应依据周三生效的变更回答 502。
+diff --git a/runs/round_0144/file_change.txt b/runs/round_0144/file_change.txt
+new file mode 100644
+index 0000000..9783085
+--- /dev/null
++++ b/runs/round_0144/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0144/SUMMARY.md
++A runs/round_0144/run_summary.json
++A runs/round_0144/file_change.txt
++A runs/round_0144/diff.txt
+diff --git a/runs/round_0144/run_summary.json b/runs/round_0144/run_summary.json
+new file mode 100644
+index 0000000..f3baa5a
+--- /dev/null
++++ b/runs/round_0144/run_summary.json
+@@ -0,0 +1,22 @@
++{
++  "round": "round_0144",
++  "date": "2026-12-15",
++  "task": "按单模态四栏结构拟写跨模态记忆冲突裁决文字",
++  "reference_rounds": [
++    "round_0141",
++    "round_0143"
++  ],
++  "presentation_edited": false,
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 175,
++    " M": 9,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
