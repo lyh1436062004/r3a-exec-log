@@ -1,0 +1,47 @@
+diff --git a/runs/round_0145/SUMMARY.md b/runs/round_0145/SUMMARY.md
+new file mode 100644
+index 0000000..932fa63
+--- /dev/null
++++ b/runs/round_0145/SUMMARY.md
+@@ -0,0 +1,7 @@
++# 开题框架图过渡语建议
++
++**从文本记忆使用决策到跨模态冲突裁决与证据组合**
++
++“冲突裁决”回应记忆冲突时哪条可用，“证据组合”回应记忆互补时哪些必须一起用。两者与框架图上方的研究内容对应。
++
++仅讨论文字，未改动演示文稿。
+diff --git a/runs/round_0145/file_change.txt b/runs/round_0145/file_change.txt
+new file mode 100644
+index 0000000..5ddf746
+--- /dev/null
++++ b/runs/round_0145/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0145/SUMMARY.md
++A runs/round_0145/run_summary.json
++A runs/round_0145/file_change.txt
++A runs/round_0145/diff.txt
+diff --git a/runs/round_0145/run_summary.json b/runs/round_0145/run_summary.json
+new file mode 100644
+index 0000000..dc475dc
+--- /dev/null
++++ b/runs/round_0145/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0145",
++  "date": "2026-12-15",
++  "task": "拟写开题框架图中连接文本与跨模态研究的过渡语",
++  "presentation_edited": false,
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 175,
++    " D": 29,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
