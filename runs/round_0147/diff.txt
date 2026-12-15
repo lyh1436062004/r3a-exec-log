@@ -1,0 +1,49 @@
+diff --git a/runs/round_0147/SUMMARY.md b/runs/round_0147/SUMMARY.md
+new file mode 100644
+index 0000000..d64afe6
+--- /dev/null
++++ b/runs/round_0147/SUMMARY.md
+@@ -0,0 +1,9 @@
++# 框架图第一项标题建议
++
++推荐将“文本记忆使用决策”改为“文本记忆使用调控”。A2 根据检索到的证据与问题之间的关系，调整记忆的使用优先级与适用范围，必要时阻止误用。三个标题均为八个字。
++
++1. 文本记忆使用调控
++2. 跨模态冲突消除
++3. 跨模态证据协作
++
++若优先突出所要解决的问题，可用“文本记忆误用抑制”。仅讨论措辞，未修改图或演示文稿。
+diff --git a/runs/round_0147/file_change.txt b/runs/round_0147/file_change.txt
+new file mode 100644
+index 0000000..572a2cb
+--- /dev/null
++++ b/runs/round_0147/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0147/SUMMARY.md
++A runs/round_0147/run_summary.json
++A runs/round_0147/file_change.txt
++A runs/round_0147/diff.txt
+diff --git a/runs/round_0147/run_summary.json b/runs/round_0147/run_summary.json
+new file mode 100644
+index 0000000..47047c2
+--- /dev/null
++++ b/runs/round_0147/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0147",
++  "date": "2026-12-15",
++  "task": "为文本记忆使用决策拟定替代标题",
++  "presentation_edited": false,
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    "??": 175,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
