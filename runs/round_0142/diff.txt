@@ -1,0 +1,75 @@
+diff --git a/runs/round_0142/SUMMARY.md b/runs/round_0142/SUMMARY.md
+new file mode 100644
+index 0000000..cdcec63
+--- /dev/null
++++ b/runs/round_0142/SUMMARY.md
+@@ -0,0 +1,11 @@
++# A2 开题框架四列修订
++
++首页保留原框架的课题名称、布局、配色和连线，更新三个课题的现实问题、核心挑战、科学问题、研究目标，共 12 个原生文本框。原始手稿旋转正向后作为第二页附录。
++
++- 文本课题对齐现有 A2 的证据关系、覆盖复核以及误用与漏用的代价权衡。
++- 冲突课题解释当前问题适用哪条记忆，考察时点、来源与适用条件。
++- 组合课题明确哪些证据需一起使用，考察跨模态指代、条件与联合充分性。
++
++在讲者备注中，将必要的图文证据齐全作为两项跨模态研究的主评测条件。已有 A2 文本全量包含缺证题，证据完整子集另行统计。研究表述与本轮实验结果和开题创新点一致。
++
++两个页面均在 Microsoft PowerPoint 中逐页渲染。校验逐项比对了原图的位置与样式，核对 43 条原生连线、12 处预期修改、原始照片字节和最终文件摘要。更新版 PPTX 与手稿只保存在本地。
+diff --git a/runs/round_0142/file_change.txt b/runs/round_0142/file_change.txt
+new file mode 100644
+index 0000000..86aed52
+--- /dev/null
++++ b/runs/round_0142/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0142/SUMMARY.md
++A runs/round_0142/run_summary.json
++A runs/round_0142/file_change.txt
++A runs/round_0142/diff.txt
+diff --git a/runs/round_0142/run_summary.json b/runs/round_0142/run_summary.json
+new file mode 100644
+index 0000000..25915fd
+--- /dev/null
++++ b/runs/round_0142/run_summary.json
+@@ -0,0 +1,42 @@
++{
++  "round": "round_0142",
++  "date": "2026-12-15",
++  "task": "基于已有 A2 方法与手稿修订开题框架四列文字，并附手稿原照片",
++  "reference_rounds": [
++    "round_0138",
++    "round_0139",
++    "round_0141"
++  ],
++  "local_deliverable": "修正版框架图_A2更新_含手稿.pptx",
++  "local_deliverable_sha256": "29a120cd89e7e0040bce05d5e10e46584e5a18fc20864c70d443d5d2354904b2",
++  "reference_sha256": "fb46e0909ef5e2c08d2a593d6b70c8f8a405d266aeeba88558ba3ab8a0f05288",
++  "reference_modified": false,
++  "content_changed": {
++    "overview_text_boxes": 12,
++    "original_native_connectors_preserved": 43,
++    "appendices": 1,
++    "slides": 2,
++    "handwritten_photo_binaries_uploaded": 0
++  },
++  "validation": {
++    "native_powerpoint_visual_review": true,
++    "package_and_layout_check": true,
++    "source_geometry_and_styles_compared": true,
++    "artifact_tool_import": true,
++    "first_slide_remains_native": true,
++    "original_photo_preserved": true
++  },
++  "workspace_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    " D": 29,
++    "??": 175
++  },
++  "workspace_status_sha256": "19fa05c3b51bbb8fa51582d19affa16d3e3aefc96a1f0060d3df92dccfbe9656",
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}

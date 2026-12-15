@@ -1,0 +1,42 @@
+{
+  "round": "round_0142",
+  "date": "2026-12-15",
+  "task": "基于已有 A2 方法与手稿修订开题框架四列文字，并附手稿原照片",
+  "reference_rounds": [
+    "round_0138",
+    "round_0139",
+    "round_0141"
+  ],
+  "local_deliverable": "修正版框架图_A2更新_含手稿.pptx",
+  "local_deliverable_sha256": "29a120cd89e7e0040bce05d5e10e46584e5a18fc20864c70d443d5d2354904b2",
+  "reference_sha256": "fb46e0909ef5e2c08d2a593d6b70c8f8a405d266aeeba88558ba3ab8a0f05288",
+  "reference_modified": false,
+  "content_changed": {
+    "overview_text_boxes": 12,
+    "original_native_connectors_preserved": 43,
+    "appendices": 1,
+    "slides": 2,
+    "handwritten_photo_binaries_uploaded": 0
+  },
+  "validation": {
+    "native_powerpoint_visual_review": true,
+    "package_and_layout_check": true,
+    "source_geometry_and_styles_compared": true,
+    "artifact_tool_import": true,
+    "first_slide_remains_native": true,
+    "original_photo_preserved": true
+  },
+  "workspace_files_modified": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 175
+  },
+  "workspace_status_sha256": "19fa05c3b51bbb8fa51582d19affa16d3e3aefc96a1f0060d3df92dccfbe9656",
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
