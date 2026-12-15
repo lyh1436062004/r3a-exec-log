@@ -1,0 +1,18 @@
+{
+  "round": "round_0141",
+  "task": "修改第一项创新点，明确文本记忆幻觉缓解目标及漏答风险权衡",
+  "scope": "更新开题建议目录的第一项创新点，保留前一版未同步的目录内容。未修改原始报告。",
+  "project_files_modified": [],
+  "project_status_counts": {
+    "D": 29,
+    "??": 175,
+    "M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "outline.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ]
+}
