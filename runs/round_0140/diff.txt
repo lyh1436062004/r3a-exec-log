@@ -1,0 +1,49 @@
+diff --git a/runs/round_0140/file_change.txt b/runs/round_0140/file_change.txt
+new file mode 100644
+index 0000000..e7e78c1
+--- /dev/null
++++ b/runs/round_0140/file_change.txt
+@@ -0,0 +1,3 @@
++A runs/round_0140/run_summary.json
++A runs/round_0140/file_change.txt
++A runs/round_0140/diff.txt
+diff --git a/runs/round_0140/run_summary.json b/runs/round_0140/run_summary.json
+new file mode 100644
+index 0000000..4986d13
+--- /dev/null
++++ b/runs/round_0140/run_summary.json
+@@ -0,0 +1,34 @@
++{
++  "round": "round_0140",
++  "date": "2026-12-15",
++  "task": "回答 F1 向上箭头和下降的含义",
++  "source_round": "round_0138",
++  "finding": "表中 ↑ 表示分数越高越好。此处 F1 是与参考答案的词元匹配精确率和召回率的调和平均数。两项短答 F1 均下降。",
++  "results": [
++    {
++      "dataset": "LongMemEval-Oracle",
++      "direct_pct": 46.46,
++      "A2_pct": 33.63,
++      "change_pp": -12.83
++    },
++    {
++      "dataset": "LoCoMo regular",
++      "direct_pct": 43.37,
++      "A2_pct": 37.33,
++      "change_pp": -6.04
++    }
++  ],
++  "qualification": "回答长度增加和词元精确率下降是同轮诊断结果，不能单独证明因果。此 F1 不等同于整题准确率或幻觉率。",
++  "project_files_modified": [],
++  "project_status_before": {
++    " M": 9,
++    " D": 29,
++    "??": 175
++  },
++  "project_status_sha256": "19fa05c3b51bbb8fa51582d19affa16d3e3aefc96a1f0060d3df92dccfbe9656",
++  "outputs": [
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
