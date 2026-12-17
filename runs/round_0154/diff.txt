@@ -1,0 +1,41 @@
+diff --git a/runs/round_0154/SUMMARY.md b/runs/round_0154/SUMMARY.md
+new file mode 100644
+index 0000000..6bbf3f9
+--- /dev/null
++++ b/runs/round_0154/SUMMARY.md
+@@ -0,0 +1 @@
++我研究如何缓解智能体的记忆使用幻觉。即使检索到全部必要证据，智能体仍可能用错记忆。我通过证据关系建模判断每条文本记忆能支持哪些结论，并计划研究图文证据冲突时如何取舍、互补时如何组合。
+diff --git a/runs/round_0154/file_change.txt b/runs/round_0154/file_change.txt
+new file mode 100644
+index 0000000..633c5cf
+--- /dev/null
++++ b/runs/round_0154/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0154/SUMMARY.md
++A runs/round_0154/run_summary.json
++A runs/round_0154/file_change.txt
++A runs/round_0154/diff.txt
+diff --git a/runs/round_0154/run_summary.json b/runs/round_0154/run_summary.json
+new file mode 100644
+index 0000000..607817e
+--- /dev/null
++++ b/runs/round_0154/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0154",
++  "date": "2026-12-17",
++  "task": "撰写百字以内的研究简介",
++  "character_count": 91,
++  "project_files_added": [],
++  "workspace_status_counts": {
++    " D": 29,
++    "??": 175,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
