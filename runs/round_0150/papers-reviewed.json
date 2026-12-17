@@ -1,0 +1,128 @@
+{
+  "review_date": "2026-12-17",
+  "focus": "生成回答前的记忆使用与证据关系",
+  "papers": [
+    {
+      "name": "MemTrim",
+      "title": "Understanding and Mitigating Inference-Time Overreliance Using Agentic Memory",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/html/2610.07311v1#S3.SS3",
+      "section": "§3.2–3.3",
+      "relation": "问题与记忆",
+      "method": "写入时建辅助索引，检索后逐条区分与问题重复、与问题冲突及记忆独有的证据，移除前两类。",
+      "comparison": "冲突时以当前问题给出的值为准。应另测问题前提错误、记忆含有效反证的情形。"
+    },
+    {
+      "name": "CoMMA",
+      "title": "CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA",
+      "source": "AACL-IJCNLP 2026",
+      "link": "https://aclanthology.org/2026.aacl-long.88.pdf#page=4",
+      "section": "§3.1–3.5、图2",
+      "relation": "记忆之间",
+      "method": "将同一实体、同一属性下的主张分组，判断相同、细化或潜在冲突。结合问题意图处理不同版本，决定直答、限定、澄清或拒答。",
+      "comparison": "冲突处理和回答方式控制均与本课题重叠。应分开评价逐条证据的使用方式和整题回答方式。"
+    },
+    {
+      "name": "MemGov",
+      "title": "Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents",
+      "source": "AACL-IJCNLP 2026",
+      "link": "https://aclanthology.org/2026.aacl-long.246.pdf#page=3",
+      "section": "§3.1–3.4",
+      "relation": "记忆之间",
+      "method": "在检索结果中识别成对约束。must-link 要求同取同舍，cannot-link 要求至多选一条，据此修复候选集合。",
+      "comparison": "同取同舍允许两条都不选。判断某个结论是否必须联合两条证据，是另一项需要单独检验的任务。"
+    },
+    {
+      "name": "MMA",
+      "title": "MMA: Multimodal Memory Agent",
+      "source": "AACL-IJCNLP 2026",
+      "link": "https://aclanthology.org/2026.aacl-long.85.pdf#page=3",
+      "section": "§3.2、式1–4",
+      "relation": "多模态记忆",
+      "method": "在召回后综合来源、时间衰减与邻域共识，向模型提供记忆可靠度以引导采信。共识以向量余弦相似度为信号。",
+      "comparison": "该信号是支持或冲突的近似。可对照同一对象的属性更新，固定上传顺序，只改变拍摄或生效时间。"
+    },
+    {
+      "name": "What to Admit and How to Present",
+      "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/html/2610.11188v1#S3.SS2",
+      "section": "§3.2–3.3",
+      "relation": "属性与使用权限",
+      "method": "联合审查问题、上下文与记忆。PS 将记忆拆为单元，按属性映射到五类允许用途或禁止使用。",
+      "comparison": "用途控制与 A2 接近。重点比较属性到权限的确定性规则和关系概率到使用动作的期望代价。"
+    },
+    {
+      "name": "MemAdapter",
+      "title": "MemAdapter: Counterfactual Adaptation against Memory-Induced Sycophancy",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/html/2610.05162v2#S3.SS2",
+      "section": "§3.1–3.3",
+      "relation": "情境与使用范围",
+      "method": "先推演不同情境，再结合当前任务与证据生成逐条使用说明，约束可支持与不可支持的结论。",
+      "comparison": "与使用范围控制重叠，主要依靠反事实分析和自然语言指令。"
+    },
+    {
+      "name": "CALM",
+      "title": "CALM: Conflict-Aware Lifecycle Memory Governance for Long-Horizon Language Agents",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/html/2610.38573v1#S3.SS3",
+      "section": "§3.2–3.3",
+      "relation": "跨阶段",
+      "method": "持久层更新支持、冲突、依赖与有效状态，检索后结合问题兼容性、相关性、有效性和风险决定准入。",
+      "comparison": "关系维护部分早于本次检索，原方法使用持久状态。跨方法比较需要说明这些额外信息。"
+    },
+    {
+      "name": "Reliable Post-Retrieval Assembly",
+      "title": "Reliable Post-Retrieval Assembly for Agent Memory: Separating Evidence Extraction from Policy Execution",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/html/2606.01435v2#S3",
+      "section": "§3",
+      "relation": "版本顺序",
+      "method": "在 FactConsolidation 单跳设定中，从候选中抽取主体、谓词匹配的事实，选择版本序号最大的值。",
+      "comparison": "显式版本全序简化了取代方向判断。多跳版本还涉及后续检索。"
+    },
+    {
+      "name": "SetR",
+      "title": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+      "source": "ACL 2025",
+      "link": "https://aclanthology.org/2025.acl-long.861/",
+      "section": "§3.1–3.3",
+      "relation": "文本 RAG",
+      "method": "按问题拆分信息需求，从候选段落中选择共同覆盖需求的集合。",
+      "comparison": "可借鉴其信息需求分解。跨模态证据协作还要验证图文所述条件是否属于同一个对象。"
+    },
+    {
+      "name": "ArbGraph",
+      "title": "ArbGraph: Conflict-Aware Evidence Arbitration for Reliable Long-Form Retrieval-Augmented Generation",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/pdf/2604.18362#page=7",
+      "section": "§3.3–3.5",
+      "relation": "文本 RAG",
+      "method": "将检索段落拆成命题，建立支持边和矛盾边，在长文生成前筛选命题。",
+      "comparison": "证明显式证据关系图已有技术先例。评测对象是长文生成。"
+    },
+    {
+      "name": "QUBO-Optimized Evidence Selection",
+      "title": "QUBO-Optimized Evidence Selection for Retrieval-Augmented Question Answering with Unconventional Solvers",
+      "source": "arXiv 2026",
+      "link": "https://arxiv.org/pdf/2607.12334#page=4",
+      "section": "§3.1–3.3",
+      "relation": "文本 RAG",
+      "method": "对段落和信息需求标注无支持、部分或桥接支持、直接支持，考虑段落间互补与冗余选择子集。",
+      "comparison": "互补奖励与特定证据是否不可缺少有区别。可用移除唯一关键证据的配对样本检验后者。"
+    }
+  ],
+  "omitted": [
+    {
+      "paper": "HiR",
+      "reason": "层次化对比解码",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1927/"
+    },
+    {
+      "paper": "RCER",
+      "reason": "作者撤稿",
+      "url": "https://arxiv.org/abs/2610.19398"
+    }
+  ]
+}

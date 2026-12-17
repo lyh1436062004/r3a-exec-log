@@ -1,0 +1,24 @@
+{
+  "round": "round_0150",
+  "date": "2026-12-17",
+  "task": "核对检索后、生成前使用证据关系的记忆与检索增强生成文献",
+  "papers_included": 11,
+  "agent_memory": 8,
+  "text_rag": 3,
+  "project_files_added": [
+    "research-sessions/2026-12-17-memory-evidence-relations/SUMMARY.md",
+    "research-sessions/2026-12-17-memory-evidence-relations/papers-reviewed.json"
+  ],
+  "workspace_status_counts": {
+    "??": 175,
+    " M": 9,
+    " D": 29
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "papers-reviewed.json",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
