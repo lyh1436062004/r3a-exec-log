@@ -1,0 +1,18 @@
+{
+  "round": "round_0152",
+  "date": "2026-12-17",
+  "task": "解释记忆使用幻觉的操作性定义与研究边界",
+  "papers_included": 1,
+  "project_files_added": [],
+  "workspace_status_counts": {
+    " D": 29,
+    "??": 175,
+    " M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
