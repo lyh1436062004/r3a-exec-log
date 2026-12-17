@@ -1,0 +1,53 @@
+diff --git a/runs/round_0149/SUMMARY.md b/runs/round_0149/SUMMARY.md
+new file mode 100644
+index 0000000..99b66a5
+--- /dev/null
++++ b/runs/round_0149/SUMMARY.md
+@@ -0,0 +1,13 @@
++# 开题题目建议
++
++**《基于证据关系建模的智能体记忆使用幻觉缓解方法研究》**
++
++围绕“检索到的记忆在什么条件下能支持哪些结论”组织三个研究内容。
++
++- 文本记忆使用优化关注单条记忆与问题之间的支持、反驳及适用条件。
++- 跨模态冲突裁决关注同一对象的同一属性在不同时点的取代关系。
++- 跨模态证据协作关注图文事实能否对应同一对象并共同满足结论所需条件。
++
++当前方案有共同的研究思路。多模态方案是否复用了文本方法的核心机制还需单独说明。建议先在研究内容中展开模态差异，题目突出方法与缓解目标。若将来强调方法继承，可说明跨模态验证结果怎样进入已有的记忆使用规则，并设计移除该规则的对照实验。
++
++本轮仅拟题，未改动开题报告或演示文稿。
+diff --git a/runs/round_0149/file_change.txt b/runs/round_0149/file_change.txt
+new file mode 100644
+index 0000000..a11f76b
+--- /dev/null
++++ b/runs/round_0149/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0149/SUMMARY.md
++A runs/round_0149/run_summary.json
++A runs/round_0149/file_change.txt
++A runs/round_0149/diff.txt
+diff --git a/runs/round_0149/run_summary.json b/runs/round_0149/run_summary.json
+new file mode 100644
+index 0000000..fc14910
+--- /dev/null
++++ b/runs/round_0149/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0149",
++  "date": "2026-12-17",
++  "task": "以证据关系建模为线索拟定智能体记忆使用幻觉缓解研究题目",
++  "presentation_edited": false,
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 175,
++    " D": 29,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}

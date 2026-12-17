@@ -1,0 +1,18 @@
+{
+  "round": "round_0149",
+  "date": "2026-12-17",
+  "task": "以证据关系建模为线索拟定智能体记忆使用幻觉缓解研究题目",
+  "presentation_edited": false,
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    "??": 175,
+    " D": 29,
+    " M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
