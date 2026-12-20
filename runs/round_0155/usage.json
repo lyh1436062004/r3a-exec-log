@@ -1,0 +1,104 @@
+{
+  "abstention": {
+    "attempts": 1896,
+    "code": "45a90b73bfce02fe711d400ca00681be46aa86531a60f68c1a88cac8f74655e8",
+    "imputed_empty": 183,
+    "input_tokens": 436755,
+    "model": "deepseek-flash",
+    "output_tokens": 13272,
+    "rate_est": 0.47316,
+    "scored": 1896
+  },
+  "changed": {
+    "attempts": 992,
+    "by_stage": {
+      "answer": 489,
+      "beam_judge": 20,
+      "official": 4,
+      "taxonomy": 479
+    },
+    "failures": 0,
+    "input_tokens": 1111095,
+    "lengths": {
+      "answer": 2
+    },
+    "models": [
+      "deepseek-flash"
+    ],
+    "output_tokens": 47433,
+    "rate_est": 1.08858
+  },
+  "dev": {
+    "attempts": 1656,
+    "by_stage": {
+      "answer": 631,
+      "beam_judge": 129,
+      "conditional": 300,
+      "official": 74,
+      "taxonomy": 522
+    },
+    "failures": 0,
+    "input_tokens": 1327854,
+    "lengths": {
+      "answer": 2
+    },
+    "models": [
+      "deepseek-flash"
+    ],
+    "output_tokens": 87004,
+    "rate_est": 1.50628
+  },
+  "fresh": {
+    "attempts": 1580,
+    "by_stage": {
+      "answer": 716,
+      "beam_judge": 177,
+      "official": 122,
+      "taxonomy": 565
+    },
+    "failures": 0,
+    "input_tokens": 785767,
+    "lengths": {
+      "answer": 1
+    },
+    "models": [
+      "deepseek-flash"
+    ],
+    "output_tokens": 64537,
+    "rate_est": 0.90593
+  },
+  "rel": {
+    "attempts": 600,
+    "by_stage": {
+      "conditional": 600
+    },
+    "failures": 0,
+    "input_tokens": 1305223,
+    "lengths": {},
+    "models": [
+      "deepseek-flash"
+    ],
+    "output_tokens": 57138,
+    "rate_est": 1.45876
+  },
+  "second": {
+    "attempts": 2151,
+    "by_stage": {
+      "answer": 716,
+      "beam_judge": 163,
+      "conditional": 600,
+      "official": 124,
+      "taxonomy": 546
+    },
+    "failures": 2,
+    "input_tokens": 2098279,
+    "lengths": {
+      "answer": 1
+    },
+    "models": [
+      "deepseek-flash"
+    ],
+    "output_tokens": 121527,
+    "rate_est": 2.38255
+  }
+}

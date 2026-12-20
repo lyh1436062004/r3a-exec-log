@@ -1,0 +1,27 @@
+{
+  "choice": {
+    "A": [
+      "A",
+      0.5,
+      1,
+      0
+    ],
+    "B": [
+      "B",
+      0.5,
+      1,
+      0
+    ],
+    "C": [
+      "C",
+      0.5,
+      0.5,
+      1
+    ]
+  },
+  "sha": {
+    "dev_blind_outcomes.csv": "034b7c4181c20f6d161e7ce60b0cadf9544806b53852a839e6ba49b97e0ed659",
+    "dev_qa.csv": "1c2ef0bf5c061ae5350bbc060138611cabd68168e4116d6409aceec21c859763",
+    "direct_plan.json": "d8b01c1dc63047a5764fee6747fd6da1fce8f24644bbd0085e77de715164e05c"
+  }
+}

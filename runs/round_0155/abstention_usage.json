@@ -1,0 +1,10 @@
+{
+  "attempts": 1896,
+  "code": "45a90b73bfce02fe711d400ca00681be46aa86531a60f68c1a88cac8f74655e8",
+  "imputed_empty": 183,
+  "input_tokens": 436755,
+  "model": "deepseek-flash",
+  "output_tokens": 13272,
+  "rate_est": 0.47316,
+  "scored": 1896
+}

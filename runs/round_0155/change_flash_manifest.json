@@ -1,0 +1,11 @@
+{
+  "code": {
+    "actions_check.csv": "a64c17ddb48f84b3f72a852c0e7aa3aafe4a172a99887e4d5848d41e79715c09",
+    "flash_compare.py": "f4503ac4d8614ed13f659bed5975cdb46a1707df087d34b5f2aecbd1644ddc3a"
+  },
+  "guide": "58e177baa903d617bb202bd134c5ba92eed0cdf8c2fbae2ee6768a799b520115",
+  "items": 229,
+  "max_tokens": 128,
+  "model": "deepseek-flash",
+  "temp": 0
+}

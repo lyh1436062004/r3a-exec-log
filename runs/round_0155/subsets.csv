@@ -1,0 +1,16 @@
+﻿subset,arm,n,correct,hallucination,omission,refusal
+H_complete,A,469,342,12,115,92
+H_complete,B,469,338,11,120,102
+H_complete,C,469,334,11,124,106
+L_complete,A,199,123,15,61,67
+L_complete,B,199,121,15,63,68
+L_complete,C,199,121,15,63,68
+H_complete_conflict,A,161,137,3,21,20
+H_complete_conflict,B,161,131,3,27,26
+H_complete_conflict,C,161,127,3,31,30
+H_L_complete,A,668,465,27,176,159
+H_L_complete,B,668,459,26,183,170
+H_L_complete,C,668,455,26,187,174
+no_abstention_tasks,A,1161,626,85,450,322
+no_abstention_tasks,B,1161,615,80,466,354
+no_abstention_tasks,C,1161,610,79,472,359

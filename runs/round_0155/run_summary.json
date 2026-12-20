@@ -1,0 +1,83 @@
+{
+  "round": "round_0155",
+  "date": "2026-12-21",
+  "task": "A2 post-retrieval A/B/C comparison using frozen inputs and new conditional Flash evaluation",
+  "n_dev": 300,
+  "n_check": 1200,
+  "correct_hallucination_omission": {
+    "A": [
+      663,
+      86,
+      451
+    ],
+    "B": [
+      652,
+      81,
+      467
+    ],
+    "C": [
+      647,
+      80,
+      473
+    ]
+  },
+  "recommended": "A",
+  "primary_model": "deepseek-flash",
+  "prior_code_modified": false,
+  "raw_data_uploaded": false,
+  "outputs": [
+    "abc_gate.py",
+    "abstention_usage.json",
+    "actions_check.csv",
+    "analyse.py",
+    "change_flash_manifest.json",
+    "counter_review.csv",
+    "deployment.csv",
+    "dev_blind_outcomes.csv",
+    "dev_grid.csv",
+    "dev_qa.csv",
+    "differences.csv",
+    "direct_actions.csv",
+    "direct_locked.json",
+    "direct_plan.json",
+    "export.py",
+    "flash_compare.py",
+    "fresh.py",
+    "fresh_actions.csv",
+    "fresh_answer_manifest.json",
+    "fresh_plan.json",
+    "locked.json",
+    "paired_qa.csv",
+    "pilot.py",
+    "pilot_anonymous.csv",
+    "prepare.py",
+    "primary.csv",
+    "primary_scores.json",
+    "protocol.md",
+    "qa_contrasts.csv",
+    "qa_counts.csv",
+    "refusals.py",
+    "replicate.py",
+    "RESULTS.md",
+    "review.py",
+    "second_actions.csv",
+    "second_plan.json",
+    "subsets.csv",
+    "summary.json",
+    "transitions.csv",
+    "tune_real.py",
+    "usage.json",
+    "verify.py",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "project_directory": "outputs/a2_abc_20261221",
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 176
+  },
+  "replay": "python -B verify.py",
+  "notes": "Anonymized scores, code and metrics only. Two check batches, shared source clusters. Rejected records not used for generation. No production changes."
+}
