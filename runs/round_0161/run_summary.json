@@ -1,0 +1,17 @@
+{
+  "round": "round_0161",
+  "task": "核对最终记忆检索接口的常规输出以及返回字段限制",
+  "scope": "Public application-facing API documentation only. No live requests to memory services.",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "memory_search_interfaces.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
