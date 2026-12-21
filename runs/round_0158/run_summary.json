@@ -1,0 +1,16 @@
+{
+  "round": "round_0158",
+  "task": "明确二级解析与额外取证的边界",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage0_boundary.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
