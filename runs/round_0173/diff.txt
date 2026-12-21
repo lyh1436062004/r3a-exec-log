@@ -1,0 +1,7 @@
+- B2 emphasized validation but did not explicitly show how to combine facts before checking the conclusion.
++ Step 1 identifies the roles of admitted evidence and dependencies among steps.
++ Step 2 passes candidate object IDs from one step to the next and intersects same-context candidate sets. Unknown conditions cannot be treated as negatives.
++ Step 3 checks provenance, candidate coverage, and answer scope.
++ Mixed example. The purchase note grounds the blue star in the photo. The two candidates purchased from IKEA intersect the two with yellow cushions at the gray sofa only.
++ Both copies of the overview have identical updated B2 graphics. Render comparisons found no pixel changes outside the B2 area. All three files have been reopened and checked in WPS.
++ The three-candidate illustration was checked over 729 synthetic combinations of binary or unknown conditions. This checks the illustration logic only, not a model evaluation.
