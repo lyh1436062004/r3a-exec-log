@@ -1,0 +1,24 @@
+{
+  "round": "round_0167",
+  "task": "在统一事实表示下补入第一条记忆中的日期、地点两行示例",
+  "modified_files": [
+    "A2__事实级2.0.pptx"
+  ],
+  "files_delivered": [
+    "A2__事实级2.0.pptx"
+  ],
+  "before_sha256": "e418fad9edfb8f9dd7dbf588d96198c39c50f16e8c44296015b221b7fa9b493f",
+  "after_sha256": "45d9d8c3f17ee77078172026c79651336286be1c3b621d69e8d48179310aaa6d",
+  "checks": {
+    "source": "Open user-edited WPS document",
+    "slide": 1,
+    "edited_text_shape_id": 42,
+    "header_to_row_center_delta_max_pt": 0.1,
+    "other_text_unchanged": true
+  },
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  }
+}
