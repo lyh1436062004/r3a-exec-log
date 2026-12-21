@@ -1,0 +1,19 @@
+{
+  "round": "round_0170",
+  "date": "2026-12-21",
+  "task": "根据最新版 A2 事实级方案纠正 B1 继承关系",
+  "type": "design discussion",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    "??": 177,
+    " D": 29,
+    " M": 9
+  },
+  "outputs": [
+    "a2_b1_correction.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "experiments_performed": false
+}
