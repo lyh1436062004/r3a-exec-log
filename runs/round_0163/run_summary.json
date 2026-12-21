@@ -1,0 +1,16 @@
+{
+  "round": "round_0163",
+  "task": "区分接口接入、证据可用与事实提取的覆盖范围",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "adapter_scope.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
