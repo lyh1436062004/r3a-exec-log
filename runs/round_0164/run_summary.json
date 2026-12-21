@@ -1,0 +1,17 @@
+{
+  "round": "round_0164",
+  "task": "核对 Loom 搜索接口的正文默认值和低相似度命中处理方式",
+  "scope": "Official documentation only. No changes to retrieval or A2.",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "loom_search_content.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
