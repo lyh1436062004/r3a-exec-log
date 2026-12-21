@@ -1,0 +1,17 @@
+{
+  "round": "round_0162",
+  "task": "扩展 A2 适配范围讨论，核对不同应用接口的引用型结果与潜在记忆机制",
+  "scope": "Documentation and primary literature review. Interface design proposal only. No live API tests or changes to A2.",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "retrieval_contract.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
