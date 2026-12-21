@@ -1,0 +1,1 @@
+No project files edited. Added seven synthetic adapter examples and round metadata only.

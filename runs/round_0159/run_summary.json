@@ -1,0 +1,18 @@
+{
+  "round": "round_0159",
+  "task": "区分正文读取失败、事实抽取与证据缺失",
+  "test": "脚本/3.0/a2_stage0_adapter.py, adapt([item], \"memos\") and canonical_text on seven illustrative records, no LLM",
+  "finding": "纯文本可以保留。未映射正文键、未展开的 messages 和三元组字段在这些例子中未生成记录。不能把正文读取成功视为事实抽取成功。",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage0_examples.json",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

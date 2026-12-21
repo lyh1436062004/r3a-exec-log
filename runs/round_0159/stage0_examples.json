@@ -1,0 +1,63 @@
+[
+  {
+    "input": "周五在北馆开会",
+    "normalized_text": "text: 周五在北馆开会",
+    "records": 1,
+    "event_time": null
+  },
+  {
+    "input": {
+      "content": "周五在北馆开会"
+    },
+    "normalized_text": "content: 周五在北馆开会",
+    "records": 1,
+    "event_time": null
+  },
+  {
+    "input": {
+      "note_body": "周五在北馆开会"
+    },
+    "normalized_text": "",
+    "records": 0,
+    "event_time": null
+  },
+  {
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "周五在北馆开会"
+        }
+      ]
+    },
+    "normalized_text": "",
+    "records": 0,
+    "event_time": null
+  },
+  {
+    "input": {
+      "subject": "会议",
+      "predicate": "地点",
+      "object": "北馆"
+    },
+    "normalized_text": "",
+    "records": 0,
+    "event_time": null
+  },
+  {
+    "input": {
+      "memory": "改到周六，地点不变"
+    },
+    "normalized_text": "memory: 改到周六，地点不变",
+    "records": 1,
+    "event_time": null
+  },
+  {
+    "input": {
+      "id": "M1"
+    },
+    "normalized_text": "",
+    "records": 0,
+    "event_time": null
+  }
+]
