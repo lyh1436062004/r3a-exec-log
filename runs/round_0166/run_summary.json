@@ -1,0 +1,31 @@
+{
+  "round": "round_0166",
+  "task": "原位更新 A2__事实级2.0.pptx 的统一事实表示与阶段编号",
+  "modified_files": [
+    "A2__事实级2.0.pptx"
+  ],
+  "files_delivered": [
+    "A2__事实级2.0.pptx"
+  ],
+  "before_sha256": "f0243ef0dd5ef5ad365848fcb9e0d076af5ab937fdfb73bf1ef8e0f6f04b42fb",
+  "after_sha256": "38bba8a8483e215bd6ad6749c4d0b86ec5d5861e788458d08085a9e82edac234",
+  "checks": {
+    "slide_count": 1,
+    "native_shapes": 97,
+    "connectors": 33,
+    "pictures_on_slide": 0,
+    "stage_numbers": [
+      1,
+      2,
+      3
+    ],
+    "updated_speaker_notes": true,
+    "WPS_render_matched_verified_draft": true,
+    "stage_2_3_body_and_example_text_preserved": true
+  },
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  }
+}
