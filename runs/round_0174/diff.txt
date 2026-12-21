@@ -1,0 +1,50 @@
+diff --git a/runs/round_0174/SUMMARY.md b/runs/round_0174/SUMMARY.md
+new file mode 100644
+index 0000000..b8b5a47
+--- /dev/null
++++ b/runs/round_0174/SUMMARY.md
+@@ -0,0 +1,10 @@
++# 同一条记忆中的事实可以发挥不同作用
++
++假设用户问“验收照片中，重 20 kg 的机器人在哪一侧，机身是什么颜色？”
++
++- 照片中左侧红色机器人的铭牌是 A17，右侧蓝色机器人的铭牌是 B08。图上没有重量。
++- 同次验收的文字记录写着“A17 机身蓝色，实测重量 20 kg。B08 实测重量 12 kg。”
++
++图谱需先把铭牌绑定到正确的图像区域，再按编号关联文字记录。A17 的蓝色描述与照片中同一机身的红色外观冲突。A17 的称重值则是定位目标必需的互补信息。问题询问照片中的外观，因此依据照片作答，目标在左侧，机身呈红色。保留称重事实并标记颜色分歧，原始记忆无需改写。
++
++若只在测试照片中对调两张铭牌，文字记录、图中颜色集合和可读编号集合都不变，正确答案变为右侧蓝色。这个对照可以检验方法是否利用了铭牌与机身之间的空间对应。
+diff --git a/runs/round_0174/file_change.txt b/runs/round_0174/file_change.txt
+new file mode 100644
+index 0000000..29f421d
+--- /dev/null
++++ b/runs/round_0174/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0174/SUMMARY.md
++A runs/round_0174/run_summary.json
++A runs/round_0174/file_change.txt
++A runs/round_0174/diff.txt
+diff --git a/runs/round_0174/run_summary.json b/runs/round_0174/run_summary.json
+new file mode 100644
+index 0000000..148ba60
+--- /dev/null
++++ b/runs/round_0174/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0174",
++  "date": "2026-12-21",
++  "task": "说明一条记忆中的不同事实如何分别参与跨模态冲突和互补",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " M": 9,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
