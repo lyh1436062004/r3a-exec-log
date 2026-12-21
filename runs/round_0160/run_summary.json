@@ -1,0 +1,26 @@
+{
+  "round": "round_0160",
+  "task": "检查 A2 冻结输入是否存在只含索引或向量的检索记录",
+  "scope": "HaluMem-Medium (memos_medium), LongMemEval-S and BEAM, raw_memories before parsing. Counted each occurrence. Field presence only, no assumption on evidence quality or lower-level search outputs.",
+  "n_questions": 4333,
+  "n_records": 69242,
+  "n_missing_text": 0,
+  "external_docs": [
+    "https://github.com/facebookresearch/faiss/wiki/Getting-started",
+    "https://api.qdrant.tech/api-reference/search/query-points",
+    "https://docs.mem0.ai/api-reference/memory/search-memories"
+  ],
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "input_field_counts.json",
+    "audit_inputs.py",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

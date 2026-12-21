@@ -1,0 +1,90 @@
+{
+  "HaluMem-Medium": {
+    "stats": {
+      "n_questions": 2033,
+      "empty_results": 0,
+      "records": 23242,
+      "main_text": 23242,
+      "only_reasoning_as_text": 0,
+      "no_text": 0,
+      "vector_field": 0
+    },
+    "shapes": [
+      [
+        [
+          "confidence",
+          "conversation_id",
+          "create_time",
+          "id",
+          "memory_key",
+          "memory_type",
+          "memory_value",
+          "relativity",
+          "status",
+          "tags",
+          "update_time"
+        ],
+        12164
+      ],
+      [
+        [
+          "conversation_id",
+          "create_time",
+          "id",
+          "preference",
+          "preference_type",
+          "reasoning",
+          "relativity",
+          "status",
+          "update_time"
+        ],
+        11078
+      ]
+    ]
+  },
+  "LongMemEval-S": {
+    "stats": {
+      "n_questions": 500,
+      "empty_results": 0,
+      "records": 10000,
+      "main_text": 10000,
+      "only_reasoning_as_text": 0,
+      "no_text": 0,
+      "vector_field": 0
+    },
+    "shapes": [
+      [
+        [
+          "content",
+          "event_time",
+          "metadata",
+          "relativity",
+          "source_session"
+        ],
+        10000
+      ]
+    ]
+  },
+  "BEAM": {
+    "stats": {
+      "n_questions": 1800,
+      "empty_results": 0,
+      "records": 36000,
+      "main_text": 36000,
+      "only_reasoning_as_text": 0,
+      "no_text": 0,
+      "vector_field": 0
+    },
+    "shapes": [
+      [
+        [
+          "content",
+          "event_time",
+          "relativity",
+          "source_session"
+        ],
+        36000
+      ]
+    ]
+  }
+}
