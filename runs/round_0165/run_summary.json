@@ -1,0 +1,16 @@
+{
+  "round": "round_0165",
+  "task": "界定上游提供命中正文的条件及 Stage 0 的解析分工",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage0_input_boundary.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
