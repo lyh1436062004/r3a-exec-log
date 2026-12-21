@@ -1,0 +1,29 @@
+{
+  "round": "round_0168",
+  "task": "按开题模板第16页制作技术路线总体框架与系统模型构建单页演示文稿",
+  "modified_files": [],
+  "files_delivered": [
+    "技术路线总体框架与系统模型构建.pptx"
+  ],
+  "sha256": "274be73765d6258072f306d069ae09d504aa37ab105c755b1c57c5c8aae34ff5",
+  "checks": {
+    "WPS_render_reviewed": true,
+    "slide_count": 1,
+    "size_pt": [
+      960,
+      540
+    ],
+    "native_shapes": 122,
+    "connectors": 48,
+    "groups": 38,
+    "only_image": "original template college badge",
+    "text_overflows": 0,
+    "text_intersections": 0,
+    "off_slide": 0
+  },
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  }
+}
