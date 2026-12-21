@@ -1,0 +1,55 @@
+{
+  "round": "round_0172",
+  "date": "2026-12-21",
+  "task": "绘制可编辑的 B2 跨模态证据协作技术路线图，配套 B1 冲突消解图并更新总体技术框架",
+  "project_files_changed": [],
+  "presentation_changes": [
+    "A B2_跨模态证据协作技术路线图.pptx",
+    "A B1_跨模态记忆冲突消解技术路线图.pptx",
+    "M 技术路线总体框架与系统模型构建.pptx"
+  ],
+  "workspace_status_counts": {
+    " D": 29,
+    "??": 177,
+    " M": 9
+  },
+  "verification": {
+    "B1": {
+      "file": "B1_跨模态记忆冲突消解技术路线图.pptx",
+      "sha256": "73798b93a64f5ddf910d364a3811c77dfc957fc6eccb3938883adcddef4503db",
+      "size": 104414,
+      "slides": 1,
+      "native_text_boxes": 66,
+      "render_mismatch": 0,
+      "text_intersections": 0,
+      "notes": true
+    },
+    "B2": {
+      "file": "B2_跨模态证据协作技术路线图.pptx",
+      "sha256": "b83cb50539821525a5665c6a98402eabaf3cfec0a31e79a22c028df444eb6337",
+      "size": 104492,
+      "slides": 1,
+      "native_text_boxes": 72,
+      "render_mismatch": 0,
+      "text_intersections": 0,
+      "notes": true
+    },
+    "Overall": {
+      "file": "技术路线总体框架与系统模型构建.pptx",
+      "sha256": "659aab25015a923b29acfc52d31869890fa7062a10b8cc4bc6bda086d5a446d4",
+      "size": 154376,
+      "slides": 1,
+      "native_text_boxes": 58,
+      "render_mismatch": 0,
+      "text_intersections": 0,
+      "notes": true
+    }
+  },
+  "reports": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "previous_framework_sha256": "274be73765d6258072f306d069ae09d504aa37ab105c755b1c57c5c8aae34ff5",
+  "experiments_performed": false
+}

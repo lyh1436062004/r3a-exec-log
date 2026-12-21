@@ -1,0 +1,6 @@
+New editable technical figures and an updated one-slide system overview.
++ B2. Link text and image evidence, test chained references and per-object conjunctions, and check whether the evidence covers what the question asks. The sofa and restaurant examples separate possible from supported claims.
++ B1. Align claims, check time, provenance, original evidence, and limit unresolved conflicts to affected facts and dependent claims.
+- The previous overview used only upload and capture time for a wall color example.
++ The revised overview uses an official correction versus two unresolved room assignments, keeps undisputed time and building facts, and clarifies the B2 branch.
+WPS export and reopen checks passed. Native text and shapes retained. No changes to project code.
