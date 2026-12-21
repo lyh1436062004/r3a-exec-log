@@ -1,0 +1,58 @@
+{
+  "round": "round_0157",
+  "date": "2026-12-21",
+  "task": "绘制 A2 事实级检索后文本记忆准入技术路线图",
+  "scope": "单页技术设计图。保留原稿，未更改模型、检索、记忆库或实验结果。",
+  "stages": [
+    "异构记忆的统一表示",
+    "证据关系判定与动作准入",
+    "纯程序证据充分性核验"
+  ],
+  "design": "相关性、有效性和前提冲突在事实级判定，充分性由程序在准入后联合核验。",
+  "outputs": [
+    "A2_检索后文本记忆准入技术路线图_事实级.pdf",
+    "A2_检索后文本记忆准入技术路线图_事实级.png",
+    "A2_检索后文本记忆准入技术路线图_事实级.pptx"
+  ],
+  "code": [
+    "draw_route.py",
+    "render_and_check.py"
+  ],
+  "validation": {
+    "native_shapes": 96,
+    "text_shapes": 77,
+    "groups": 22,
+    "connectors": 32,
+    "images": 0,
+    "linked_assets": 0,
+    "renderer": "WPS Presentation",
+    "renderer_api_version": "12.0",
+    "top_level_shapes": 58,
+    "slide_size_pt": [
+      1200.0,
+      775.0
+    ],
+    "outside_slide": [],
+    "text_frames_exceeded": [],
+    "text_intersections": [],
+    "pdf_pages": 1,
+    "rendered_png_size": [
+      3000,
+      1938
+    ]
+  },
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "workspace_directory": "outputs/a2_fact_route_20261221",
+  "sha256": {
+    "draw_route.py": "c2608f0dec95f7d8d5a91896996bf59701c396ef59593207d0e86e21c0b82876",
+    "render_and_check.py": "5f49222d63338129b85b8f9b4457d8250d548be86b7dbd762ba53dd9a3893e1c",
+    "quality_check.json": "c5439a841343502ed6f89a5369bf5cb48edb5ef72e1b72a807558ec2996ea3f9",
+    "A2_检索后文本记忆准入技术路线图_事实级.pdf": "5e279694a44b9d9b9bd1799651fc78a96c7b1301343fc9526823bab563d2b0f7",
+    "A2_检索后文本记忆准入技术路线图_事实级.png": "7bc569ab801684c41a94fe82dbb037a9249e4a62e37476f4b27db21d2c565ac4",
+    "A2_检索后文本记忆准入技术路线图_事实级.pptx": "8a3ac1b6eafac193d09aa6e29c08a912ee3903a44bcfb87ccd5b44dc256ce352"
+  }
+}

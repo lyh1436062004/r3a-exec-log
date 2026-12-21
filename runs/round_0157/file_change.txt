@@ -1,0 +1,10 @@
+Added under outputs/a2_fact_route_20261221/
+A  draw_route.py
+A  render_and_check.py
+A  quality_check.json
+A  A2_检索后文本记忆准入技术路线图_事实级.pdf
+A  A2_检索后文本记忆准入技术路线图_事实级.png
+A  A2_检索后文本记忆准入技术路线图_事实级.pptx
+A  .gitignore (local preview and isolated Git checkout exclusions)
+Copied the three deliverables to the thesis figure folder. No original files changed.
+Round metadata includes run_summary.json, file_change.txt and diff.txt.
