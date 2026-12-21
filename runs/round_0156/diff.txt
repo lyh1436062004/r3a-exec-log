@@ -1,0 +1,63 @@
+diff --git a/runs/round_0156/file_change.txt b/runs/round_0156/file_change.txt
+new file mode 100644
+index 0000000..c041fdb
+--- /dev/null
++++ b/runs/round_0156/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0156/memory_attributes.md
++A runs/round_0156/run_summary.json
++A runs/round_0156/file_change.txt
++A runs/round_0156/diff.txt
+diff --git a/runs/round_0156/memory_attributes.md b/runs/round_0156/memory_attributes.md
+new file mode 100644
+index 0000000..bd4ed94
+--- /dev/null
++++ b/runs/round_0156/memory_attributes.md
+@@ -0,0 +1,18 @@
++# 什么是记忆的属性？
++
++在智能体长期记忆中，记忆的属性是描述一条记忆内容、适用范围和来源的特征。理解“属性”时，先看它描述的是谁。
++
++假设用户在 6 月 1 日说过“工作日我只坐地铁上班”。
++
++| 描述对象 | 例子 |
++| --- | --- |
++| 用户 | “通勤方式”是用户的一个属性，“地铁”是这个属性在工作日的取值。 |
++| 这条记忆 | 它记录了用户本人的陈述，适用条件是工作日，陈述时间是 6 月 1 日。仅凭陈述时间无法推断用户从哪天开始坐地铁。 |
++
++同一条记忆能否支持某个结论，还要看问题。
++
++- 问“我工作日怎么上班？”时，它支持“坐地铁”。
++- 问“我工作日开车上班，对吗？”时，它能反驳“开车”这个前提。
++- 问“我周末加班也坐地铁吗？”时，它没有提供周末的信息，无法据此判断。
++
++A2 中，记忆是否带有条件（`condition_present`）和具体条件（`condition_text`）描述这条陈述。当前情境是否满足条件（`condition_satisfied`）需要结合上下文判断。支持、反驳或证据不足描述的是记忆与当前问题的关系。
+diff --git a/runs/round_0156/run_summary.json b/runs/round_0156/run_summary.json
+new file mode 100644
+index 0000000..42150cc
+--- /dev/null
++++ b/runs/round_0156/run_summary.json
+@@ -0,0 +1,23 @@
++{
++  "round": "round_0156",
++  "date": "2026-12-21",
++  "task": "解释智能体长期记忆的属性，区分用户属性、记忆的适用条件和证据关系",
++  "project_files_changed": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 176
++  },
++  "references": [
++    "README_更新版_20260617.md",
++    "research_questions_更新版_20260617.md",
++    "Research Roadmap_更新版_20260617.md",
++    "脚本/3.0/a2_schema.py"
++  ],
++  "outputs": [
++    "memory_attributes.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
