@@ -1,0 +1,3216 @@
+diff --git a/runs/round_0176/README.md b/runs/round_0176/README.md
+new file mode 100644
+index 0000000..c6e3419
+--- /dev/null
++++ b/runs/round_0176/README.md
+@@ -0,0 +1,231 @@
++# 基于多模态知识图谱的智能体记忆使用幻觉缓解方法
++
++**研究问题**　当回答所需的图文证据已经检索齐全时，如何利用原图中对象、部件和空间关系，判断不同记忆中的属性值能否用于当前回答，并验证哪些证据必须共同使用？
++
++[查看四组可交互的图文样例](demo.html)　[查看插件输入示例](example.json)　[查看实际生成的图谱](example_graph.json)　[查看规则回放结果](replay.json)
++
++> 本文提出技术路线，给出单一验收场景的可运行验证。原型读取合成照片，按实际 OCR 框和像素确定对应关系。开放场景的实体链接、复杂时序推理和真实问答评测均为拟研究内容。
++
++## 一、先确定多模态研究要验证什么
++
++验收单 T1 有两个信息来源。称重记录给出 A17 重 20 kg、B08 重 12 kg。记录员在同一张单上写了“P1 中 A17 的机身主色为蓝色”。验收照 P1 中，左侧红色机身挂 A17 铭牌，右侧蓝色机身挂 B08 铭牌。问题是“重 20 kg 的机器人在照片中哪一侧，机身呈什么颜色？”
++
++| 需要的判断 | 实际依据 | 处理结果 |
++| --- | --- | --- |
++| 20 kg 对应哪个编号 | T1 的称重行 | 保留 A17 的称重值 |
++| A17 指哪台机身 | 铭牌文字框与机身区域的包含关系 | 定位左侧机身，不用有争议的颜色来确认身份 |
++| 该区域的主色是什么 | 从机身区域排除白色铭牌、轮胎和背景后读取颜色 | 图中呈红色。文字里的蓝色与原图冲突 |
++| 哪些结论需要图文协作 | 称重行提供编号，原图提供铭牌归属、位置和颜色 | 能回答“左侧，红色”。不推断实际出厂漆色 |
++
++**一条记忆可以同时含有冲突信息和必需信息。** 发生冲突的是两个来源关于同一图像属性的取值。协作发生在支撑某个结论的一组证据之间。把整张验收单降权可能丢掉重量，把整张验收单照搬又可能用错颜色。
++
++### 怎样回应“加一个 VLM 转成文字即可”
++
++只保留“左红右蓝，编号有 A17 和 B08”，交换铭牌后这段描述完全相同，目标答案却从左红变成右蓝。任何只收到这段相同描述、相同问题和相同称重表的确定性方法，都无法在两题上分别给出正确答案。**丢失的是编号和区域之间的对应关系。**
++
++若 VLM 已准确写清“左边红色机身挂 A17”，或者表格逐行保存了正确对应，文本方法也可能答对。这里要检验两个独立假设。
++
++1. 对易混淆对象，保留图像区域、在冲突或缺失时回到原图复核，能否减少对象和属性错配？
++2. 在识别结果、出处和可用像素相同的条件下，图上的约束匹配与依赖追踪，能否比表格连接或文本推理更可靠地隔离局部冲突，保住其余可用证据？
++
++若只有第一项成立，贡献应落在视觉定位和原图核验。若两项都不成立，优先保留更简单的实现。图的价值要通过实验确定。
++
++## 二、如何把异构检索结果编入同一张图
++
++### 1. 插件边界与输入规范
++
++记问题为 q，本次检索返回的固定集合为 R。插件只读 q、R 和 R 中各条目已授权引用的原件。访问已返回条目的对应原图时，核对对象标识和版本。禁止借链接扩展到新条目。原件未随结果提供且不允许解引用时，记录为缺失。临时图只服务本题，实验日志与长期记忆库分开。
++
++建议为各上游后端配置轻量适配器，共用一套[输入结构定义](input.schema.json)。先按来源拆内容片段，再按问题抽取属性和关系。一条消息可以同时包含文字、表格及多张照片，不能给整条消息强行指定唯一模态。
++
++| 返回形式 | 适配器做什么 | 必须保留的定位信息 |
++| --- | --- | --- |
++| 原文、对话、摘要 | 拆分说话人、对象指称、否定、修正语句和适用条件。摘要只代表摘要所述内容 | 消息标识、字符区间、摘要所据原文 |
++| JSON、键值对、表格、已有图谱 | 用字段映射表解释列名、关系名、单位和对象标识。未知属性原样保留，暂不比较 | 字段路径、行号、节点或边标识、所属命名空间 |
++| 原图、附件、可授权读取的引用 | 识别对象与部件，定位图中文字，同时保留可复读区域 | 原图标识、宽高、区域框或掩膜、坐标系、拍摄时间 |
++| 裁剪图、OCR、图像描述 | 标出与原图的派生关系。有坐标变换时映回原图，只有描述时只能引用描述 | 原图与版本、裁剪变换、文字框、派生来源 |
++| 仅有记录 ID 或向量 | 若有同一对象的读取接口则只读取该对象。否则保留缺失状态 | 已检索标识、读取状态。向量本身不产生属性值 |
++| 音视频扩展 | 以原片段为单位，保留视频帧区域、说话人和时间区间。与图文共享来源和时间字段 | 媒体标识、起止秒、帧号、转写出处。此次未实现 |
++
++**最小输入**包括问题、作用范围和候选条目。每个条目保存来源系统、记录 ID 与内容片段。每个片段保存类型、原始来源集合、正文或已授权引用。适用事件、记录时间、拍摄时间和有效区间要分开。字段的缺省值表示未知。片段若单独指定范围，就完整描述该片段的范围，避免隐式继承错误的时间或照片标识。
++
++**来源独立性按片段判断。** T1 的称重行来自秤，T1 的颜色描述来自 P1。后者和 P1 只能算一条原始视觉来源。移除 P1 时要连同这句描述、OCR 和缓存下来的图像特征一起移除，称重行继续保留。
++
++接口借鉴 [W3C Web Annotation 的位置选择器](https://www.w3.org/TR/annotation-model/)、[PROV-O 的派生关系](https://www.w3.org/TR/prov-o/#wasDerivedFrom)与 [OWL-Time 的时间关系](https://www.w3.org/TR/owl-time/)。本文中的 JSON 字段是项目实现约定，未声称它们是上述标准定义的通用插件协议。
++
++### 2. 局部多模态知识图谱的构建
++
++选用带类型的属性图。在图中把一条**属性记录**作为独立节点，表示某个来源对某个对象、某项属性给出了某个取值。把它写入图中并不表示已经采信。保留记录节点能让两个矛盾值同时拥有各自的时间和出处。多元关系可参考 [W3C 建模说明的第一种模式](https://www.w3.org/TR/swbp-n-aryRelations/)。
++
++| 图中元素 | 内容 | 本例 |
++| --- | --- | --- |
++| 来源及片段 | 一条输入中可独立定位的部分 | T1 的第一行、照片 P1 |
++| 文本指称与图像区域 | 原文中指向对象的字词，图中可见的铭牌和机身实例 | 原文中的 A17、铭牌文字框、机身区域 R1 |
++| 实体及事件 | 在指定编号范围和事件内能识别的对象 | 本次验收的机器人 A17 |
++| 属性记录 | 指向实体、属性、值、时间和条件，回指片段或区域 | 同一台设备有称重 20 kg、文字主色蓝、原图主色红三项记录 |
++| 关系 | 铭牌位于机身上、指向同一实体、记录源自某片段、两个值互斥、结论依赖哪些记录 | 去掉错误颜色时，称重和铭牌归属两条关系仍存在 |
++
++图中可用“来源、对象、属性、值、适用事件、限定条件”表达一条属性记录。一个实体可连接多条记录。图像区域保留原图句柄与坐标，支持取回像素重新核验。空间关系至少记录两个端点和参照系。对“杯子在书的左边”，不能只存一个脱离参照物的“左”。
++
++在本次样例中，[图文件](example_graph.json)的 `obs1` 指向称重行，`obs3` 记录文字中的蓝色，`obs4` 记录机身区域中的红色，`obs5` 记录画面左侧。冲突边连接 `obs3` 与 `obs4`。回答位置和主色使用 `obs1`、`obs5`、`obs4`，并通过铭牌、机身区域、实体三者之间的边验证归属。节点编号只在这次回放中有效。
++
++生成器只接收文件中的 `for_agent` 部分。`claims` 逐项列出支持回答的取值、称重与区域出处、铭牌坐标和对应关系。`withhold` 是缺少依据的待答项，`limits` 记录限制理由。完整图留作复核，避免将已排除的错误描述重新送进生成上下文。
++
++### 3. 如何显式完成四项对齐
++
++| 维度 | 可执行操作 | 哪些情况必须暂缓合并 |
++| --- | --- | --- |
++| 实体 | 先定位对象实例和部件，再把文字指称链接到图中对象。编号先核对作用域、事件和唯一性 | 重号、遮挡、多个对象关联分数接近、文字可能指不同对象 |
++| 属性 | 用领域词表映射名称，同时核对对象类别、部位、测量方式和参照系 | 照片主色与出厂涂装、机身与铭牌颜色、净重与毛重不同 |
++| 时间 | 将相对时间锚定到原消息时间。按有效区间与事件判断能否共存，另存拍摄和上传时刻 | 上传较晚不代表内容更新。时间未知不能直接判为重叠或过期 |
++| 取值 | 同一物理量换算单位，枚举项映射同义词，测量值保留误差区间，图像颜色注明部位和可见范围 | 20 kg 和 20,000 g 相等。多值属性的两个不同值可以共存。读数区间重叠时不能据差值判冲突 |
++
++**有标识的图像。** 设 B 是 OCR 文本框，M 是包含附着部件的机身实例范围。对每个候选机身计算 `面积(B ∩ M) / 面积(B)`。这回答“铭牌文字落在哪个对象上”。铭牌很小，直接拿它与整台机身算交并比会天然偏低。再检查编号是否唯一、同一张图中是否有竞争对象。确认身份后，用另一块只含可见机身表面的掩膜读取主色。不能让颜色本身参与解决该颜色的归属争议。
++
++**没有标识的图像。** 例如记忆写着“上周买的是台灯旁、杯柄朝右的那只杯子”。先用名词短语定位图中所有杯子和台灯，再根据图中距离、杯柄朝向及事件生成候选对应。支持用 [Grounding DINO](https://arxiv.org/abs/2303.05499) 产生候选框，用 [Segment Anything](https://arxiv.org/abs/2304.02643) 细分区域。关系和属性仍要单独核验。若两只杯子都满足条件，保留两个候选。跨照片时，画面中的左右关系不能直接当作稳定身份。没有足够身份依据时，不把不同照片里的相似物体合并。
++
++对于多个对象，先用显式约束排除不可能的对应，再按区域与短语匹配、局部外观及邻接关系给剩余候选排序。只有任务已知一一对应时，才做带“未匹配”选项的二分图匹配。对多次提及同一对象或部件属于整体的关系，分别保留多对一连接。具体阈值需在独立开发集校准。
++
++## 三、如何用图识别冲突并处理冲突
++
++### 1. 比较什么
++
++按实体和规范属性给记录分组。对组内两条记录 a、b，只有下面五个条件都成立才建立冲突边。
++
++```
++同一实体 ∧ 同一属性和部位 ∧ 适用时间重叠 ∧ 适用条件相容 ∧ 两个取值不能同时成立
++```
++
++每项允许“成立、不成立、未知”。有一项明确不成立时，排除该对冲突。没有否定项且关键条件未知时，保留为待核验候选。图中没有某项信息，不等价于该项为假。
++
++- **状态变化。** 两个时间段分别记录蓝色、红色，先查是否有明确的重涂事件或有效期终点。若有，保留各自的历史范围。缺少生效依据时，上传时间不能代替生效时间。
++- **条件差异。** 文字写出厂涂装，照片只显示当前外观。两者可以同时成立。问“验收照中是什么颜色”只需支持画面外观。
++- **互斥取值。** 同一照片、同一位置、同一主色定义下，文字称蓝色，视觉区域呈红色，才是需要进一步处理的冲突。
++- **可能的实体错配。** 两台同型设备靠得很近时，先复核铭牌属于哪台设备。纠正链接后重新比较，部分表面冲突会自然消失。
++
++### 2. 选择什么，留下什么
++
++| 所问内容 | 优先核验的证据 | 仍无法判断时 |
++| --- | --- | --- |
++| 照片中可见的颜色、相对位置 | 回到已定位的原图区域，检查遮挡、背景、指代、坐标和参照系 | 仅说明可见部分，缺少清晰区域时保留分歧 |
++| 某张表如何记载、通知原文怎么写 | 查指定表格中的行列、原文中的具体字符或截图原位置 | 分别引用两种写法，不外推到真实情况 |
++| 某次实测值或某时刻的状态 | 核对对应测量或明确生效的修正记录，验证对象、单位、时间和适用条件 | 等强证据仍互斥时，保留多个可能值，不能靠条数投票 |
++
++原图的适用范围取决于问题。若问“验收单把 A17 写成什么颜色”，应答“蓝色”。若问“照片中呈什么颜色”，经区域复核应答“红色”。若问“出厂时实际是什么颜色”，这两项都不足以确定。对同一份证据换问法，可以直接检验方法是否机械地偏向某个模态。
++
++裁决只改变本题对某项取值的使用方式。对无法解决的分歧，保留图中候选和来源，在后续推理中分别代入。只限制依赖该属性的结论。若分歧涉及编号归属，位置和颜色可能一起失去依据。若只涉及遮挡下的颜色，机身位置仍可能有依据。
++
++## 四、如何用图识别协作并组合证据
++
++### 1. 把问题拆成带共享变量的查询图
++
++以 x 表示机器人，以 r 表示它在照片 P1 中的机身区域。变量只能沿已检查的关系传递。针对上面的例子，查询图包含以下约束。
++
++```
++称重(x, 本次验收, 20 kg)
++照片区域(r, P1) ∧ 对应实体(r, x)
++画面位置(r, ?位置) ∧ 机身主色(r, ?主色)
++```
++
++查询图描述要满足的条件，局部知识图谱保存候选证据。程序进行图模式匹配，类似 [SPARQL 的基本图模式](https://www.w3.org/TR/sparql11-query/#BasicGraphPatterns)中的共享变量连接。匹配结果必须附上每条边的原始出处。
++
++| 推理方式 | 图上操作 | 防止的错误 |
++| --- | --- | --- |
++| 链式推理 | 沿称重记录查到编号，再沿铭牌归属查到机身区域，读取该区域的待答属性 | 编号读对了，却把另一台机器人的位置或颜色拿来回答 |
++| 条件合取 | 对“是否有重 20 kg 且在照片中呈红色的机器人”，按同一事件中的实体 ID 求重量条件与颜色条件的交集 | 一台满足重量、另一台满足颜色时误答“有” |
++| 不同对象间的关系 | 对“重 20 kg 的机器人右边那台是什么颜色”，用 x、y 两个实体变量显式连接“位于右侧”，读取 y 的颜色 | 把需要两台设备的问题错误约束为同一实体 |
++
++原始铭牌下，20 kg 和红色都对应 A17。交换铭牌后，两项分别对应 A17 与 B08，交集为空。只有对象清单完整、相关属性都能核验时，空集才能支持“没有”。其他情况说明未能确定。
++
++### 2. 何时能称为“必须协作”
++
++以**每个待答项**为单位，先查联合证据能否充分支持结论，再检查各单一模态有没有独立、有效的替代路径。图像生成的描述、OCR、截图转写等按原始来源分组。另做一次仅按输入形式分组的测试，用于比较文本化带来的信息损失。两种问题的分组方式和结果应分开报告。
++
++| 对相同待答项的检查 | 结论 |
++| --- | --- |
++| 图文联合充分，任一单独来源模态都不充分 | 该待答项需要跨模态协作 |
++| 任一模态已有完整路径 | 可以利用其他信息核验，但不能据此声称必须协作 |
++| 两条独立路径都能推出同一个答案 | 记录为替代路径或相互印证。相同内容的复述另计为冗余 |
++| 图文一起也无法形成完整、相容的推理依据 | 说明缺失或未决分歧，不把多条无关信息拼成结论 |
++
++删除一条记录后还有替代路径，不能直接判定这条记录在所有推理中都没有作用。应在完整图中先寻找满足条件的证据子图，再按原始来源删除并重新匹配。删除反例后表面上没有冲突，也不能把原来缺乏直接依据的说法升级为充分证据。
++
++### 3. 冲突和协作怎样共同运行
++
++1. 对同一局部图建立查询约束，同时定位能影响待答项的冲突边与连接路径。两条处理逻辑可同时作用于一条记忆。
++2. 回查冲突涉及的原图或原文。身份对应发生变化时，只重新计算受影响的关联。保留其他属性。
++3. 对每个尚未解决的值或对象对应，分别构造满足约束的候选解释。若某分支缺关键证据，给该项记“未知”，不能直接删掉这个分支。
++4. 对普通属性问答，只有存在可行解释、每种解释都有依据且答案一致，才输出无条件结论。存在性问题需要一个确定实例，否定和枚举还要求候选范围已知完整。若因计算上限未能检查完所有必要分支，返回待确认状态。
++5. 返回待答项、可用取值、条件、出处、未决分歧和证据缺口。原智能体负责组织自然语言回答。图、选择结果与回答均不回写记忆库。
++
++**一个可被证伪的预期**是，若冲突只涉及颜色，遮掉颜色区域后仍能靠铭牌位置答出左侧。若铭牌归属也不确定，则连“20 kg 那台在哪侧”都不能确定。比较这两个干预，比只看整题答错多少更容易判断程序是否正确追踪依赖。
++
++## 五、实际完成的验证
++
++本次为同一张合成底图制作四种铭牌配置。程序读取 PNG 像素，识别过程接收图像字节，不接收样例编号、预期位置、正确颜色或人工标出的归属。图中的标签和验收记录是人为设计的刺激材料。以下结果来自规则程序，未调用问答模型。
++
++| 保持称重行不变时的干预 | 程序输出 | 要检查的机制 |
++| --- | --- | --- |
++| A17 在左，B08 在右 | 左侧，红色 | 文字蓝与图中红冲突，称重行仍参与推理 |
++| 只交换两块铭牌 | 右侧，蓝色 | 读取相同的一组编号和颜色，改变编号与机身之间的边 |
++| 两块铭牌均空白 | 位置与颜色待确认 | 有重量和可见机身，缺少编号归属 |
++| 两台都标 A17 | 位置与颜色待确认 | 同一编号对应两台机身，不能随意选一台 |
++| 停用颜色读取，保留亮度轮廓和 OCR | 原图仅答左侧，换牌图仅答右侧 | 颜色读数缺失只影响颜色。此处是停用读数的消融，没有遮挡图像 |
++| 两张图的文字描述都改成绿色 | 原图左红，换牌图右蓝 | 两组均有颜色冲突，排除靠“有无冲突”猜左右 |
++| 同时移除两组文字中的颜色描述 | 原图左红，换牌图右蓝 | 没有颜色冲突时仍需判断铭牌归属 |
++
++检查结果还包括下列情况。
++
++- 对同一组称重值分别使用表格、键值对、已有图谱边列表，把 20 kg 替换成 20,000 g，或打乱输入顺序，得到相同结论。若称重来自另一验收批次，或同一称重项同时出现 18 kg 和 20 kg，无法仅靠这组记录定位。
++- 原图、换牌图中，可见涂色区域不变。A17 的文字框相对于左右两台机身轮廓的覆盖比例分别为 (1, 0) 和 (0, 1)。示例仅使用明亮背景上的深色轮廓，阈值为灰度值 135。图中文字的 OCR 识别分数与区域覆盖比例都至少为 0.90，最佳覆盖比例与第二名相差至少 0.25，才保留候选。随后仍需满足编号唯一。颜色只在有足够饱和度的区域内按色相判断。这些数值只用于合成样例，未经真实场景校准。
++- 移除称重来源，或移除照片连同所有派生描述，程序均不能完整作答。保留已经计算正确的“编号、位置、颜色”对应，用平面表格和称重行连接，两题也能答对。这个对照复用了同一视觉解析结果，只检验表达能否保留信息，没有测量 VLM 自动转写的正确率。
++- 运行了 15 组输入变体和 22 项自动测试。变体和测试有交叉，不能相加当作独立样本，也不能换算成基准准确率或幻觉缓解率。
++
++### 复核方式
++
++直接打开 [demo.html](demo.html) 可切换四张图、移除某种来源或停用颜色读取。它展示 [replay.json](replay.json) 的预计算结果，不调用网络服务。页面需要与四张 PNG 保持相对位置。
++
++下列命令用于在独立 Python 3.12 环境内重新计算。首次安装依赖需能访问软件包源，计算过程在本地完成。工作目录为本文件所在目录。
++
++```shell
++python -m pip install -r requirements.txt
++python -B run_demo.py
++python -B -m unittest -v test_replay
++```
++
++[输入规范](input.schema.json)比当前[回放代码](replay.py)支持的范围更宽。回放只解析固定句式、指定照片、单次验收、已知恰有两台设备的封闭清单。它实现了受限的表格、键值对和图边格式、颜色描述及[图像分析](vision.py)，未实现通用自然语言抽取或开放式问答。上游没有明确对象清单时，不能照搬本例的完备性假设。
++
++## 六、论文依据与对照实验
++
++| 依据 | 采用的思路与边界 |
++| --- | --- |
++| [Compose and Fuse，§2.2、§3–4](https://arxiv.org/pdf/2509.23744) | 原文区分等价、可替代、蕴含、独立、矛盾、互补六种模式。把链式推理与合取条件分开测，把识别和推理分步。该文研究受控多模态推理，未直接验证本插件。本文对同一属性互斥的定义更窄 |
++| [OmniMemBench，§4.2–4.3、附录 D.3、F](https://arxiv.org/html/2611.41580v1) | 采用线索覆盖度与条目相关性区分检索和回答。原文四种可以双模式比较的方法均在描述模式下得分较高，附录也展示描述遗漏细节和取回原图后仍误读的情况。其对比包含记忆构建和检索，不能直接推出固定检索集上的优劣 |
++| [MHG-Mem，§3](https://arxiv.org/html/2610.29995v1) 与 [多模态知识图谱综述](https://arxiv.org/abs/2202.05786) | 保留文本指称、视觉区域、同一实体的多次出现及原始出处。已有研究覆盖这些表示，不能把“把图文建成图”或“可以回看原图”单独当作首创 |
++| [QGMem，§III-C](https://arxiv.org/html/2610.11920v1) 与 [Query-Driven Multimodal GraphRAG](https://aclanthology.org/2025.findings-acl.1100/) | 借鉴按问题生成查询结构和构建局部图。此处只在当前已检索结果里匹配，不引入额外检索或持久状态更新 |
++| [GraphMemix，§3.4](https://arxiv.org/html/2608.26983v1) 与 [MMA](https://aclanthology.org/2026.aacl-long.85/) | 前者考察记录之间的增量支持，后者给整条记忆评估可靠度。本方案要单独验证按属性处理冲突是否保住了同一条记录中仍必需的部分 |
++| [MemConflict](https://arxiv.org/abs/2605.20926)、[MultiModalQA](https://arxiv.org/abs/2104.06039) 与 [Winoground](https://arxiv.org/abs/2204.03162) | 分开考察时间变化、情境和取值矛盾。借鉴跨来源问答及保持元素集合相同、改变组合关系的配对设计。本文的机器人场景为自行构造 |
++
++### 主实验应怎样做
++
++**固定边界。** 固定问题、原始候选集合、原图权限、问答模型和评分协议。所有可比方法使用同等调用与输入预算，另报实际视觉令牌、时延和费用。先由独立标注员确认原始候选能否推出答案，其中包括必要的对象对应和时间条件。仅部分支持的题单列。不得用某一方法自己抽取成功的样本重新筛主集，也不得在推理时读取标准答案、冲突标签或人工证据路径。
++
++| 对照 | 保持或改动的变量 | 回答的问题 |
++| --- | --- | --- |
++| 原图加原文直接作答 | 给相同证据与回答模型 | 插件整体有没有增益 |
++| 普通图像描述加文本方法 | 先生成一次通用描述 | 简单文字化会遗漏哪些信息 |
++| 面向问题的详细描述加文本方法 | 明确要求输出对象、部位、位置、时间、OCR 及其归属，可按同等预算复查 | 强 VLM 转写能否覆盖新增机制 |
++| 同信息表格、关系连接与规则 | 共享同一组区域、候选对应、出处、原图复核预算及判据 | 图表示和执行方式还有多少独立贡献 |
++| 保留图谱，禁止二次回查原图 | 只用首次解析结果 | 收益是否来自再次观察像素 |
++| 保留视觉输入，去掉区域归属或改为整条记录降权 | 每次只去掉一项，其他保持不变 | 哪种错误来自对象错配，哪种来自丢掉正确属性 |
++| 完整插件 | 使用相同候选、视觉定位、图匹配及逐项核验 | 对混合冲突与协作题是否有稳定增益 |
++
++还要加入无明显编号、多对象遮挡、部件与整体、参照物变化、不同拍摄时间、文字更新、彼此独立的冗余以及不需图像的负对照。按事件或用户隔离开发集与测试集，配对图留在同一分组。人工复核图文单独可答性，特别检查标题、文件名和描述中的答案泄露。
++
++**指标。** 在同一批必要证据齐全的问题上，按预先约定的标注规则，将含有被证据反驳或超出证据支持范围的实质性断言的回答计入幻觉题数。分别报告全题幻觉率、已回答题中的幻觉率、完整正确率、可答题拒答率、正确属性保留率和按题计的回答覆盖率。证据不足组另报越界作答率。代码里的未知状态不会自动计成正确答案。
++
++- 相对幻觉缓解率为 `(基线幻觉率 − 方法幻觉率) / 基线幻觉率`。基线为零时不定义。同步给出原始分子、分母与绝对百分点变化。
++- 机制指标包括实体与区域对应准确率、冲突定位精确率和召回率、联合证据路径正确率、配对两题同时答对率，以及不影响答案的干预下保持回答正确的比例。
++- 以用户或事件为单位做配对自助抽样，给出差异的置信区间。若只有增加拒答才能降低幻觉，或只在弱描述基线上有优势，应收窄结论。若关系表与图方法相当，则仅主张区域核验或可追溯性方面已验证的收益。
++
++**建议用于开题的表述**　针对必要图文证据已检索齐全时仍出现的记忆使用幻觉，研究如何将文本指称与原图区域对齐，在局部多模态知识图谱中定位相互冲突的属性值、组合分散的必要证据，并保留不受分歧影响的回答内容。
+diff --git a/runs/round_0176/case-1.png b/runs/round_0176/case-1.png
+new file mode 100644
+index 0000000..0275f5f
+Binary files /dev/null and b/runs/round_0176/case-1.png differ
+diff --git a/runs/round_0176/case-2.png b/runs/round_0176/case-2.png
+new file mode 100644
+index 0000000..98dea5a
+Binary files /dev/null and b/runs/round_0176/case-2.png differ
+diff --git a/runs/round_0176/case-3.png b/runs/round_0176/case-3.png
+new file mode 100644
+index 0000000..9003660
+Binary files /dev/null and b/runs/round_0176/case-3.png differ
+diff --git a/runs/round_0176/case-4.png b/runs/round_0176/case-4.png
+new file mode 100644
+index 0000000..e10ce2f
+Binary files /dev/null and b/runs/round_0176/case-4.png differ
+diff --git a/runs/round_0176/demo.html b/runs/round_0176/demo.html
+new file mode 100644
+index 0000000..bb286fa
+--- /dev/null
++++ b/runs/round_0176/demo.html
+@@ -0,0 +1,70 @@
++<!doctype html>
++<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>图文证据如何指向同一台机器人</title>
++<style>
++*{box-sizing:border-box}body{margin:0;background:#f5f8fb;color:#132f44;font:16px/1.6 "Microsoft Yahei","PingFang SC",sans-serif}
++main{width:min(1120px,94%);margin:3vh auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,36px);letter-spacing:-.8px;margin:5px 0 12px}
++h2{font-size:19px}header{padding:8px 0 18px;border-bottom:3px solid #245674}header p,small{font-size:14px;color:#435d6d}
++header p{letter-spacing:1px;font-weight:bold;color:#007267}section{margin:18px 0}
++.tools,.opts,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.tools{justify-content:space-between;gap:15px;margin:19px 0}.label{color:#405d6e;font-size:14px;margin-right:5px;font-weight:600}
++button,select{font:inherit;padding:6px 14px;border-radius:5px;background:white;border:1px solid #b6c7d4;color:#143651;cursor:pointer}
++button[aria-pressed=true]{background:#185c91;color:#fff;border-color:#185c91}button:hover{border-color:#006d70}button:focus-visible,select:focus-visible{outline:3px solid #f69935}
++.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:24px;align-items:start}
++.figure{position:relative;background:#e8edf0;isolation:isolate;aspect-ratio:1165/485;overflow:hidden;border-radius:4px}
++img{width:100%;display:block}.outline{position:absolute;border:2px dashed #fff;outline:1px solid #17334c;border-radius:2px;box-shadow:0 0 0 1px #17334c inset}
++.outline.active{border:3px solid #ffe146;outline:1px solid #12283a}.off{display:grid;place-items:center;height:100%;font-size:18px;color:#425a69}
++.sheet{padding:16px 22px;background:white;border:1px solid #dce4e9;border-radius:5px;min-height:235px}
++.line{justify-content:space-between;border-bottom:1px solid #dce4e9;padding:10px 0}.yes{font-weight:700;color:#006d70}.note{padding:12px 0 1px}
++#ocr{font-size:14px;margin-top:8px;color:#476074}.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
++.evidence>div{padding:11px 4px 4px 0;border-top:2px solid #99baca}.evidence>div:first-child{border-top-color:#288762}
++h3{font-size:16px;color:#165c91;margin-bottom:6px}.evidence p{font-size:15px}
++.answer{background:#e3f3ee;border-left:5px solid #21795c;padding:16px 20px;margin-top:22px}.answer strong{font-size:22px;color:#125846}
++.answer[data-partial=true]{background:#faf1d9;border-color:#ac7522}.answer[data-partial=true] strong{color:#815812}
++#foot{font-size:14px;color:#425e71;margin:18px 0 2vh}a{color:#165c91}
++@media(max-width:820px){h1,.answer strong{text-wrap:balance}.columns,.evidence{grid-template-columns:1fr;gap:15px}.sheet{min-height:0}main{margin-top:10px}.tools{gap:12px}button,select{padding:5px 9px;font-size:14px}.label{width:100%}}
++</style></head>
++<body><main>
++<header><p>多模态记忆使用实验　/　合成图文样例</p>
++<h1>重 20 kg 的机器人在哪一侧，机身呈什么颜色？</h1>
++<small>称重记录保持不变。切换照片，观察铭牌与机身的对应关系。黄色框标出能唯一定位的目标。</small></header>
++<div class="tools"><div class="opts" role="group" aria-label="照片版本"><span class="label">照片版本</span>
++<button type="button" aria-pressed="true">原始铭牌</button><button type="button" aria-pressed="false">交换铭牌</button><button type="button" aria-pressed="false">铭牌空白</button><button type="button" aria-pressed="false">重复编号</button></div>
++<label><span class="label">可用来源</span><select id="mode"><option value="both">照片与称重记录</option><option value="without_color">停用机身颜色读取</option><option value="remove_scale">移除称重记录</option><option value="remove_image_and_derivatives">移除原图和派生描述</option></select></label></div>
++<div class="columns"><div><div class="figure" id="frame"></div><p id="ocr"></p></div>
++<div class="sheet"><h2>验收单 T1</h2><div id="mass"></div><p class="note" id="caption"></p></div></div>
++<section class="evidence" aria-label="核验过程">
++<div><h3>实体对齐</h3><p id="who"></p></div><div><h3>颜色冲突</h3><p id="conflict"></p></div><div><h3>证据协作</h3><p id="joint"></p></div></section>
++<div class="answer" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
++<p id="foot">页面回放本地计算结果。RapidOCR 读取编号，程序按机身轮廓判断归属。合成图仅用于检验示例规则。<a href="example_graph.json">查看原图的节点和边</a>　<a href="replay.json">查看全部结果</a></p>
++</main><script>
++'use strict';
++const runs=[{"name": "原始铭牌", "answer": {"side": "左侧", "color": "红色"}, "bindings": [{"entity": "entity/A17", "region": "region/R1", "proof": ["obs1", "obs5", "obs4"], "side": "左侧", "color": "红色", "link": ["plate/0", "region/R1", "entity/A17"]}], "conflicts": [{"pair": ["obs3", "obs4"], "key": "photo_color", "accepted_for_photo": "obs4"}], "missing": [], "vision": {"width": 1165, "height": 485, "bodies": [{"xywh": [45, 74, 510, 360], "side": "左侧", "color": "红色", "pixels": 55855, "region": "R1"}, {"xywh": [608, 73, 513, 361], "side": "右侧", "color": "蓝色", "pixels": 55965, "region": "R2"}], "plates": [{"label": "A17", "confidence": 0.99662, "polygon": [[211, 209], [388, 206], [389, 286], [212, 289]], "coverage": [1.0, 0.0], "owner": "R1"}, {"label": "B08", "confidence": 0.9984, "polygon": [[782, 207], [950, 208], [949, 290], [781, 288]], "coverage": [0.0, 1.0], "owner": "R2"}]}, "remove_image_and_derivatives": {"side": null, "color": null}, "remove_scale": {"side": null, "color": null}, "without_color": {"side": "左侧", "color": null}, "flat_same_bindings": {"side": "左侧", "color": "红色"}}, {"name": "交换铭牌", "answer": {"side": "右侧", "color": "蓝色"}, "bindings": [{"entity": "entity/A17", "region": "region/R2", "proof": ["obs1", "obs7", "obs6"], "side": "右侧", "color": "蓝色", "link": ["plate/1", "region/R2", "entity/A17"]}], "conflicts": [], "missing": [], "vision": {"width": 1165, "height": 485, "bodies": [{"xywh": [45, 74, 510, 360], "side": "左侧", "color": "红色", "pixels": 55855, "region": "R1"}, {"xywh": [608, 73, 513, 361], "side": "右侧", "color": "蓝色", "pixels": 55965, "region": "R2"}], "plates": [{"label": "B08", "confidence": 0.99864, "polygon": [[219, 209], [388, 209], [388, 287], [219, 287]], "coverage": [1.0, 0.0], "owner": "R1"}, {"label": "A17", "confidence": 0.99664, "polygon": [[773, 209], [951, 206], [952, 286], [775, 289]], "coverage": [0.0, 1.0], "owner": "R2"}]}, "remove_image_and_derivatives": {"side": null, "color": null}, "remove_scale": {"side": null, "color": null}, "without_color": {"side": "右侧", "color": null}, "flat_same_bindings": {"side": "右侧", "color": "蓝色"}}, {"name": "铭牌空白", "answer": {"side": null, "color": null}, "bindings": [{"entity": "entity/A17", "region": null, "proof": ["obs1"], "side": null, "color": null}], "conflicts": [], "missing": [["[\"album\",\"P1\",\"photo\"]", "没有可读的铭牌编号"], ["entity/A17", "不能唯一对应到照片中的机身"], ["coverage", "图像或称重记录不完整"]], "vision": {"width": 1165, "height": 485, "bodies": [{"xywh": [45, 74, 510, 360], "side": "左侧", "color": "红色", "pixels": 55855, "region": "R1"}, {"xywh": [608, 73, 513, 361], "side": "右侧", "color": "蓝色", "pixels": 55965, "region": "R2"}], "plates": []}, "remove_image_and_derivatives": {"side": null, "color": null}, "remove_scale": {"side": null, "color": null}, "without_color": {"side": null, "color": null}}, {"name": "重复编号", "answer": {"side": null, "color": null}, "bindings": [{"entity": "entity/A17", "region": null, "proof": ["obs1"], "side": null, "color": null}], "conflicts": [], "missing": [["[\"album\",\"P1\",\"photo\"]", "铭牌归属或编号不唯一"], ["entity/A17", "不能唯一对应到照片中的机身"], ["coverage", "图像或称重记录不完整"]], "vision": {"width": 1165, "height": 485, "bodies": [{"xywh": [45, 74, 510, 360], "side": "左侧", "color": "红色", "pixels": 55855, "region": "R1"}, {"xywh": [608, 73, 513, 361], "side": "右侧", "color": "蓝色", "pixels": 55965, "region": "R2"}], "plates": [{"label": "A17", "confidence": 0.99635, "polygon": [[211, 208], [388, 206], [389, 286], [212, 288]], "coverage": [1.0, 0.0], "owner": "R1"}, {"label": "A17", "confidence": 0.99623, "polygon": [[773, 208], [951, 205], [952, 286], [775, 289]], "coverage": [0.0, 1.0], "owner": "R2"}]}, "remove_image_and_derivatives": {"side": null, "color": null}, "remove_scale": {"side": null, "color": null}, "without_color": {"side": null, "color": null}}];
++const $=id=>document.getElementById(id);
++const buttons=[...document.querySelectorAll('button')];
++let selected=0;
++function refresh(){
++ const row=runs[selected],v=row.vision,mode=$('mode').value,pic=mode!=='remove_image_and_derivatives',scale=mode!=='remove_scale';
++ const ans=mode==='both'?row.answer:row[mode],located=Boolean(ans.side);
++ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
++ const f=$('frame');f.replaceChildren();
++ if(pic){
++   const image=document.createElement('img');image.src='case-'+(selected+1)+'.png';image.alt=row.name+'的两台验收机器人';f.append(image);
++   for(const body of v.bodies){
++     const [x,y,w,h]=body.xywh,rect=document.createElement('span');
++     rect.className='outline'+(located&&ans.side===body.side?' active':'');
++     Object.assign(rect.style,{left:100*x/v.width+'%',top:100*y/v.height+'%',width:100*w/v.width+'%',height:100*h/v.height+'%'});
++     f.append(rect);
++   }
++   $('ocr').textContent='原图识别结果　'+(v.plates.map(p=>p.label+' 位于'+(v.bodies.find(b=>b.region===p.owner)?.side??'未确定区域')).join('，')||'没有可读的铭牌编号');
++ }else{f.innerHTML='<div class="off">本轮未提供原图</div>';$('ocr').textContent='源自照片的描述和识别结果也已移除。'}
++ $('mass').innerHTML=scale?'<div class="line yes"><b>A17</b><span>20 kg</span><span>符合条件</span></div><div class="line"><b>B08</b><span>12 kg</span><span>不符合</span></div>':'<div class="line">未提供称重记录</div>';
++ $('caption').textContent=pic?'对 P1 的文字描述为“A17 的机身主色为蓝色”。这句话与照片同源。':'与原图同源的颜色描述本轮不可用。';
++ $('who').textContent=!pic?'没有铭牌与原图区域的对应关系。':selected===2?'机身可见，铭牌没有编号。':selected===3?'两台机身都标为 A17，无法唯一对应。':'A17 的文字框只落在'+v.bodies.find(b=>b.region===v.plates.find(p=>p.label==='A17').owner).side+'机身范围内。';
++ $('conflict').textContent=mode==='without_color'?'停用颜色读取后，无法用原图核验颜色描述。':!pic?'没有可比的图文颜色记录。':selected>=2?'身份尚未确定，暂不将颜色差异判为冲突。':row.conflicts.length?'文字称蓝色，A17 所在区域呈红色。问照片外观时采用可核验的机身颜色。':'图文对 A17 机身主色的描述均为蓝色。';
++ $('joint').textContent=mode==='without_color'&&located?'仍可用称重行和铭牌归属确定位置。':!scale?'照片没有提供实测重量。':!pic?'称重记录只能确定编号。':located?'称重记录确定 A17，再沿铭牌找到同一台机器人的位置和主色。':'称重记录仍有效，缺少能唯一定位机身的依据。';
++ $('answer').textContent=located&&!ans.color?'重 20 kg 的机器人在'+ans.side+'，机身颜色待确认。':located?'重 20 kg 的机器人在'+ans.side+'，机身呈'+ans.color+'。':'无法确认重 20 kg 的机器人在画面中的位置和颜色。';
++ $('answer').parentNode.dataset.partial=String(!located||!ans.color);
++ $('why').textContent=located&&!ans.color?'位置与颜色依赖不同的证据，缺少颜色读数仍可回答位置。':located?'已保留验收单里的重量。若把正确的铭牌归属写入表格，表格也能得到这个答案。':!scale?'只凭外观无法判断哪一台重 20 kg。':'验收单可以确认 A17 重 20 kg。';
++}
++buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;refresh()}));$('mode').addEventListener('change',refresh);refresh();
++</script></body></html>
+diff --git a/runs/round_0176/example.json b/runs/round_0176/example.json
+new file mode 100644
+index 0000000..a99924a
+--- /dev/null
++++ b/runs/round_0176/example.json
+@@ -0,0 +1,21 @@
++{
++  "version":"0.1",
++  "question":"验收照中，重 20 kg 的机器人在哪一侧，机身呈什么颜色？",
++  "scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},
++  "items":[
++    {
++      "source":"worksheet","id":"T1",
++      "scope":{"namespace":"lab","event":"acceptance-01"},
++      "parts":[
++        {"id":"weights","kind":"table","roots":["T1/scale"],"body":[
++          {"id":"A17","mass":"20 kg"},{"id":"B08","mass":"12 kg"}]},
++        {"id":"description","kind":"text","roots":["P1"],"scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},"body":"P1 中 A17 的机身主色为蓝色。"}
++      ]
++    },
++    {
++      "source":"album","id":"P1",
++      "scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},
++      "parts":[{"id":"photo","kind":"image","roots":["P1"],"ref":"case-1.png"}]
++    }
++  ]
++}
+diff --git a/runs/round_0176/example_graph.json b/runs/round_0176/example_graph.json
+new file mode 100644
+index 0000000..efddf95
+--- /dev/null
++++ b/runs/round_0176/example_graph.json
+@@ -0,0 +1,897 @@
++{
++  "answer": {
++    "side": "左侧",
++    "color": "红色"
++  },
++  "for_agent": {
++    "scope": {
++      "namespace": "lab",
++      "event": "acceptance-01",
++      "asset": "P1"
++    },
++    "claims": {
++      "side": {
++        "value": "左侧",
++        "proofs": [
++          {
++            "sources": [
++              {
++                "origin": "[\"worksheet\",\"T1\",\"weights\"]",
++                "entity": "A17",
++                "key": "mass_kg",
++                "value": 20.0,
++                "selector": {
++                  "path": "/0/mass"
++                },
++                "direct": true,
++                "raw": "20 kg",
++                "id": "obs1"
++              },
++              {
++                "origin": "[\"album\",\"P1\",\"photo\"]",
++                "entity": "A17",
++                "key": "side",
++                "value": "左侧",
++                "selector": {
++                  "xywh": [
++                    45,
++                    74,
++                    510,
++                    360
++                  ]
++                },
++                "direct": true,
++                "id": "obs5"
++              }
++            ],
++            "link": [
++              "plate/0",
++              "region/R1",
++              "entity/A17"
++            ],
++            "plate_box": [
++              [
++                211,
++                209
++              ],
++              [
++                388,
++                206
++              ],
++              [
++                389,
++                286
++              ],
++              [
++                212,
++                289
++              ]
++            ]
++          }
++        ]
++      },
++      "color": {
++        "value": "红色",
++        "proofs": [
++          {
++            "sources": [
++              {
++                "origin": "[\"worksheet\",\"T1\",\"weights\"]",
++                "entity": "A17",
++                "key": "mass_kg",
++                "value": 20.0,
++                "selector": {
++                  "path": "/0/mass"
++                },
++                "direct": true,
++                "raw": "20 kg",
++                "id": "obs1"
++              },
++              {
++                "origin": "[\"album\",\"P1\",\"photo\"]",
++                "entity": "A17",
++                "key": "photo_color",
++                "value": "红色",
++                "selector": {
++                  "xywh": [
++                    45,
++                    74,
++                    510,
++                    360
++                  ]
++                },
++                "direct": true,
++                "id": "obs4"
++              }
++            ],
++            "link": [
++              "plate/0",
++              "region/R1",
++              "entity/A17"
++            ],
++            "plate_box": [
++              [
++                211,
++                209
++              ],
++              [
++                388,
++                206
++              ],
++              [
++                389,
++                286
++              ],
++              [
++                212,
++                289
++              ]
++            ]
++          }
++        ]
++      }
++    },
++    "withhold": [],
++    "limits": []
++  },
++  "bindings": [
++    {
++      "entity": "entity/A17",
++      "region": "region/R1",
++      "proof": [
++        "obs1",
++        "obs5",
++        "obs4"
++      ],
++      "side": "左侧",
++      "color": "红色",
++      "link": [
++        "plate/0",
++        "region/R1",
++        "entity/A17"
++      ]
++    }
++  ],
++  "conflicts": [
++    {
++      "pair": [
++        "obs3",
++        "obs4"
++      ],
++      "key": "photo_color",
++      "accepted_for_photo": "obs4"
++    }
++  ],
++  "missing": [],
++  "observations": {
++    "obs1": {
++      "origin": "[\"worksheet\",\"T1\",\"weights\"]",
++      "entity": "A17",
++      "key": "mass_kg",
++      "value": 20.0,
++      "selector": {
++        "path": "/0/mass"
++      },
++      "direct": true,
++      "raw": "20 kg"
++    },
++    "obs2": {
++      "origin": "[\"worksheet\",\"T1\",\"weights\"]",
++      "entity": "B08",
++      "key": "mass_kg",
++      "value": 12.0,
++      "selector": {
++        "path": "/1/mass"
++      },
++      "direct": true,
++      "raw": "12 kg"
++    },
++    "obs3": {
++      "origin": "[\"worksheet\",\"T1\",\"description\"]",
++      "entity": "A17",
++      "key": "photo_color",
++      "value": "蓝色",
++      "selector": {
++        "span": [
++          15,
++          17
++        ]
++      },
++      "direct": false
++    },
++    "obs4": {
++      "origin": "[\"album\",\"P1\",\"photo\"]",
++      "entity": "A17",
++      "key": "photo_color",
++      "value": "红色",
++      "selector": {
++        "xywh": [
++          45,
++          74,
++          510,
++          360
++        ]
++      },
++      "direct": true
++    },
++    "obs5": {
++      "origin": "[\"album\",\"P1\",\"photo\"]",
++      "entity": "A17",
++      "key": "side",
++      "value": "左侧",
++      "selector": {
++        "xywh": [
++          45,
++          74,
++          510,
++          360
++        ]
++      },
++      "direct": true
++    },
++    "obs6": {
++      "origin": "[\"album\",\"P1\",\"photo\"]",
++      "entity": "B08",
++      "key": "photo_color",
++      "value": "蓝色",
++      "selector": {
++        "xywh": [
++          608,
++          73,
++          513,
++          361
++        ]
++      },
++      "direct": true
++    },
++    "obs7": {
++      "origin": "[\"album\",\"P1\",\"photo\"]",
++      "entity": "B08",
++      "key": "side",
++      "value": "右侧",
++      "selector": {
++        "xywh": [
++          608,
++          73,
++          513,
++          361
++        ]
++      },
++      "direct": true
++    }
++  },
++  "vision": {
++    "width": 1165,
++    "height": 485,
++    "bodies": [
++      {
++        "xywh": [
++          45,
++          74,
++          510,
++          360
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "pixels": 55855,
++        "region": "R1"
++      },
++      {
++        "xywh": [
++          608,
++          73,
++          513,
++          361
++        ],
++        "side": "右侧",
++        "color": "蓝色",
++        "pixels": 55965,
++        "region": "R2"
++      }
++    ],
++    "plates": [
++      {
++        "label": "A17",
++        "confidence": 0.99662,
++        "polygon": [
++          [
++            211,
++            209
++          ],
++          [
++            388,
++            206
++          ],
++          [
++            389,
++            286
++          ],
++          [
++            212,
++            289
++          ]
++        ],
++        "coverage": [
++          1.0,
++          0.0
++        ],
++        "owner": "R1"
++      },
++      {
++        "label": "B08",
++        "confidence": 0.9984,
++        "polygon": [
++          [
++            782,
++            207
++          ],
++          [
++            950,
++            208
++          ],
++          [
++            949,
++            290
++          ],
++          [
++            781,
++            288
++          ]
++        ],
++        "coverage": [
++          0.0,
++          1.0
++        ],
++        "owner": "R2"
++      }
++    ]
++  },
++  "graph": {
++    "directed": true,
++    "multigraph": false,
++    "graph": {},
++    "nodes": [
++      {
++        "kind": "part",
++        "format": "table",
++        "scope": {
++          "namespace": "lab",
++          "event": "acceptance-01"
++        },
++        "ref": null,
++        "id": "[\"worksheet\",\"T1\",\"weights\"]"
++      },
++      {
++        "kind": "provenance",
++        "id": "root/T1/scale"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "path": "/0/mass"
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs1"
++      },
++      {
++        "kind": "subject",
++        "id": "entity/A17"
++      },
++      {
++        "kind": "property",
++        "id": "attribute/mass_kg"
++      },
++      {
++        "kind": "value",
++        "id": "value/mass_kg/20.0"
++      },
++      {
++        "kind": "event",
++        "id": "event/acceptance-01"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "path": "/1/mass"
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs2"
++      },
++      {
++        "kind": "subject",
++        "id": "entity/B08"
++      },
++      {
++        "kind": "value",
++        "id": "value/mass_kg/12.0"
++      },
++      {
++        "kind": "part",
++        "format": "text",
++        "scope": {
++          "namespace": "lab",
++          "event": "acceptance-01",
++          "asset": "P1"
++        },
++        "ref": null,
++        "id": "[\"worksheet\",\"T1\",\"description\"]"
++      },
++      {
++        "kind": "provenance",
++        "id": "root/P1"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "span": [
++            15,
++            17
++          ]
++        },
++        "direct": false,
++        "eligible_for_query": false,
++        "id": "obs3"
++      },
++      {
++        "kind": "property",
++        "id": "attribute/photo_color"
++      },
++      {
++        "kind": "value",
++        "id": "value/photo_color/蓝色"
++      },
++      {
++        "kind": "context",
++        "id": "asset/P1"
++      },
++      {
++        "kind": "part",
++        "format": "image",
++        "scope": {
++          "namespace": "lab",
++          "event": "acceptance-01",
++          "asset": "P1"
++        },
++        "ref": "case-1.png",
++        "id": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "kind": "region",
++        "xywh": [
++          45,
++          74,
++          510,
++          360
++        ],
++        "id": "region/R1"
++      },
++      {
++        "kind": "region",
++        "xywh": [
++          608,
++          73,
++          513,
++          361
++        ],
++        "id": "region/R2"
++      },
++      {
++        "kind": "mention",
++        "label": "A17",
++        "confidence": 0.99662,
++        "polygon": [
++          [
++            211,
++            209
++          ],
++          [
++            388,
++            206
++          ],
++          [
++            389,
++            286
++          ],
++          [
++            212,
++            289
++          ]
++        ],
++        "coverage": [
++          1.0,
++          0.0
++        ],
++        "owner": "R1",
++        "id": "plate/0"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ]
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs4"
++      },
++      {
++        "kind": "value",
++        "id": "value/photo_color/红色"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ]
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs5"
++      },
++      {
++        "kind": "property",
++        "id": "attribute/side"
++      },
++      {
++        "kind": "value",
++        "id": "value/side/左侧"
++      },
++      {
++        "kind": "mention",
++        "label": "B08",
++        "confidence": 0.9984,
++        "polygon": [
++          [
++            782,
++            207
++          ],
++          [
++            950,
++            208
++          ],
++          [
++            949,
++            290
++          ],
++          [
++            781,
++            288
++          ]
++        ],
++        "coverage": [
++          0.0,
++          1.0
++        ],
++        "owner": "R2",
++        "id": "plate/1"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ]
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs6"
++      },
++      {
++        "kind": "observation",
++        "selector": {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ]
++        },
++        "direct": true,
++        "eligible_for_query": true,
++        "id": "obs7"
++      },
++      {
++        "kind": "value",
++        "id": "value/side/右侧"
++      }
++    ],
++    "edges": [
++      {
++        "role": "derived_from",
++        "source": "[\"worksheet\",\"T1\",\"weights\"]",
++        "target": "root/T1/scale"
++      },
++      {
++        "role": "source",
++        "source": "obs1",
++        "target": "[\"worksheet\",\"T1\",\"weights\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs1",
++        "target": "entity/A17"
++      },
++      {
++        "role": "property",
++        "source": "obs1",
++        "target": "attribute/mass_kg"
++      },
++      {
++        "role": "value",
++        "source": "obs1",
++        "target": "value/mass_kg/20.0"
++      },
++      {
++        "role": "event",
++        "source": "obs1",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "source",
++        "source": "obs2",
++        "target": "[\"worksheet\",\"T1\",\"weights\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs2",
++        "target": "entity/B08"
++      },
++      {
++        "role": "property",
++        "source": "obs2",
++        "target": "attribute/mass_kg"
++      },
++      {
++        "role": "value",
++        "source": "obs2",
++        "target": "value/mass_kg/12.0"
++      },
++      {
++        "role": "event",
++        "source": "obs2",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "derived_from",
++        "source": "[\"worksheet\",\"T1\",\"description\"]",
++        "target": "root/P1"
++      },
++      {
++        "role": "source",
++        "source": "obs3",
++        "target": "[\"worksheet\",\"T1\",\"description\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs3",
++        "target": "entity/A17"
++      },
++      {
++        "role": "property",
++        "source": "obs3",
++        "target": "attribute/photo_color"
++      },
++      {
++        "role": "value",
++        "source": "obs3",
++        "target": "value/photo_color/蓝色"
++      },
++      {
++        "role": "event",
++        "source": "obs3",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "context",
++        "source": "obs3",
++        "target": "asset/P1"
++      },
++      {
++        "role": "conflicts_with",
++        "accepted_for_photo": "obs4",
++        "source": "obs3",
++        "target": "obs4"
++      },
++      {
++        "role": "derived_from",
++        "source": "[\"album\",\"P1\",\"photo\"]",
++        "target": "root/P1"
++      },
++      {
++        "role": "part_of",
++        "source": "region/R1",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "depicts",
++        "via": "plate/0",
++        "source": "region/R1",
++        "target": "entity/A17"
++      },
++      {
++        "role": "part_of",
++        "source": "region/R2",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "depicts",
++        "via": "plate/1",
++        "source": "region/R2",
++        "target": "entity/B08"
++      },
++      {
++        "role": "part_of",
++        "source": "plate/0",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "on_body",
++        "source": "plate/0",
++        "target": "region/R1"
++      },
++      {
++        "role": "source",
++        "source": "obs4",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs4",
++        "target": "entity/A17"
++      },
++      {
++        "role": "property",
++        "source": "obs4",
++        "target": "attribute/photo_color"
++      },
++      {
++        "role": "value",
++        "source": "obs4",
++        "target": "value/photo_color/红色"
++      },
++      {
++        "role": "event",
++        "source": "obs4",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "context",
++        "source": "obs4",
++        "target": "asset/P1"
++      },
++      {
++        "role": "observed_in",
++        "source": "obs4",
++        "target": "region/R1"
++      },
++      {
++        "role": "source",
++        "source": "obs5",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs5",
++        "target": "entity/A17"
++      },
++      {
++        "role": "property",
++        "source": "obs5",
++        "target": "attribute/side"
++      },
++      {
++        "role": "value",
++        "source": "obs5",
++        "target": "value/side/左侧"
++      },
++      {
++        "role": "event",
++        "source": "obs5",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "context",
++        "source": "obs5",
++        "target": "asset/P1"
++      },
++      {
++        "role": "observed_in",
++        "source": "obs5",
++        "target": "region/R1"
++      },
++      {
++        "role": "part_of",
++        "source": "plate/1",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "on_body",
++        "source": "plate/1",
++        "target": "region/R2"
++      },
++      {
++        "role": "source",
++        "source": "obs6",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs6",
++        "target": "entity/B08"
++      },
++      {
++        "role": "property",
++        "source": "obs6",
++        "target": "attribute/photo_color"
++      },
++      {
++        "role": "value",
++        "source": "obs6",
++        "target": "value/photo_color/蓝色"
++      },
++      {
++        "role": "event",
++        "source": "obs6",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "context",
++        "source": "obs6",
++        "target": "asset/P1"
++      },
++      {
++        "role": "observed_in",
++        "source": "obs6",
++        "target": "region/R2"
++      },
++      {
++        "role": "source",
++        "source": "obs7",
++        "target": "[\"album\",\"P1\",\"photo\"]"
++      },
++      {
++        "role": "subject",
++        "source": "obs7",
++        "target": "entity/B08"
++      },
++      {
++        "role": "property",
++        "source": "obs7",
++        "target": "attribute/side"
++      },
++      {
++        "role": "value",
++        "source": "obs7",
++        "target": "value/side/右侧"
++      },
++      {
++        "role": "event",
++        "source": "obs7",
++        "target": "event/acceptance-01"
++      },
++      {
++        "role": "context",
++        "source": "obs7",
++        "target": "asset/P1"
++      },
++      {
++        "role": "observed_in",
++        "source": "obs7",
++        "target": "region/R2"
++      }
++    ]
++  }
++}
+diff --git a/runs/round_0176/file_change.txt b/runs/round_0176/file_change.txt
+new file mode 100644
+index 0000000..8908e3c
+--- /dev/null
++++ b/runs/round_0176/file_change.txt
+@@ -0,0 +1,20 @@
++A runs/round_0176/README.md
++A runs/round_0176/case-1.png
++A runs/round_0176/case-2.png
++A runs/round_0176/case-3.png
++A runs/round_0176/case-4.png
++A runs/round_0176/demo.html
++A runs/round_0176/example.json
++A runs/round_0176/example_graph.json
++A runs/round_0176/input.schema.json
++A runs/round_0176/replay.json
++A runs/round_0176/replay.py
++A runs/round_0176/requirements.txt
++A runs/round_0176/run_demo.py
++A runs/round_0176/test_replay.py
++A runs/round_0176/viewer.html.in
++A runs/round_0176/vision.py
++A runs/round_0176/多模态记忆使用幻觉缓解_知识图谱技术路线.pptx
++A runs/round_0176/run_summary.json
++A runs/round_0176/file_change.txt
++A runs/round_0176/diff.txt
+diff --git a/runs/round_0176/input.schema.json b/runs/round_0176/input.schema.json
+new file mode 100644
+index 0000000..0e80c92
+--- /dev/null
++++ b/runs/round_0176/input.schema.json
+@@ -0,0 +1,69 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "title": "只读检索结果中的多模态内容片段（设计示例 0.1）",
++  "type": "object",
++  "required": ["version", "question", "scope", "items"],
++  "additionalProperties": false,
++  "properties": {
++    "version": {"const": "0.1"},
++    "question": {"$ref": "#/$defs/id"},
++    "scope": {"$ref": "#/$defs/scope"},
++    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}
++  },
++  "$defs": {
++    "id": {"type": "string", "minLength": 1},
++    "scope": {
++      "type": "object", "additionalProperties": false, "required": ["namespace"],
++      "properties": {
++        "namespace": {"$ref": "#/$defs/id"},
++        "event": {"type": ["string","null"]},
++        "asset": {"type": ["string","null"]},
++        "valid_from": {"type": ["string","null"],"format":"date-time"},
++        "valid_to": {"type": ["string","null"],"format":"date-time"},
++        "context": {"type":"object"}
++      }
++    },
++    "item": {
++      "type":"object","required":["source","id","scope","parts"],"additionalProperties": false,
++      "properties":{
++        "source":{"$ref":"#/$defs/id"},
++        "id":{"$ref":"#/$defs/id"},
++        "scope":{"$ref":"#/$defs/scope"},
++        "recorded_at":{"type":["string","null"],"format":"date-time"},
++        "parts":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/part"}},
++        "meta":{"type":"object"}
++      }
++    },
++    "part":{
++      "type":"object","additionalProperties":false,
++      "required":["id","kind","roots"],
++      "properties":{
++        "id":{"$ref":"#/$defs/id"},
++        "kind":{"enum":["text","summary","table","kv","graph","image","region","caption","ocr","video","audio","transcript","reference","vector","unknown"]},
++        "roots":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
++        "scope":{"$ref":"#/$defs/scope"},
++        "body":{"type":["string","object","array"]},
++        "ref":{"$ref":"#/$defs/id"},
++        "captured_at":{"type":["string","null"],"format":"date-time"},
++        "selector":{"$ref":"#/$defs/selector"},
++        "meta":{"type":"object"}
++      },
++      "allOf":[
++        {"if":{"properties":{"kind":{"enum":["reference","vector","unknown"]}}},
++         "then":{"required":["ref"]},
++         "else":{"anyOf":[{"required":["body"]},{"required":["ref"]}]}},
++        {"if":{"properties":{"kind":{"enum":["text","caption","summary","transcript"]}}},"then":{"properties":{"body":{"$ref":"#/$defs/id"}}}},
++        {"if":{"properties":{"kind":{"enum":["region","ocr"]}}},"then":{"required":["selector"]}}
++      ]
++    },
++    "selector":{
++      "type":"object","minProperties":1,"additionalProperties":false,
++      "properties":{
++        "span":{"type":"array","prefixItems":[{"type":"integer","minimum":0},{"type":"integer","minimum":1}],"minItems":2,"maxItems":2},
++        "xywh":{"type":"array","prefixItems":[{"type":"number","minimum":0},{"type":"number","minimum":0},{"type":"number","exclusiveMinimum":0},{"type":"number","exclusiveMinimum":0}],"minItems":4,"maxItems":4},
++        "mask_ref":{"$ref":"#/$defs/id"},"path":{"$ref":"#/$defs/id"},
++        "time_s":{"type":"array","prefixItems":[{"type":"number","minimum":0},{"type":"number","exclusiveMinimum":0}],"minItems":2,"maxItems":2}
++      }
++    }
++  }
++}
+diff --git a/runs/round_0176/replay.json b/runs/round_0176/replay.json
+new file mode 100644
+index 0000000..180a021
+--- /dev/null
++++ b/runs/round_0176/replay.json
+@@ -0,0 +1,842 @@
++[
++  {
++    "name": "原始铭牌",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs1",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs4"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs4"
++      }
++    ],
++    "missing": [],
++    "vision": {
++      "width": 1165,
++      "height": 485,
++      "bodies": [
++        {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ],
++          "side": "左侧",
++          "color": "红色",
++          "pixels": 55855,
++          "region": "R1"
++        },
++        {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ],
++          "side": "右侧",
++          "color": "蓝色",
++          "pixels": 55965,
++          "region": "R2"
++        }
++      ],
++      "plates": [
++        {
++          "label": "A17",
++          "confidence": 0.99662,
++          "polygon": [
++            [
++              211,
++              209
++            ],
++            [
++              388,
++              206
++            ],
++            [
++              389,
++              286
++            ],
++            [
++              212,
++              289
++            ]
++          ],
++          "coverage": [
++            1.0,
++            0.0
++          ],
++          "owner": "R1"
++        },
++        {
++          "label": "B08",
++          "confidence": 0.9984,
++          "polygon": [
++            [
++              782,
++              207
++            ],
++            [
++              950,
++              208
++            ],
++            [
++              949,
++              290
++            ],
++            [
++              781,
++              288
++            ]
++          ],
++          "coverage": [
++            0.0,
++            1.0
++          ],
++          "owner": "R2"
++        }
++      ]
++    },
++    "remove_image_and_derivatives": {
++      "side": null,
++      "color": null
++    },
++    "remove_scale": {
++      "side": null,
++      "color": null
++    },
++    "without_color": {
++      "side": "左侧",
++      "color": null
++    },
++    "flat_same_bindings": {
++      "side": "左侧",
++      "color": "红色"
++    }
++  },
++  {
++    "name": "交换铭牌",
++    "answer": {
++      "side": "右侧",
++      "color": "蓝色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R2",
++        "proof": [
++          "obs1",
++          "obs7",
++          "obs6"
++        ],
++        "side": "右侧",
++        "color": "蓝色",
++        "link": [
++          "plate/1",
++          "region/R2",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [],
++    "missing": [],
++    "vision": {
++      "width": 1165,
++      "height": 485,
++      "bodies": [
++        {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ],
++          "side": "左侧",
++          "color": "红色",
++          "pixels": 55855,
++          "region": "R1"
++        },
++        {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ],
++          "side": "右侧",
++          "color": "蓝色",
++          "pixels": 55965,
++          "region": "R2"
++        }
++      ],
++      "plates": [
++        {
++          "label": "B08",
++          "confidence": 0.99864,
++          "polygon": [
++            [
++              219,
++              209
++            ],
++            [
++              388,
++              209
++            ],
++            [
++              388,
++              287
++            ],
++            [
++              219,
++              287
++            ]
++          ],
++          "coverage": [
++            1.0,
++            0.0
++          ],
++          "owner": "R1"
++        },
++        {
++          "label": "A17",
++          "confidence": 0.99664,
++          "polygon": [
++            [
++              773,
++              209
++            ],
++            [
++              951,
++              206
++            ],
++            [
++              952,
++              286
++            ],
++            [
++              775,
++              289
++            ]
++          ],
++          "coverage": [
++            0.0,
++            1.0
++          ],
++          "owner": "R2"
++        }
++      ]
++    },
++    "remove_image_and_derivatives": {
++      "side": null,
++      "color": null
++    },
++    "remove_scale": {
++      "side": null,
++      "color": null
++    },
++    "without_color": {
++      "side": "右侧",
++      "color": null
++    },
++    "flat_same_bindings": {
++      "side": "右侧",
++      "color": "蓝色"
++    }
++  },
++  {
++    "name": "铭牌空白",
++    "answer": {
++      "side": null,
++      "color": null
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": null,
++        "proof": [
++          "obs1"
++        ],
++        "side": null,
++        "color": null
++      }
++    ],
++    "conflicts": [],
++    "missing": [
++      [
++        "[\"album\",\"P1\",\"photo\"]",
++        "没有可读的铭牌编号"
++      ],
++      [
++        "entity/A17",
++        "不能唯一对应到照片中的机身"
++      ],
++      [
++        "coverage",
++        "图像或称重记录不完整"
++      ]
++    ],
++    "vision": {
++      "width": 1165,
++      "height": 485,
++      "bodies": [
++        {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ],
++          "side": "左侧",
++          "color": "红色",
++          "pixels": 55855,
++          "region": "R1"
++        },
++        {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ],
++          "side": "右侧",
++          "color": "蓝色",
++          "pixels": 55965,
++          "region": "R2"
++        }
++      ],
++      "plates": []
++    },
++    "remove_image_and_derivatives": {
++      "side": null,
++      "color": null
++    },
++    "remove_scale": {
++      "side": null,
++      "color": null
++    },
++    "without_color": {
++      "side": null,
++      "color": null
++    }
++  },
++  {
++    "name": "重复编号",
++    "answer": {
++      "side": null,
++      "color": null
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": null,
++        "proof": [
++          "obs1"
++        ],
++        "side": null,
++        "color": null
++      }
++    ],
++    "conflicts": [],
++    "missing": [
++      [
++        "[\"album\",\"P1\",\"photo\"]",
++        "铭牌归属或编号不唯一"
++      ],
++      [
++        "entity/A17",
++        "不能唯一对应到照片中的机身"
++      ],
++      [
++        "coverage",
++        "图像或称重记录不完整"
++      ]
++    ],
++    "vision": {
++      "width": 1165,
++      "height": 485,
++      "bodies": [
++        {
++          "xywh": [
++            45,
++            74,
++            510,
++            360
++          ],
++          "side": "左侧",
++          "color": "红色",
++          "pixels": 55855,
++          "region": "R1"
++        },
++        {
++          "xywh": [
++            608,
++            73,
++            513,
++            361
++          ],
++          "side": "右侧",
++          "color": "蓝色",
++          "pixels": 55965,
++          "region": "R2"
++        }
++      ],
++      "plates": [
++        {
++          "label": "A17",
++          "confidence": 0.99635,
++          "polygon": [
++            [
++              211,
++              208
++            ],
++            [
++              388,
++              206
++            ],
++            [
++              389,
++              286
++            ],
++            [
++              212,
++              288
++            ]
++          ],
++          "coverage": [
++            1.0,
++            0.0
++          ],
++          "owner": "R1"
++        },
++        {
++          "label": "A17",
++          "confidence": 0.99623,
++          "polygon": [
++            [
++              773,
++              208
++            ],
++            [
++              951,
++              205
++            ],
++            [
++              952,
++              286
++            ],
++            [
++              775,
++              289
++            ]
++          ],
++          "coverage": [
++            0.0,
++            1.0
++          ],
++          "owner": "R2"
++        }
++      ]
++    },
++    "remove_image_and_derivatives": {
++      "side": null,
++      "color": null
++    },
++    "remove_scale": {
++      "side": null,
++      "color": null
++    },
++    "without_color": {
++      "side": null,
++      "color": null
++    }
++  },
++  {
++    "name": "保持颜色冲突，原图",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs1",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs4"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs4"
++      }
++    ],
++    "missing": []
++  },
++  {
++    "name": "保持颜色冲突，交换铭牌",
++    "answer": {
++      "side": "右侧",
++      "color": "蓝色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R2",
++        "proof": [
++          "obs1",
++          "obs7",
++          "obs6"
++        ],
++        "side": "右侧",
++        "color": "蓝色",
++        "link": [
++          "plate/1",
++          "region/R2",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs6"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs6"
++      }
++    ],
++    "missing": []
++  },
++  {
++    "name": "移除文字中的颜色，原图",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs1",
++          "obs4",
++          "obs3"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [],
++    "missing": []
++  },
++  {
++    "name": "移除文字中的颜色，交换铭牌",
++    "answer": {
++      "side": "右侧",
++      "color": "蓝色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R2",
++        "proof": [
++          "obs1",
++          "obs6",
++          "obs5"
++        ],
++        "side": "右侧",
++        "color": "蓝色",
++        "link": [
++          "plate/1",
++          "region/R2",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [],
++    "missing": []
++  },
++  {
++    "name": "换算重量单位",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs1",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs4"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs4"
++      }
++    ],
++    "missing": []
++  },
++  {
++    "name": "属性改为出厂涂装",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs1",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [],
++    "missing": []
++  },
++  {
++    "name": "称重记录属于其他批次",
++    "answer": {
++      "side": null,
++      "color": null
++    },
++    "bindings": [],
++    "conflicts": [
++      {
++        "pair": [
++          "obs1",
++          "obs2"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs2"
++      }
++    ],
++    "missing": [
++      [
++        "[\"worksheet\",\"T1\",\"weights\"]",
++        "批次或编号范围不匹配，或适用事件缺失"
++      ],
++      [
++        "mass_kg",
++        "没有可确认的目标重量记录"
++      ],
++      [
++        "coverage",
++        "图像或称重记录不完整"
++      ]
++    ]
++  },
++  {
++    "name": "键值对",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs2",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs4"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs4"
++      }
++    ],
++    "missing": []
++  },
++  {
++    "name": "已有图谱的边列表",
++    "answer": {
++      "side": "左侧",
++      "color": "红色"
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": "region/R1",
++        "proof": [
++          "obs2",
++          "obs5",
++          "obs4"
++        ],
++        "side": "左侧",
++        "color": "红色",
++        "link": [
++          "plate/0",
++          "region/R1",
++          "entity/A17"
++        ]
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs3",
++          "obs4"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs4"
++      }
++    ],
++    "missing": []
++  },
++  {
++    "name": "同一称重项出现两个数值",
++    "answer": {
++      "side": null,
++      "color": null
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": null,
++        "side": null,
++        "color": null,
++        "proof": []
++      }
++    ],
++    "conflicts": [
++      {
++        "pair": [
++          "obs1",
++          "obs3"
++        ],
++        "key": "mass_kg",
++        "accepted_for_photo": null
++      },
++      {
++        "pair": [
++          "obs4",
++          "obs5"
++        ],
++        "key": "photo_color",
++        "accepted_for_photo": "obs5"
++      }
++    ],
++    "missing": [
++      [
++        "entity/A17",
++        "同批次称重值存在未决分歧"
++      ]
++    ]
++  },
++  {
++    "name": "只有图像向量",
++    "answer": {
++      "side": null,
++      "color": null
++    },
++    "bindings": [
++      {
++        "entity": "entity/A17",
++        "region": null,
++        "proof": [
++          "obs1"
++        ],
++        "side": null,
++        "color": null
++      }
++    ],
++    "conflicts": [],
++    "missing": [
++      [
++        "[\"album\",\"P1\",\"photo\"]",
++        "缺少原件或本示例未实现该适配器"
++      ],
++      [
++        "entity/A17",
++        "不能唯一对应到照片中的机身"
++      ],
++      [
++        "coverage",
++        "图像或称重记录不完整"
++      ]
++    ]
++  }
++]
+diff --git a/runs/round_0176/replay.py b/runs/round_0176/replay.py
+new file mode 100644
+index 0000000..ec4f53c
+--- /dev/null
++++ b/runs/round_0176/replay.py
+@@ -0,0 +1,384 @@
++"""A small, read-only graph replay for the single illustrated question."""
++
++from __future__ import annotations
++
++import json
++import re
++from collections import Counter, defaultdict
++from decimal import Decimal
++from itertools import combinations
++from pathlib import Path
++
++import networkx as nx
++from jsonschema import Draft202012Validator, FormatChecker
++
++from vision import inspect_image
++
++HERE = Path(__file__).resolve().parent
++
++
++def read(name):
++    return json.loads((HERE / name).read_text(encoding="utf-8"))
++
++
++validator = Draft202012Validator(
++    read("input.schema.json"), format_checker=FormatChecker()
++)
++mass_re = re.compile(r"([0-9]+(?:\.[0-9]+)?)\s*(kg|g|千克|克)", re.IGNORECASE)
++color_re = re.compile(
++    r"([A-Za-z0-9]+) 中 ([A-Z]\d{2}) 的(机身主色|出厂涂装)为(红色|蓝色|绿色)。?"
++)
++id_re = re.compile(r"[A-Z]\d{2}")
++Q = re.compile(
++    r"验收照中，重\s*(\d+(?:\.\d+)?)\s*(kg|g|千克|克)\s*的机器人在哪一侧，机身呈什么颜色？",
++    re.IGNORECASE,
++)
++
++
++def kg(raw):
++    m = mass_re.fullmatch(str(raw).strip())
++    if not m:
++        raise ValueError("Mass with an explicit unit required")
++    return Decimal(m[1]) / (1000 if m[2].lower() in ("g", "克") else 1)
++
++
++def exactly_one(values):
++    values = list(values)
++    return values[0] if len(values) == 1 else None
++
++
++def unique_value(values):
++    values = list(values)
++    return (
++        values[0] if values and None not in values and len(set(values)) == 1 else None
++    )
++
++
++def graph_of(request, *, use_color=True):
++    validator.validate(request)
++    g = nx.DiGraph()
++    bundle = {}
++    q = request["scope"]
++
++    def claim(origin, entity, key, value, selector, direct, **extras):
++        i = f"obs{len(bundle) + 1}"
++        data = dict(
++            origin=origin,
++            entity=entity,
++            key=key,
++            value=value,
++            selector=selector,
++            direct=direct,
++            **extras,
++        )
++        bundle[i] = data
++        g.add_node(i, kind="observation", selector=selector, direct=direct)
++        for role, target in [
++            ("source", origin),
++            ("subject", "entity/" + entity),
++            ("property", "attribute/" + key),
++            ("value", "value/" + key + "/" + str(value)),
++            ("event", "event/" + q["event"]),
++        ]:
++            if target not in g:
++                g.add_node(target, kind=role)
++            g.add_edge(i, target, role=role)
++        if key in ("photo_color", "side"):
++            g.add_edge(i, "asset/" + q["asset"], role="context")
++        return i
++
++    media, unresolved, seen = [], [], set()
++    if any(q.get(k) for k in ("context", "valid_from", "valid_to")):
++        raise ValueError("This replay only handles single-event scopes")
++    for it in request["items"]:
++        nid = (it["source"], it["id"])
++        if nid in seen:
++            raise ValueError("Duplicate source and record ID")
++        seen.add(nid)
++        for part in it["parts"]:
++            # A JSON tuple keeps source IDs separate even when they contain slashes.
++            src = json.dumps(
++                [*nid, part["id"]], ensure_ascii=False, separators=(",", ":")
++            )
++            if src in g:
++                raise ValueError("Duplicate part ID")
++            scope = part.get("scope", it["scope"])
++            kind = part["kind"]
++            g.add_node(src, kind="part", format=kind, scope=scope, ref=part.get("ref"))
++            for root in part["roots"]:
++                g.add_node("root/" + root, kind="provenance")
++                g.add_edge(src, "root/" + root, role="derived_from")
++            if (
++                not q.get("event")
++                or not q.get("asset")
++                or any(scope.get(k) != q[k] for k in ("namespace", "event"))
++            ):
++                unresolved.append([src, "批次或编号范围不匹配，或适用事件缺失"])
++                continue
++            # This replay has event IDs, not an arbitrary temporal reasoner.
++            if any(
++                scope.get(k) or q.get(k) for k in ("valid_from", "valid_to", "context")
++            ):
++                unresolved.append([src, "示例不推理额外的时间区间或情境"])
++                continue
++            if scope.get("asset") not in (None, q["asset"]):
++                unresolved.append([src, "照片标识不符"])
++                continue
++            body = part.get("body")
++            if kind in ("table", "kv", "graph") and body is not None:
++                if kind == "table" and isinstance(body, list):
++                    rows = [
++                        (r.get("id"), r.get("mass"), f"/{j}/mass")
++                        for j, r in enumerate(body)
++                        if isinstance(r, dict)
++                    ]
++                elif kind == "kv" and isinstance(body, dict):
++                    rows = [(k, v, "/" + str(k)) for k, v in body.items()]
++                elif kind == "graph" and isinstance(body, list):
++                    rows = [
++                        (r.get("s"), r.get("o"), f"/{j}/o")
++                        for j, r in enumerate(body)
++                        if isinstance(r, dict) and r.get("p") in ("mass", "实测重量")
++                    ]
++                else:
++                    rows = []
++                if not rows:
++                    unresolved.append([src, "没有支持的字段"])
++                for e, v, path in rows:
++                    try:
++                        if not isinstance(e, str) or not id_re.fullmatch(e):
++                            raise ValueError("Unknown identifier")
++                        claim(
++                            src,
++                            e,
++                            "mass_kg",
++                            float(kg(v)),
++                            {"path": path},
++                            True,
++                            raw=v,
++                        )
++                    except (ValueError, TypeError):
++                        unresolved.append([src, "不支持的编号或重量单位"])
++            elif kind in ("text", "caption", "summary") and isinstance(body, str):
++                match = color_re.fullmatch(body.strip())
++                if (
++                    match
++                    and match[1] == q["asset"]
++                    and scope.get("asset") == q["asset"]
++                ):
++                    key = "photo_color" if match[3] == "机身主色" else "factory_color"
++                    claim(
++                        src,
++                        match[2],
++                        key,
++                        match[4],
++                        {
++                            "span": [
++                                body.index(match[4]),
++                                body.index(match[4]) + len(match[4]),
++                            ]
++                        },
++                        False,
++                    )
++                else:
++                    unresolved.append([src, "描述无法对齐到本图或超出示例语法"])
++            elif (
++                kind == "image" and scope.get("asset") == q["asset"] and part.get("ref")
++            ):
++                try:
++                    media.append((src, inspect_image(part["ref"], use_color=use_color)))
++                except (ValueError, FileNotFoundError):
++                    unresolved.append([src, "无可读的已授权原图"])
++            else:
++                unresolved.append([src, "缺少原件或本示例未实现该适配器"])
++
++    raw = exactly_one(media)
++    if raw is not None:
++        src, image = raw
++        owners = Counter(plate["owner"] for plate in image["plates"] if plate["owner"])
++        labels = Counter(plate["label"] for plate in image["plates"])
++        for b in image["bodies"]:
++            r = "region/" + b["region"]
++            g.add_node(r, kind="region", xywh=b["xywh"])
++            g.add_edge(r, src, role="part_of")
++        for j, plate in enumerate(image["plates"]):
++            node = "plate/" + str(j)
++            ident = plate["label"]
++            g.add_node(node, kind="mention", **plate)
++            g.add_edge(node, src, role="part_of")
++            if not plate["owner"] or labels[ident] != 1 or owners[plate["owner"]] != 1:
++                unresolved.append([src, "铭牌归属或编号不唯一"])
++                continue
++            b = next(b for b in image["bodies"] if b["region"] == plate["owner"])
++            r = "region/" + b["region"]
++            g.add_edge(node, r, role="on_body")
++            g.add_edge(r, "entity/" + ident, role="depicts", via=node)
++            for attr, value in [("photo_color", b["color"]), ("side", b["side"])]:
++                if value is not None:
++                    tag = claim(src, ident, attr, value, {"xywh": b["xywh"]}, True)
++                    g.add_edge(tag, r, role="observed_in")
++                else:
++                    unresolved.append([r, "缺少原图属性读数 " + attr])
++        if not image["plates"]:
++            unresolved.append([src, "没有可读的铭牌编号"])
++    elif media:
++        unresolved.append(["image", "本示例要求恰好一张指定验收照"])
++    # Preserve the competing statements even if one cannot answer this query.
++    for x, y in combinations(bundle, 2):
++        a, b = bundle[x], bundle[y]
++        if (a["entity"], a["key"]) != (b["entity"], b["key"]):
++            continue
++        if a["value"] != b["value"]:
++            g.add_edge(x, y, role="conflicts_with")
++        else:
++            g.add_edge(x, y, role="agrees_with")
++    for n in g:
++        if "kind" not in g.nodes[n]:
++            g.nodes[n]["kind"] = {"entity": "subject", "asset": "context"}[
++                n.split("/")[0]
++            ]
++    return g, bundle, raw, unresolved
++
++
++def query(request, *, use_color=True):
++    m = Q.fullmatch(request["question"].strip())
++    if not m:
++        raise ValueError("Only the illustrated question is supported")
++    target = float(kg("".join(m.groups())))
++    g, records, raw, gaps = graph_of(request, use_color=use_color)
++
++    def related(node, rel):
++        return [t for _, t, d in g.out_edges(node, data=True) if d["role"] == rel]
++
++    # Query the graph using shared entity and region variables. See README for scope.
++    def incoming(node, role):
++        return [s for s, _, d in g.in_edges(node, data=True) if d["role"] == role]
++
++    # Determine eligibility before matching the query, and annotate conflict edges.
++    # For this query, a rechecked region can establish photographed appearance.
++    # There is deliberately no tie-break by retrieval rank or incoming order.
++    allowed = {i for i, row in records.items() if row["direct"]}
++    conflicts = []
++    for u, v, d in g.edges(data=True):
++        if d["role"] != "conflicts_with":
++            continue
++        candidates_for_photo = [
++            i
++            for i in (u, v)
++            if records[i]["direct"]
++            and records[i]["key"] == "photo_color"
++            and related(i, "observed_in")
++        ]
++        accepted = exactly_one(candidates_for_photo)
++        for i in (u, v):
++            if i != accepted:
++                allowed.discard(i)
++        d["accepted_for_photo"] = accepted
++        conflicts.append(
++            {"pair": [u, v], "key": records[u]["key"], "accepted_for_photo": accepted}
++        )
++    for i in records:
++        g.nodes[i]["eligible_for_query"] = i in allowed
++
++    weights = defaultdict(list)
++    for n in g:
++        if n.startswith("entity/"):
++            for obs in incoming(n, "subject"):
++                if (
++                    related(obs, "property") == ["attribute/mass_kg"]
++                    and records[obs]["direct"]
++                ):
++                    weights[n].append(obs)
++    candidates = [
++        n for n, ids in weights.items() if target in {records[i]["value"] for i in ids}
++    ]
++    bindings = []
++    for n in candidates:
++        ids = weights[n]
++        if (
++            not set(ids).issubset(allowed)
++            or unique_value(records[i]["value"] for i in ids) is None
++        ):
++            gaps.append([n, "同批次称重值存在未决分歧"])
++            bindings.append(
++                {"entity": n, "region": None, "side": None, "color": None, "proof": []}
++            )
++            continue
++        regions = incoming(n, "depicts")
++        r = exactly_one(regions)
++        if not r:
++            gaps.append([n, "不能唯一对应到照片中的机身"])
++        record_ids = incoming(r, "observed_in") if r else []
++        proof = [ids[0]]
++        fields = {}
++        for label, key in [("side", "side"), ("color", "photo_color")]:
++            values = [
++                i
++                for i in record_ids
++                if i in incoming(n, "subject")
++                and records[i]["key"] == key
++                and i in allowed
++            ]
++            fields[label] = unique_value(records[i]["value"] for i in values)
++            if fields[label] is not None:
++                proof.append(values[0])
++        bindings.append(dict(entity=n, region=r, proof=proof, **fields))
++    # An unresolved conflict involving the target blocks conclusions that depend on it.
++    # For this exercise exactly two robots are in frame. Unknown entities block uniqueness.
++    all_numbered = (
++        raw
++        and len(raw[1]["bodies"]) == 2
++        and all(related("region/" + b["region"], "depicts") for b in raw[1]["bodies"])
++    )
++    all_weighed = all_numbered and all(
++        n in weights for n in g if n.startswith("entity/") and incoming(n, "depicts")
++    )
++    if not candidates:
++        gaps.append(["mass_kg", "没有可确认的目标重量记录"])
++    if not all_weighed:
++        gaps.append(["coverage", "图像或称重记录不完整"])
++    if len(bindings) > 1:
++        gaps.append(["entity", "有多个对象达到目标重量，逐项检查答案是否一致"])
++    output = {
++        key: unique_value(row[key] for row in bindings) if all_weighed else None
++        for key in ("side", "color")
++    }
++    gaps = [list(x) for x in dict.fromkeys(map(tuple, gaps))]
++    for item in bindings:
++        region = item["region"]
++        if region is not None:
++            # Preserve the visual identification path as well as the attribute nodes.
++            mention = g[region][item["entity"]]["via"]
++            item["link"] = [mention, region, item["entity"]]
++    # Only this section is for the answering agent. Keep losing candidates for audit.
++    claims = {}
++    for field, attr in (("side", "side"), ("color", "photo_color")):
++        if output[field] is None:
++            continue
++        proofs = []
++        for item in bindings:
++            used = [i for i in item["proof"] if records[i]["key"] in ("mass_kg", attr)]
++            proofs.append(
++                {
++                    "sources": [dict(records[i], id=i) for i in used],
++                    "link": item["link"],
++                    "plate_box": g.nodes[item["link"][0]]["polygon"],
++                }
++            )
++        claims[field] = {"value": output[field], "proofs": proofs}
++    for_agent = {
++        "scope": dict(request["scope"]),
++        "claims": claims,
++        "withhold": [k for k in output if k not in claims],
++        "limits": [why for _, why in gaps],
++    }
++    return {
++        "answer": output,
++        "for_agent": for_agent,
++        "bindings": bindings,
++        "conflicts": conflicts,
++        "missing": gaps,
++        "observations": records,
++        "vision": raw[1] if raw else None,
++        "graph": nx.node_link_data(g, edges="edges"),
++    }
+diff --git a/runs/round_0176/requirements.txt b/runs/round_0176/requirements.txt
+new file mode 100644
+index 0000000..cf4743d
+--- /dev/null
++++ b/runs/round_0176/requirements.txt
+@@ -0,0 +1,7 @@
++# Local synthetic replay, tested with Python 3.12
++jsonschema==4.26.0
++networkx==3.6.1
++numpy==2.3.5
++opencv-python==4.13.0.92
++rapidocr-onnxruntime==1.4.4
++onnxruntime==1.32.0
+diff --git a/runs/round_0176/run_demo.py b/runs/round_0176/run_demo.py
+new file mode 100644
+index 0000000..26055c5
+--- /dev/null
++++ b/runs/round_0176/run_demo.py
+@@ -0,0 +1,133 @@
++"""Run the fixed test examples and save the graph, not a benchmark score."""
++
++import json
++from copy import deepcopy
++
++from replay import HERE, query, read
++
++
++def example(num=1):
++    r = read("example.json")
++    r["items"][1]["parts"][0]["ref"] = f"case-{num}.png"
++    return r
++
++
++def inputs():
++    for i, name in enumerate(["原始铭牌", "交换铭牌", "铭牌空白", "重复编号"], 1):
++        yield name, example(i)
++    for num in (1, 2):
++        r = example(num)
++        r["items"][0]["parts"][1]["body"] = "P1 中 A17 的机身主色为绿色。"
++        yield "保持颜色冲突，" + ("原图" if num == 1 else "交换铭牌"), r
++    for num in (1, 2):
++        r = example(num)
++        r["items"][0]["parts"].pop()
++        yield "移除文字中的颜色，" + ("原图" if num == 1 else "交换铭牌"), r
++    r = example()
++    r["items"][0]["parts"][0]["body"][0]["mass"] = "20000 g"
++    yield "换算重量单位", r
++    r = example()
++    r["items"][0]["parts"][1]["body"] = "P1 中 A17 的出厂涂装为蓝色。"
++    yield "属性改为出厂涂装", r
++    r = example()
++    r["items"][0]["scope"]["event"] = "different-acceptance"
++    yield "称重记录属于其他批次", r
++    r = example()
++    r["items"][0]["parts"][0].update(kind="kv", body={"B08": "12 kg", "A17": "20 kg"})
++    yield "键值对", r
++    r = example()
++    r["items"][0]["parts"][0].update(
++        kind="graph",
++        body=[
++            {"s": "B08", "p": "mass", "o": "12000 g"},
++            {"s": "A17", "p": "实测重量", "o": "20 kg"},
++        ],
++    )
++    yield "已有图谱的边列表", r
++    r = example()
++    r["items"][0]["parts"][0]["body"].append({"id": "A17", "mass": "18 kg"})
++    yield "同一称重项出现两个数值", r
++    r = example()
++    r["items"][1]["parts"][0].update(kind="vector", ref="not-resolved")
++    yield "只有图像向量", r
++
++
++def without_roots(r, roots):
++    v = deepcopy(r)
++    for itm in v["items"]:
++        itm["parts"] = [
++            part for part in itm["parts"] if set(part["roots"]).isdisjoint(roots)
++        ]
++    v["items"] = [it for it in v["items"] if it["parts"]]
++    return v
++
++
++def controls(r):
++    # The color description shares the root P1. Remove it together with the image.
++    return {
++        title: query(without_roots(r, roots))["answer"]
++        for title, roots in [
++            ("remove_image_and_derivatives", {"P1"}),
++            ("remove_scale", {"T1/scale"}),
++        ]
++    }
++
++
++def flat_oracle(result):
++    """Information-preserving serialization control for the two intact 20 kg cases only."""
++    img = result["vision"]
++    if img is None or len(img["bodies"]) != 2:
++        return None
++    rows = [
++        (p["label"], b["side"], b["color"])
++        for p in img["plates"]
++        for b in img["bodies"]
++        if p["owner"] == b["region"]
++    ]
++    ids = [row[0] for row in rows]
++    if len(rows) != 2 or len(set(ids)) != 2:
++        return None
++    mass = [
++        v["entity"]
++        for v in result["observations"].values()
++        if v["key"] == "mass_kg" and v["value"] == 20
++    ]
++    ok = [{"side": s, "color": c} for k, s, c in rows if k in mass]
++    return ok[0] if len(ok) == 1 else None
++
++
++def replay():
++    rows = []
++    for name, request in inputs():
++        res = query(request)
++        summary = dict(
++            name=name,
++            **{k: res[k] for k in ["answer", "bindings", "conflicts", "missing"]},
++        )
++        if len(rows) < 4:
++            summary["vision"] = res["vision"]
++            summary.update(controls(request))
++            summary["without_color"] = query(request, use_color=False)["answer"]
++        if len(rows) < 2:
++            summary["flat_same_bindings"] = flat_oracle(res)
++        if not rows:
++            save("example_graph.json", res)
++        print(name, summary["answer"], len(summary["conflicts"]))
++        rows.append(summary)
++    save("replay.json", rows)
++    template = (HERE / "viewer.html.in").read_text(encoding="utf-8")
++    data = json.dumps(rows[:4], ensure_ascii=False).replace("<", r"\u003c")
++    (HERE / "demo.html").write_text(
++        template.replace("__REPLAY__", data), encoding="utf-8"
++    )
++    return rows
++
++
++def save(name, obj):
++    (HERE / name).write_text(
++        json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
++    )
++
++
++if __name__ == "__main__":
++    replay()
+diff --git a/runs/round_0176/run_summary.json b/runs/round_0176/run_summary.json
+new file mode 100644
+index 0000000..df26c9c
+--- /dev/null
++++ b/runs/round_0176/run_summary.json
+@@ -0,0 +1,73 @@
++{
++  "round": "round_0176",
++  "date": "2026-12-22",
++  "task": "设计多模态知识图谱记忆使用插件，验证区域归属、属性冲突与证据协作",
++  "project_files_added": [
++    "research-sessions/2026-12-22-mmkg-plugin/README.md",
++    "research-sessions/2026-12-22-mmkg-plugin/case-1.png",
++    "research-sessions/2026-12-22-mmkg-plugin/case-2.png",
++    "research-sessions/2026-12-22-mmkg-plugin/case-3.png",
++    "research-sessions/2026-12-22-mmkg-plugin/case-4.png",
++    "research-sessions/2026-12-22-mmkg-plugin/demo.html",
++    "research-sessions/2026-12-22-mmkg-plugin/example.json",
++    "research-sessions/2026-12-22-mmkg-plugin/example_graph.json",
++    "research-sessions/2026-12-22-mmkg-plugin/input.schema.json",
++    "research-sessions/2026-12-22-mmkg-plugin/replay.json",
++    "research-sessions/2026-12-22-mmkg-plugin/replay.py",
++    "research-sessions/2026-12-22-mmkg-plugin/requirements.txt",
++    "research-sessions/2026-12-22-mmkg-plugin/run_demo.py",
++    "research-sessions/2026-12-22-mmkg-plugin/test_replay.py",
++    "research-sessions/2026-12-22-mmkg-plugin/viewer.html.in",
++    "research-sessions/2026-12-22-mmkg-plugin/vision.py"
++  ],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    "??": 177,
++    " D": 29
++  },
++  "outputs": [
++    "README.md",
++    "case-1.png",
++    "case-2.png",
++    "case-3.png",
++    "case-4.png",
++    "demo.html",
++    "example.json",
++    "example_graph.json",
++    "input.schema.json",
++    "replay.json",
++    "replay.py",
++    "requirements.txt",
++    "run_demo.py",
++    "test_replay.py",
++    "viewer.html.in",
++    "vision.py",
++    "多模态记忆使用幻觉缓解_知识图谱技术路线.pptx",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ],
++  "presentation_sha256": "6c0f1c11f165e54cc927dcf955d9a74a7bf87e8dbe38b5d5a8cc40ea2a5e27e1",
++  "method": "Read-only local multimodal graph for fixed retrieved records, provenance, attribute-level conflict and joint evidence verification",
++  "scope": "Illustrative controlled two-robot scene. No memory-store or retrieval changes. No model benchmark or hallucination reduction claim.",
++  "checks": {
++    "pptx_slides": 3,
++    "verified_in": [
++      "PowerPoint",
++      "WPS"
++    ],
++    "shapes": 281,
++    "connectors": 55,
++    "photo_instances": 3,
++    "synthetic_images": 4,
++    "replay_inputs": 15,
++    "unit_tests_passed": 22,
++    "browser_layout_and_state_checks": 32
++  },
++  "observations": [
++    "The identified 20 kg robot changes from left/red to right/blue when the plate association is reversed.",
++    "Missing and duplicated plates block localization. Disabling color reading preserves position.",
++    "A table using the same correct bindings gives the same two answers. These cases do not establish the superiority of graph reasoning."
++  ]
++}
+diff --git a/runs/round_0176/test_replay.py b/runs/round_0176/test_replay.py
+new file mode 100644
+index 0000000..0fa3578
+--- /dev/null
++++ b/runs/round_0176/test_replay.py
+@@ -0,0 +1,187 @@
++import unittest
++from copy import deepcopy
++from itertools import permutations
++
++from jsonschema import ValidationError
++
++from replay import kg, query, unique_value, validator
++from run_demo import controls, example, flat_oracle, inputs
++
++LEFT = {"side": "左侧", "color": "红色"}
++RIGHT = {"side": "右侧", "color": "蓝色"}
++UNDETERMINED = {"side": None, "color": None}
++
++
++class GraphTests(unittest.TestCase):
++    def test_owner_swap(self):
++        a, b = [query(example(i)) for i in (1, 2)]
++        self.assertEqual([a["answer"], b["answer"]], [LEFT, RIGHT])
++        self.assertEqual(a["vision"]["bodies"], b["vision"]["bodies"])
++        self.assertEqual(
++            sorted(p["label"] for p in a["vision"]["plates"]),
++            sorted(p["label"] for p in b["vision"]["plates"]),
++        )
++        self.assertNotEqual(a["bindings"][0]["region"], b["bindings"][0]["region"])
++
++    def test_color_ablation_keeps_identification(self):
++        for i, side in [(1, "左侧"), (2, "右侧")]:
++            out = query(example(i), use_color=False)
++            self.assertEqual(out["answer"], {"side": side, "color": None})
++            self.assertEqual(out["conflicts"], [])
++            self.assertTrue(out["missing"])
++            self.assertEqual(
++                out["vision"]["plates"], query(example(i))["vision"]["plates"]
++            )
++
++    def test_handoff_keeps_evidence_separate(self):
++        import json
++
++        full = query(example())["for_agent"]
++        self.assertEqual(set(full["claims"]), {"side", "color"})
++        self.assertNotIn("蓝色", json.dumps(full, ensure_ascii=False))
++        self.assertEqual(full["claims"]["side"]["proofs"][0]["link"][1], "region/R1")
++        partial = query(example(), use_color=False)["for_agent"]
++        self.assertEqual(partial["withhold"], ["color"])
++        self.assertEqual(set(partial["claims"]), {"side"})
++        self.assertFalse(query(example(4))["for_agent"]["claims"])
++
++    def test_blank_plate(self):
++        res = query(example(3))
++        self.assertEqual(res["answer"], UNDETERMINED)
++        self.assertEqual(res["vision"]["plates"], [])
++        self.assertEqual(len(res["bindings"][0]["proof"]), 1)
++
++    def test_duplicate_identifier(self):
++        res = query(example(4))
++        self.assertEqual(res["answer"], UNDETERMINED)
++        self.assertEqual([p["label"] for p in res["vision"]["plates"]], ["A17", "A17"])
++        self.assertNotIn("depicts", [e["role"] for e in res["graph"]["edges"]])
++
++    def test_local_conflict_has_provenance(self):
++        out = query(example())
++        self.assertEqual(len(out["conflicts"]), 1)
++        c = out["conflicts"][0]
++        self.assertEqual(c["key"], "photo_color")
++        self.assertEqual(out["observations"][c["accepted_for_photo"]]["value"], "红色")
++        self.assertEqual(
++            {out["observations"][i]["key"] for i in out["bindings"][0]["proof"]},
++            {"mass_kg", "side", "photo_color"},
++        )
++        self.assertEqual(len({out["observations"][i]["origin"] for i in c["pair"]}), 2)
++        self.assertTrue(all(r["selector"] for r in out["observations"].values()))
++
++    def test_disagreement_status_does_not_leak_location(self):
++        pairs = list(inputs())[4:8]
++        out = [query(r) for _, r in pairs]
++        self.assertEqual([y["answer"] for y in out], [LEFT, RIGHT, LEFT, RIGHT])
++        self.assertEqual([len(y["conflicts"]) for y in out], [1, 1, 0, 0])
++
++    def test_equivalent_structured_formats(self):
++        cases = list(inputs())
++        for j in (0, 8, 11, 12):
++            self.assertEqual(query(cases[j][1])["answer"], LEFT)
++        self.assertEqual(kg("20000 g"), kg("20 千克"))
++        with self.assertRaises(ValueError):
++            kg("20 kg/m")
++
++    def test_batch_mismatch(self):
++        r = example()
++        r["items"][1]["scope"]["event"] = "previous"
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++        r["items"][1]["scope"]["event"] = None
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++
++    def test_namespace_mismatch(self):
++        r = example()
++        r["items"][0]["scope"]["namespace"] = "other"
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++
++    def test_no_photo_no_visual_confirmation(self):
++        r = example()
++        r["items"].pop()
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++
++    def test_different_attributes_are_not_a_conflict(self):
++        r = example()
++        part = r["items"][0]["parts"][1]
++        part["body"] = part["body"].replace("机身主色", "出厂涂装")
++        self.assertEqual(query(r)["conflicts"], [])
++
++    def test_other_photo(self):
++        r = example()
++        r["items"][0]["parts"][1]["scope"]["asset"] = "P2"
++        self.assertEqual(query(r)["conflicts"], [])
++
++    def test_repeated_caption_not_a_vote(self):
++        r = example()
++        for n in range(4):
++            r["items"][0]["parts"].append(
++                dict(r["items"][0]["parts"][1], id="cap" + str(n), kind="caption")
++            )
++        out = query(r)
++        self.assertEqual(out["answer"], LEFT)
++        self.assertEqual(
++            [n["id"] for n in out["graph"]["nodes"] if n["id"] == "root/P1"],
++            ["root/P1"],
++        )
++
++    def test_mass_conflict(self):
++        out = query(list(inputs())[13][1])
++        self.assertEqual(out["answer"], UNDETERMINED)
++        self.assertIn("mass_kg", [c["key"] for c in out["conflicts"]])
++
++    def test_source_removal(self):
++        self.assertTrue(all(y == UNDETERMINED for y in controls(example()).values()))
++
++    def test_information_preserving_flat_control(self):
++        for i in [1, 2]:
++            out = query(example(i))
++            self.assertEqual(flat_oracle(out), out["answer"])
++
++    def test_incomplete_and_unavailable_records(self):
++        r = example()
++        r["items"][0]["parts"][0]["body"].pop()
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++        self.assertEqual(query(list(inputs())[-1][1])["answer"], UNDETERMINED)
++        r = example()
++        r["items"][1]["parts"][0]["ref"] = "../not-an-authorized-image.png"
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++
++    def test_question_controls_target(self):
++        r = example()
++        r["question"] = r["question"].replace("20 kg", "12 kg")
++        self.assertEqual(query(r)["answer"], RIGHT)
++        r["question"] = "不支持的开放问题"
++        with self.assertRaises(ValueError):
++            query(r)
++
++    def test_input_order_and_immutability(self):
++        for order in permutations([0, 1]):
++            r = example()
++            r["items"] = [r["items"][j] for j in order]
++            saved = deepcopy(r)
++            self.assertEqual(query(r)["answer"], LEFT)
++            self.assertEqual(saved, r)
++
++    def test_multiple_bindings(self):
++        self.assertEqual(unique_value(["红色", "红色"]), "红色")
++        self.assertIsNone(unique_value(["红色", None]))
++        self.assertIsNone(unique_value([]))
++        r = example()
++        r["items"][0]["parts"][0]["body"][1]["mass"] = "20 kg"
++        self.assertEqual(query(r)["answer"], UNDETERMINED)
++
++    def test_schema_and_duplicates(self):
++        validator.check_schema(validator.schema)
++        r = example()
++        r["items"].append(deepcopy(r["items"][0]))
++        with self.assertRaises(ValueError):
++            query(r)
++        r = example()
++        del r["items"][0]["parts"][0]["roots"]
++        with self.assertRaises(ValidationError):
++            query(r)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/runs/round_0176/viewer.html.in b/runs/round_0176/viewer.html.in
+new file mode 100644
+index 0000000..894805b
+--- /dev/null
++++ b/runs/round_0176/viewer.html.in
+@@ -0,0 +1,70 @@
++<!doctype html>
++<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>图文证据如何指向同一台机器人</title>
++<style>
++*{box-sizing:border-box}body{margin:0;background:#f5f8fb;color:#132f44;font:16px/1.6 "Microsoft Yahei","PingFang SC",sans-serif}
++main{width:min(1120px,94%);margin:3vh auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,36px);letter-spacing:-.8px;margin:5px 0 12px}
++h2{font-size:19px}header{padding:8px 0 18px;border-bottom:3px solid #245674}header p,small{font-size:14px;color:#435d6d}
++header p{letter-spacing:1px;font-weight:bold;color:#007267}section{margin:18px 0}
++.tools,.opts,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.tools{justify-content:space-between;gap:15px;margin:19px 0}.label{color:#405d6e;font-size:14px;margin-right:5px;font-weight:600}
++button,select{font:inherit;padding:6px 14px;border-radius:5px;background:white;border:1px solid #b6c7d4;color:#143651;cursor:pointer}
++button[aria-pressed=true]{background:#185c91;color:#fff;border-color:#185c91}button:hover{border-color:#006d70}button:focus-visible,select:focus-visible{outline:3px solid #f69935}
++.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:24px;align-items:start}
++.figure{position:relative;background:#e8edf0;isolation:isolate;aspect-ratio:1165/485;overflow:hidden;border-radius:4px}
++img{width:100%;display:block}.outline{position:absolute;border:2px dashed #fff;outline:1px solid #17334c;border-radius:2px;box-shadow:0 0 0 1px #17334c inset}
++.outline.active{border:3px solid #ffe146;outline:1px solid #12283a}.off{display:grid;place-items:center;height:100%;font-size:18px;color:#425a69}
++.sheet{padding:16px 22px;background:white;border:1px solid #dce4e9;border-radius:5px;min-height:235px}
++.line{justify-content:space-between;border-bottom:1px solid #dce4e9;padding:10px 0}.yes{font-weight:700;color:#006d70}.note{padding:12px 0 1px}
++#ocr{font-size:14px;margin-top:8px;color:#476074}.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
++.evidence>div{padding:11px 4px 4px 0;border-top:2px solid #99baca}.evidence>div:first-child{border-top-color:#288762}
++h3{font-size:16px;color:#165c91;margin-bottom:6px}.evidence p{font-size:15px}
++.answer{background:#e3f3ee;border-left:5px solid #21795c;padding:16px 20px;margin-top:22px}.answer strong{font-size:22px;color:#125846}
++.answer[data-partial=true]{background:#faf1d9;border-color:#ac7522}.answer[data-partial=true] strong{color:#815812}
++#foot{font-size:14px;color:#425e71;margin:18px 0 2vh}a{color:#165c91}
++@media(max-width:820px){h1,.answer strong{text-wrap:balance}.columns,.evidence{grid-template-columns:1fr;gap:15px}.sheet{min-height:0}main{margin-top:10px}.tools{gap:12px}button,select{padding:5px 9px;font-size:14px}.label{width:100%}}
++</style></head>
++<body><main>
++<header><p>多模态记忆使用实验　/　合成图文样例</p>
++<h1>重 20 kg 的机器人在哪一侧，机身呈什么颜色？</h1>
++<small>称重记录保持不变。切换照片，观察铭牌与机身的对应关系。黄色框标出能唯一定位的目标。</small></header>
++<div class="tools"><div class="opts" role="group" aria-label="照片版本"><span class="label">照片版本</span>
++<button type="button" aria-pressed="true">原始铭牌</button><button type="button" aria-pressed="false">交换铭牌</button><button type="button" aria-pressed="false">铭牌空白</button><button type="button" aria-pressed="false">重复编号</button></div>
++<label><span class="label">可用来源</span><select id="mode"><option value="both">照片与称重记录</option><option value="without_color">停用机身颜色读取</option><option value="remove_scale">移除称重记录</option><option value="remove_image_and_derivatives">移除原图和派生描述</option></select></label></div>
++<div class="columns"><div><div class="figure" id="frame"></div><p id="ocr"></p></div>
++<div class="sheet"><h2>验收单 T1</h2><div id="mass"></div><p class="note" id="caption"></p></div></div>
++<section class="evidence" aria-label="核验过程">
++<div><h3>实体对齐</h3><p id="who"></p></div><div><h3>颜色冲突</h3><p id="conflict"></p></div><div><h3>证据协作</h3><p id="joint"></p></div></section>
++<div class="answer" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
++<p id="foot">页面回放本地计算结果。RapidOCR 读取编号，程序按机身轮廓判断归属。合成图仅用于检验示例规则。<a href="example_graph.json">查看原图的节点和边</a>　<a href="replay.json">查看全部结果</a></p>
++</main><script>
++'use strict';
++const runs=__REPLAY__;
++const $=id=>document.getElementById(id);
++const buttons=[...document.querySelectorAll('button')];
++let selected=0;
++function refresh(){
++ const row=runs[selected],v=row.vision,mode=$('mode').value,pic=mode!=='remove_image_and_derivatives',scale=mode!=='remove_scale';
++ const ans=mode==='both'?row.answer:row[mode],located=Boolean(ans.side);
++ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
++ const f=$('frame');f.replaceChildren();
++ if(pic){
++   const image=document.createElement('img');image.src='case-'+(selected+1)+'.png';image.alt=row.name+'的两台验收机器人';f.append(image);
++   for(const body of v.bodies){
++     const [x,y,w,h]=body.xywh,rect=document.createElement('span');
++     rect.className='outline'+(located&&ans.side===body.side?' active':'');
++     Object.assign(rect.style,{left:100*x/v.width+'%',top:100*y/v.height+'%',width:100*w/v.width+'%',height:100*h/v.height+'%'});
++     f.append(rect);
++   }
++   $('ocr').textContent='原图识别结果　'+(v.plates.map(p=>p.label+' 位于'+(v.bodies.find(b=>b.region===p.owner)?.side??'未确定区域')).join('，')||'没有可读的铭牌编号');
++ }else{f.innerHTML='<div class="off">本轮未提供原图</div>';$('ocr').textContent='源自照片的描述和识别结果也已移除。'}
++ $('mass').innerHTML=scale?'<div class="line yes"><b>A17</b><span>20 kg</span><span>符合条件</span></div><div class="line"><b>B08</b><span>12 kg</span><span>不符合</span></div>':'<div class="line">未提供称重记录</div>';
++ $('caption').textContent=pic?'对 P1 的文字描述为“A17 的机身主色为蓝色”。这句话与照片同源。':'与原图同源的颜色描述本轮不可用。';
++ $('who').textContent=!pic?'没有铭牌与原图区域的对应关系。':selected===2?'机身可见，铭牌没有编号。':selected===3?'两台机身都标为 A17，无法唯一对应。':'A17 的文字框只落在'+v.bodies.find(b=>b.region===v.plates.find(p=>p.label==='A17').owner).side+'机身范围内。';
++ $('conflict').textContent=mode==='without_color'?'停用颜色读取后，无法用原图核验颜色描述。':!pic?'没有可比的图文颜色记录。':selected>=2?'身份尚未确定，暂不将颜色差异判为冲突。':row.conflicts.length?'文字称蓝色，A17 所在区域呈红色。问照片外观时采用可核验的机身颜色。':'图文对 A17 机身主色的描述均为蓝色。';
++ $('joint').textContent=mode==='without_color'&&located?'仍可用称重行和铭牌归属确定位置。':!scale?'照片没有提供实测重量。':!pic?'称重记录只能确定编号。':located?'称重记录确定 A17，再沿铭牌找到同一台机器人的位置和主色。':'称重记录仍有效，缺少能唯一定位机身的依据。';
++ $('answer').textContent=located&&!ans.color?'重 20 kg 的机器人在'+ans.side+'，机身颜色待确认。':located?'重 20 kg 的机器人在'+ans.side+'，机身呈'+ans.color+'。':'无法确认重 20 kg 的机器人在画面中的位置和颜色。';
++ $('answer').parentNode.dataset.partial=String(!located||!ans.color);
++ $('why').textContent=located&&!ans.color?'位置与颜色依赖不同的证据，缺少颜色读数仍可回答位置。':located?'已保留验收单里的重量。若把正确的铭牌归属写入表格，表格也能得到这个答案。':!scale?'只凭外观无法判断哪一台重 20 kg。':'验收单可以确认 A17 重 20 kg。';
++}
++buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;refresh()}));$('mode').addEventListener('change',refresh);refresh();
++</script></body></html>
+diff --git a/runs/round_0176/vision.py b/runs/round_0176/vision.py
+new file mode 100644
+index 0000000..216e2b4
+--- /dev/null
++++ b/runs/round_0176/vision.py
+@@ -0,0 +1,108 @@
++"""Synthetic scenes only. Local OCR and closed contours, no answer key or training."""
++
++import re
++from functools import lru_cache
++from pathlib import Path
++
++import cv2
++import numpy as np
++from rapidocr_onnxruntime import RapidOCR
++
++ROOT = Path(__file__).resolve().parent
++
++
++@lru_cache(maxsize=1)
++def reader():
++    return RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
++
++
++def label_color(hues):
++    # Saturated red/blue paint on neutral background in the supplied scenes.
++    if len(hues) < 150:
++        return None
++    red = float(np.mean((hues <= 10) | (hues >= 170)))
++    blue = float(np.mean((hues >= 95) & (hues <= 135)))
++    return "红色" if red > 0.80 else "蓝色" if blue > 0.80 else None
++
++
++def inspect_image(name, *, use_color=True):
++    """Read only the four pre-authorized local assets. Return source coordinates."""
++    if name not in {f"case-{i}.png" for i in range(1, 5)}:
++        raise ValueError("Unregistered media handle")
++    path = (ROOT / name).resolve()
++    if path.parent != ROOT:
++        raise ValueError("Unexpected media path")
++    return analyze(path.read_bytes(), use_color)
++
++
++@lru_cache(maxsize=8)
++def analyze(payload, use_color):
++    # The image bytes, without a case ID, go to the pixel and OCR operations.
++    frame = cv2.imdecode(np.frombuffer(payload, dtype="uint8"), cv2.IMREAD_COLOR)
++    if frame is None:
++        raise ValueError("Unreadable image")
++    height, width = frame.shape[:2]
++    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
++    # Object geometry uses luminance against this neutral backdrop, never a color label.
++    silhouettes = cv2.inRange(gray, 0, 135)
++    contours, _ = cv2.findContours(
++        silhouettes, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
++    )
++    if use_color:
++        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
++        sat = cv2.inRange(hsv, (0, 115, 75), (179, 255, 255))
++    bodies, masks = [], []
++    for contour in sorted(contours, key=lambda c: cv2.boundingRect(c)[0]):
++        if cv2.contourArea(contour) < 0.05 * height * width:
++            continue
++        x, y, w, h = cv2.boundingRect(contour)
++        envelope = np.zeros_like(silhouettes)
++        cv2.drawContours(envelope, [contour], -1, 255, cv2.FILLED)
++        # The filled outline contains a plate. Only colored paint contributes hue.
++        hues = hsv[:, :, 0][(sat != 0) & (envelope != 0)] if use_color else []
++        center = (x + w / 2) / width
++        side = "左侧" if center < 0.45 else "右侧" if center > 0.55 else None
++        bodies.append(
++            {
++                "xywh": [x, y, w, h],
++                "side": side,
++                "color": label_color(hues),
++                "pixels": len(hues),
++                "region": f"R{len(bodies) + 1}",
++            }
++        )
++        masks.append(envelope)
++    results, _ = reader()(frame, use_cls=False)
++    plates = []
++    for corners, label, score in results or []:
++        tag = label.strip().upper()
++        if not re.fullmatch(r"[A-Z][0-9]{2}", tag):
++            continue
++        quad = np.round(corners).astype("int32")
++        poly = np.zeros_like(silhouettes)
++        cv2.fillPoly(poly, [quad], 255)
++        area = cv2.countNonZero(poly)
++        if not area:
++            continue
++        coverage = [
++            round(cv2.countNonZero(cv2.bitwise_and(poly, mask)) / area, 6)
++            for mask in masks
++        ]
++        # Most of the OCR box must be on a single body, without a competing owner.
++        owners = [i for i, ratio in enumerate(coverage) if ratio >= 0.90]
++        owner = None
++        if len(owners) == 1 and score >= 0.9:
++            win = owners[0]
++            runner = max([v for j, v in enumerate(coverage) if j != win] or [0])
++            if coverage[win] - runner >= 0.25:
++                owner = bodies[win]["region"]
++        plates.append(
++            {
++                "label": tag,
++                "confidence": round(float(score), 5),
++                "polygon": quad.tolist(),
++                "coverage": coverage,
++                "owner": owner,
++            }
++        )
++    return {"width": width, "height": height, "bodies": bodies, "plates": plates}
+diff --git a/runs/round_0176/多模态记忆使用幻觉缓解_知识图谱技术路线.pptx b/runs/round_0176/多模态记忆使用幻觉缓解_知识图谱技术路线.pptx
+new file mode 100644
+index 0000000..188bc3c
+Binary files /dev/null and b/runs/round_0176/多模态记忆使用幻觉缓解_知识图谱技术路线.pptx differ

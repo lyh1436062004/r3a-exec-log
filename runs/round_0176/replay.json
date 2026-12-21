@@ -1,0 +1,842 @@
+[
+  {
+    "name": "原始铭牌",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs1",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs4"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs4"
+      }
+    ],
+    "missing": [],
+    "vision": {
+      "width": 1165,
+      "height": 485,
+      "bodies": [
+        {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ],
+          "side": "左侧",
+          "color": "红色",
+          "pixels": 55855,
+          "region": "R1"
+        },
+        {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ],
+          "side": "右侧",
+          "color": "蓝色",
+          "pixels": 55965,
+          "region": "R2"
+        }
+      ],
+      "plates": [
+        {
+          "label": "A17",
+          "confidence": 0.99662,
+          "polygon": [
+            [
+              211,
+              209
+            ],
+            [
+              388,
+              206
+            ],
+            [
+              389,
+              286
+            ],
+            [
+              212,
+              289
+            ]
+          ],
+          "coverage": [
+            1.0,
+            0.0
+          ],
+          "owner": "R1"
+        },
+        {
+          "label": "B08",
+          "confidence": 0.9984,
+          "polygon": [
+            [
+              782,
+              207
+            ],
+            [
+              950,
+              208
+            ],
+            [
+              949,
+              290
+            ],
+            [
+              781,
+              288
+            ]
+          ],
+          "coverage": [
+            0.0,
+            1.0
+          ],
+          "owner": "R2"
+        }
+      ]
+    },
+    "remove_image_and_derivatives": {
+      "side": null,
+      "color": null
+    },
+    "remove_scale": {
+      "side": null,
+      "color": null
+    },
+    "without_color": {
+      "side": "左侧",
+      "color": null
+    },
+    "flat_same_bindings": {
+      "side": "左侧",
+      "color": "红色"
+    }
+  },
+  {
+    "name": "交换铭牌",
+    "answer": {
+      "side": "右侧",
+      "color": "蓝色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R2",
+        "proof": [
+          "obs1",
+          "obs7",
+          "obs6"
+        ],
+        "side": "右侧",
+        "color": "蓝色",
+        "link": [
+          "plate/1",
+          "region/R2",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "missing": [],
+    "vision": {
+      "width": 1165,
+      "height": 485,
+      "bodies": [
+        {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ],
+          "side": "左侧",
+          "color": "红色",
+          "pixels": 55855,
+          "region": "R1"
+        },
+        {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ],
+          "side": "右侧",
+          "color": "蓝色",
+          "pixels": 55965,
+          "region": "R2"
+        }
+      ],
+      "plates": [
+        {
+          "label": "B08",
+          "confidence": 0.99864,
+          "polygon": [
+            [
+              219,
+              209
+            ],
+            [
+              388,
+              209
+            ],
+            [
+              388,
+              287
+            ],
+            [
+              219,
+              287
+            ]
+          ],
+          "coverage": [
+            1.0,
+            0.0
+          ],
+          "owner": "R1"
+        },
+        {
+          "label": "A17",
+          "confidence": 0.99664,
+          "polygon": [
+            [
+              773,
+              209
+            ],
+            [
+              951,
+              206
+            ],
+            [
+              952,
+              286
+            ],
+            [
+              775,
+              289
+            ]
+          ],
+          "coverage": [
+            0.0,
+            1.0
+          ],
+          "owner": "R2"
+        }
+      ]
+    },
+    "remove_image_and_derivatives": {
+      "side": null,
+      "color": null
+    },
+    "remove_scale": {
+      "side": null,
+      "color": null
+    },
+    "without_color": {
+      "side": "右侧",
+      "color": null
+    },
+    "flat_same_bindings": {
+      "side": "右侧",
+      "color": "蓝色"
+    }
+  },
+  {
+    "name": "铭牌空白",
+    "answer": {
+      "side": null,
+      "color": null
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": null,
+        "proof": [
+          "obs1"
+        ],
+        "side": null,
+        "color": null
+      }
+    ],
+    "conflicts": [],
+    "missing": [
+      [
+        "[\"album\",\"P1\",\"photo\"]",
+        "没有可读的铭牌编号"
+      ],
+      [
+        "entity/A17",
+        "不能唯一对应到照片中的机身"
+      ],
+      [
+        "coverage",
+        "图像或称重记录不完整"
+      ]
+    ],
+    "vision": {
+      "width": 1165,
+      "height": 485,
+      "bodies": [
+        {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ],
+          "side": "左侧",
+          "color": "红色",
+          "pixels": 55855,
+          "region": "R1"
+        },
+        {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ],
+          "side": "右侧",
+          "color": "蓝色",
+          "pixels": 55965,
+          "region": "R2"
+        }
+      ],
+      "plates": []
+    },
+    "remove_image_and_derivatives": {
+      "side": null,
+      "color": null
+    },
+    "remove_scale": {
+      "side": null,
+      "color": null
+    },
+    "without_color": {
+      "side": null,
+      "color": null
+    }
+  },
+  {
+    "name": "重复编号",
+    "answer": {
+      "side": null,
+      "color": null
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": null,
+        "proof": [
+          "obs1"
+        ],
+        "side": null,
+        "color": null
+      }
+    ],
+    "conflicts": [],
+    "missing": [
+      [
+        "[\"album\",\"P1\",\"photo\"]",
+        "铭牌归属或编号不唯一"
+      ],
+      [
+        "entity/A17",
+        "不能唯一对应到照片中的机身"
+      ],
+      [
+        "coverage",
+        "图像或称重记录不完整"
+      ]
+    ],
+    "vision": {
+      "width": 1165,
+      "height": 485,
+      "bodies": [
+        {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ],
+          "side": "左侧",
+          "color": "红色",
+          "pixels": 55855,
+          "region": "R1"
+        },
+        {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ],
+          "side": "右侧",
+          "color": "蓝色",
+          "pixels": 55965,
+          "region": "R2"
+        }
+      ],
+      "plates": [
+        {
+          "label": "A17",
+          "confidence": 0.99635,
+          "polygon": [
+            [
+              211,
+              208
+            ],
+            [
+              388,
+              206
+            ],
+            [
+              389,
+              286
+            ],
+            [
+              212,
+              288
+            ]
+          ],
+          "coverage": [
+            1.0,
+            0.0
+          ],
+          "owner": "R1"
+        },
+        {
+          "label": "A17",
+          "confidence": 0.99623,
+          "polygon": [
+            [
+              773,
+              208
+            ],
+            [
+              951,
+              205
+            ],
+            [
+              952,
+              286
+            ],
+            [
+              775,
+              289
+            ]
+          ],
+          "coverage": [
+            0.0,
+            1.0
+          ],
+          "owner": "R2"
+        }
+      ]
+    },
+    "remove_image_and_derivatives": {
+      "side": null,
+      "color": null
+    },
+    "remove_scale": {
+      "side": null,
+      "color": null
+    },
+    "without_color": {
+      "side": null,
+      "color": null
+    }
+  },
+  {
+    "name": "保持颜色冲突，原图",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs1",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs4"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs4"
+      }
+    ],
+    "missing": []
+  },
+  {
+    "name": "保持颜色冲突，交换铭牌",
+    "answer": {
+      "side": "右侧",
+      "color": "蓝色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R2",
+        "proof": [
+          "obs1",
+          "obs7",
+          "obs6"
+        ],
+        "side": "右侧",
+        "color": "蓝色",
+        "link": [
+          "plate/1",
+          "region/R2",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs6"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs6"
+      }
+    ],
+    "missing": []
+  },
+  {
+    "name": "移除文字中的颜色，原图",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs1",
+          "obs4",
+          "obs3"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "missing": []
+  },
+  {
+    "name": "移除文字中的颜色，交换铭牌",
+    "answer": {
+      "side": "右侧",
+      "color": "蓝色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R2",
+        "proof": [
+          "obs1",
+          "obs6",
+          "obs5"
+        ],
+        "side": "右侧",
+        "color": "蓝色",
+        "link": [
+          "plate/1",
+          "region/R2",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "missing": []
+  },
+  {
+    "name": "换算重量单位",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs1",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs4"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs4"
+      }
+    ],
+    "missing": []
+  },
+  {
+    "name": "属性改为出厂涂装",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs1",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "missing": []
+  },
+  {
+    "name": "称重记录属于其他批次",
+    "answer": {
+      "side": null,
+      "color": null
+    },
+    "bindings": [],
+    "conflicts": [
+      {
+        "pair": [
+          "obs1",
+          "obs2"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs2"
+      }
+    ],
+    "missing": [
+      [
+        "[\"worksheet\",\"T1\",\"weights\"]",
+        "批次或编号范围不匹配，或适用事件缺失"
+      ],
+      [
+        "mass_kg",
+        "没有可确认的目标重量记录"
+      ],
+      [
+        "coverage",
+        "图像或称重记录不完整"
+      ]
+    ]
+  },
+  {
+    "name": "键值对",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs2",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs4"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs4"
+      }
+    ],
+    "missing": []
+  },
+  {
+    "name": "已有图谱的边列表",
+    "answer": {
+      "side": "左侧",
+      "color": "红色"
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": "region/R1",
+        "proof": [
+          "obs2",
+          "obs5",
+          "obs4"
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "link": [
+          "plate/0",
+          "region/R1",
+          "entity/A17"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs3",
+          "obs4"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs4"
+      }
+    ],
+    "missing": []
+  },
+  {
+    "name": "同一称重项出现两个数值",
+    "answer": {
+      "side": null,
+      "color": null
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": null,
+        "side": null,
+        "color": null,
+        "proof": []
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "obs1",
+          "obs3"
+        ],
+        "key": "mass_kg",
+        "accepted_for_photo": null
+      },
+      {
+        "pair": [
+          "obs4",
+          "obs5"
+        ],
+        "key": "photo_color",
+        "accepted_for_photo": "obs5"
+      }
+    ],
+    "missing": [
+      [
+        "entity/A17",
+        "同批次称重值存在未决分歧"
+      ]
+    ]
+  },
+  {
+    "name": "只有图像向量",
+    "answer": {
+      "side": null,
+      "color": null
+    },
+    "bindings": [
+      {
+        "entity": "entity/A17",
+        "region": null,
+        "proof": [
+          "obs1"
+        ],
+        "side": null,
+        "color": null
+      }
+    ],
+    "conflicts": [],
+    "missing": [
+      [
+        "[\"album\",\"P1\",\"photo\"]",
+        "缺少原件或本示例未实现该适配器"
+      ],
+      [
+        "entity/A17",
+        "不能唯一对应到照片中的机身"
+      ],
+      [
+        "coverage",
+        "图像或称重记录不完整"
+      ]
+    ]
+  }
+]

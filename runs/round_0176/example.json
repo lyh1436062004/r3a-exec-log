@@ -1,0 +1,21 @@
+{
+  "version":"0.1",
+  "question":"验收照中，重 20 kg 的机器人在哪一侧，机身呈什么颜色？",
+  "scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},
+  "items":[
+    {
+      "source":"worksheet","id":"T1",
+      "scope":{"namespace":"lab","event":"acceptance-01"},
+      "parts":[
+        {"id":"weights","kind":"table","roots":["T1/scale"],"body":[
+          {"id":"A17","mass":"20 kg"},{"id":"B08","mass":"12 kg"}]},
+        {"id":"description","kind":"text","roots":["P1"],"scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},"body":"P1 中 A17 的机身主色为蓝色。"}
+      ]
+    },
+    {
+      "source":"album","id":"P1",
+      "scope":{"namespace":"lab","event":"acceptance-01","asset":"P1"},
+      "parts":[{"id":"photo","kind":"image","roots":["P1"],"ref":"case-1.png"}]
+    }
+  ]
+}

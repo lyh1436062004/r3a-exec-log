@@ -1,0 +1,73 @@
+{
+  "round": "round_0176",
+  "date": "2026-12-22",
+  "task": "设计多模态知识图谱记忆使用插件，验证区域归属、属性冲突与证据协作",
+  "project_files_added": [
+    "research-sessions/2026-12-22-mmkg-plugin/README.md",
+    "research-sessions/2026-12-22-mmkg-plugin/case-1.png",
+    "research-sessions/2026-12-22-mmkg-plugin/case-2.png",
+    "research-sessions/2026-12-22-mmkg-plugin/case-3.png",
+    "research-sessions/2026-12-22-mmkg-plugin/case-4.png",
+    "research-sessions/2026-12-22-mmkg-plugin/demo.html",
+    "research-sessions/2026-12-22-mmkg-plugin/example.json",
+    "research-sessions/2026-12-22-mmkg-plugin/example_graph.json",
+    "research-sessions/2026-12-22-mmkg-plugin/input.schema.json",
+    "research-sessions/2026-12-22-mmkg-plugin/replay.json",
+    "research-sessions/2026-12-22-mmkg-plugin/replay.py",
+    "research-sessions/2026-12-22-mmkg-plugin/requirements.txt",
+    "research-sessions/2026-12-22-mmkg-plugin/run_demo.py",
+    "research-sessions/2026-12-22-mmkg-plugin/test_replay.py",
+    "research-sessions/2026-12-22-mmkg-plugin/viewer.html.in",
+    "research-sessions/2026-12-22-mmkg-plugin/vision.py"
+  ],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " M": 9,
+    "??": 177,
+    " D": 29
+  },
+  "outputs": [
+    "README.md",
+    "case-1.png",
+    "case-2.png",
+    "case-3.png",
+    "case-4.png",
+    "demo.html",
+    "example.json",
+    "example_graph.json",
+    "input.schema.json",
+    "replay.json",
+    "replay.py",
+    "requirements.txt",
+    "run_demo.py",
+    "test_replay.py",
+    "viewer.html.in",
+    "vision.py",
+    "多模态记忆使用幻觉缓解_知识图谱技术路线.pptx",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "presentation_sha256": "6c0f1c11f165e54cc927dcf955d9a74a7bf87e8dbe38b5d5a8cc40ea2a5e27e1",
+  "method": "Read-only local multimodal graph for fixed retrieved records, provenance, attribute-level conflict and joint evidence verification",
+  "scope": "Illustrative controlled two-robot scene. No memory-store or retrieval changes. No model benchmark or hallucination reduction claim.",
+  "checks": {
+    "pptx_slides": 3,
+    "verified_in": [
+      "PowerPoint",
+      "WPS"
+    ],
+    "shapes": 281,
+    "connectors": 55,
+    "photo_instances": 3,
+    "synthetic_images": 4,
+    "replay_inputs": 15,
+    "unit_tests_passed": 22,
+    "browser_layout_and_state_checks": 32
+  },
+  "observations": [
+    "The identified 20 kg robot changes from left/red to right/blue when the plate association is reversed.",
+    "Missing and duplicated plates block localization. Disabling color reading preserves position.",
+    "A table using the same correct bindings gives the same two answers. These cases do not establish the superiority of graph reasoning."
+  ]
+}

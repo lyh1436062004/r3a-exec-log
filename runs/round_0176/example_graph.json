@@ -1,0 +1,897 @@
+{
+  "answer": {
+    "side": "左侧",
+    "color": "红色"
+  },
+  "for_agent": {
+    "scope": {
+      "namespace": "lab",
+      "event": "acceptance-01",
+      "asset": "P1"
+    },
+    "claims": {
+      "side": {
+        "value": "左侧",
+        "proofs": [
+          {
+            "sources": [
+              {
+                "origin": "[\"worksheet\",\"T1\",\"weights\"]",
+                "entity": "A17",
+                "key": "mass_kg",
+                "value": 20.0,
+                "selector": {
+                  "path": "/0/mass"
+                },
+                "direct": true,
+                "raw": "20 kg",
+                "id": "obs1"
+              },
+              {
+                "origin": "[\"album\",\"P1\",\"photo\"]",
+                "entity": "A17",
+                "key": "side",
+                "value": "左侧",
+                "selector": {
+                  "xywh": [
+                    45,
+                    74,
+                    510,
+                    360
+                  ]
+                },
+                "direct": true,
+                "id": "obs5"
+              }
+            ],
+            "link": [
+              "plate/0",
+              "region/R1",
+              "entity/A17"
+            ],
+            "plate_box": [
+              [
+                211,
+                209
+              ],
+              [
+                388,
+                206
+              ],
+              [
+                389,
+                286
+              ],
+              [
+                212,
+                289
+              ]
+            ]
+          }
+        ]
+      },
+      "color": {
+        "value": "红色",
+        "proofs": [
+          {
+            "sources": [
+              {
+                "origin": "[\"worksheet\",\"T1\",\"weights\"]",
+                "entity": "A17",
+                "key": "mass_kg",
+                "value": 20.0,
+                "selector": {
+                  "path": "/0/mass"
+                },
+                "direct": true,
+                "raw": "20 kg",
+                "id": "obs1"
+              },
+              {
+                "origin": "[\"album\",\"P1\",\"photo\"]",
+                "entity": "A17",
+                "key": "photo_color",
+                "value": "红色",
+                "selector": {
+                  "xywh": [
+                    45,
+                    74,
+                    510,
+                    360
+                  ]
+                },
+                "direct": true,
+                "id": "obs4"
+              }
+            ],
+            "link": [
+              "plate/0",
+              "region/R1",
+              "entity/A17"
+            ],
+            "plate_box": [
+              [
+                211,
+                209
+              ],
+              [
+                388,
+                206
+              ],
+              [
+                389,
+                286
+              ],
+              [
+                212,
+                289
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "withhold": [],
+    "limits": []
+  },
+  "bindings": [
+    {
+      "entity": "entity/A17",
+      "region": "region/R1",
+      "proof": [
+        "obs1",
+        "obs5",
+        "obs4"
+      ],
+      "side": "左侧",
+      "color": "红色",
+      "link": [
+        "plate/0",
+        "region/R1",
+        "entity/A17"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "pair": [
+        "obs3",
+        "obs4"
+      ],
+      "key": "photo_color",
+      "accepted_for_photo": "obs4"
+    }
+  ],
+  "missing": [],
+  "observations": {
+    "obs1": {
+      "origin": "[\"worksheet\",\"T1\",\"weights\"]",
+      "entity": "A17",
+      "key": "mass_kg",
+      "value": 20.0,
+      "selector": {
+        "path": "/0/mass"
+      },
+      "direct": true,
+      "raw": "20 kg"
+    },
+    "obs2": {
+      "origin": "[\"worksheet\",\"T1\",\"weights\"]",
+      "entity": "B08",
+      "key": "mass_kg",
+      "value": 12.0,
+      "selector": {
+        "path": "/1/mass"
+      },
+      "direct": true,
+      "raw": "12 kg"
+    },
+    "obs3": {
+      "origin": "[\"worksheet\",\"T1\",\"description\"]",
+      "entity": "A17",
+      "key": "photo_color",
+      "value": "蓝色",
+      "selector": {
+        "span": [
+          15,
+          17
+        ]
+      },
+      "direct": false
+    },
+    "obs4": {
+      "origin": "[\"album\",\"P1\",\"photo\"]",
+      "entity": "A17",
+      "key": "photo_color",
+      "value": "红色",
+      "selector": {
+        "xywh": [
+          45,
+          74,
+          510,
+          360
+        ]
+      },
+      "direct": true
+    },
+    "obs5": {
+      "origin": "[\"album\",\"P1\",\"photo\"]",
+      "entity": "A17",
+      "key": "side",
+      "value": "左侧",
+      "selector": {
+        "xywh": [
+          45,
+          74,
+          510,
+          360
+        ]
+      },
+      "direct": true
+    },
+    "obs6": {
+      "origin": "[\"album\",\"P1\",\"photo\"]",
+      "entity": "B08",
+      "key": "photo_color",
+      "value": "蓝色",
+      "selector": {
+        "xywh": [
+          608,
+          73,
+          513,
+          361
+        ]
+      },
+      "direct": true
+    },
+    "obs7": {
+      "origin": "[\"album\",\"P1\",\"photo\"]",
+      "entity": "B08",
+      "key": "side",
+      "value": "右侧",
+      "selector": {
+        "xywh": [
+          608,
+          73,
+          513,
+          361
+        ]
+      },
+      "direct": true
+    }
+  },
+  "vision": {
+    "width": 1165,
+    "height": 485,
+    "bodies": [
+      {
+        "xywh": [
+          45,
+          74,
+          510,
+          360
+        ],
+        "side": "左侧",
+        "color": "红色",
+        "pixels": 55855,
+        "region": "R1"
+      },
+      {
+        "xywh": [
+          608,
+          73,
+          513,
+          361
+        ],
+        "side": "右侧",
+        "color": "蓝色",
+        "pixels": 55965,
+        "region": "R2"
+      }
+    ],
+    "plates": [
+      {
+        "label": "A17",
+        "confidence": 0.99662,
+        "polygon": [
+          [
+            211,
+            209
+          ],
+          [
+            388,
+            206
+          ],
+          [
+            389,
+            286
+          ],
+          [
+            212,
+            289
+          ]
+        ],
+        "coverage": [
+          1.0,
+          0.0
+        ],
+        "owner": "R1"
+      },
+      {
+        "label": "B08",
+        "confidence": 0.9984,
+        "polygon": [
+          [
+            782,
+            207
+          ],
+          [
+            950,
+            208
+          ],
+          [
+            949,
+            290
+          ],
+          [
+            781,
+            288
+          ]
+        ],
+        "coverage": [
+          0.0,
+          1.0
+        ],
+        "owner": "R2"
+      }
+    ]
+  },
+  "graph": {
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+      {
+        "kind": "part",
+        "format": "table",
+        "scope": {
+          "namespace": "lab",
+          "event": "acceptance-01"
+        },
+        "ref": null,
+        "id": "[\"worksheet\",\"T1\",\"weights\"]"
+      },
+      {
+        "kind": "provenance",
+        "id": "root/T1/scale"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "path": "/0/mass"
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs1"
+      },
+      {
+        "kind": "subject",
+        "id": "entity/A17"
+      },
+      {
+        "kind": "property",
+        "id": "attribute/mass_kg"
+      },
+      {
+        "kind": "value",
+        "id": "value/mass_kg/20.0"
+      },
+      {
+        "kind": "event",
+        "id": "event/acceptance-01"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "path": "/1/mass"
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs2"
+      },
+      {
+        "kind": "subject",
+        "id": "entity/B08"
+      },
+      {
+        "kind": "value",
+        "id": "value/mass_kg/12.0"
+      },
+      {
+        "kind": "part",
+        "format": "text",
+        "scope": {
+          "namespace": "lab",
+          "event": "acceptance-01",
+          "asset": "P1"
+        },
+        "ref": null,
+        "id": "[\"worksheet\",\"T1\",\"description\"]"
+      },
+      {
+        "kind": "provenance",
+        "id": "root/P1"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "span": [
+            15,
+            17
+          ]
+        },
+        "direct": false,
+        "eligible_for_query": false,
+        "id": "obs3"
+      },
+      {
+        "kind": "property",
+        "id": "attribute/photo_color"
+      },
+      {
+        "kind": "value",
+        "id": "value/photo_color/蓝色"
+      },
+      {
+        "kind": "context",
+        "id": "asset/P1"
+      },
+      {
+        "kind": "part",
+        "format": "image",
+        "scope": {
+          "namespace": "lab",
+          "event": "acceptance-01",
+          "asset": "P1"
+        },
+        "ref": "case-1.png",
+        "id": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "kind": "region",
+        "xywh": [
+          45,
+          74,
+          510,
+          360
+        ],
+        "id": "region/R1"
+      },
+      {
+        "kind": "region",
+        "xywh": [
+          608,
+          73,
+          513,
+          361
+        ],
+        "id": "region/R2"
+      },
+      {
+        "kind": "mention",
+        "label": "A17",
+        "confidence": 0.99662,
+        "polygon": [
+          [
+            211,
+            209
+          ],
+          [
+            388,
+            206
+          ],
+          [
+            389,
+            286
+          ],
+          [
+            212,
+            289
+          ]
+        ],
+        "coverage": [
+          1.0,
+          0.0
+        ],
+        "owner": "R1",
+        "id": "plate/0"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ]
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs4"
+      },
+      {
+        "kind": "value",
+        "id": "value/photo_color/红色"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "xywh": [
+            45,
+            74,
+            510,
+            360
+          ]
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs5"
+      },
+      {
+        "kind": "property",
+        "id": "attribute/side"
+      },
+      {
+        "kind": "value",
+        "id": "value/side/左侧"
+      },
+      {
+        "kind": "mention",
+        "label": "B08",
+        "confidence": 0.9984,
+        "polygon": [
+          [
+            782,
+            207
+          ],
+          [
+            950,
+            208
+          ],
+          [
+            949,
+            290
+          ],
+          [
+            781,
+            288
+          ]
+        ],
+        "coverage": [
+          0.0,
+          1.0
+        ],
+        "owner": "R2",
+        "id": "plate/1"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ]
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs6"
+      },
+      {
+        "kind": "observation",
+        "selector": {
+          "xywh": [
+            608,
+            73,
+            513,
+            361
+          ]
+        },
+        "direct": true,
+        "eligible_for_query": true,
+        "id": "obs7"
+      },
+      {
+        "kind": "value",
+        "id": "value/side/右侧"
+      }
+    ],
+    "edges": [
+      {
+        "role": "derived_from",
+        "source": "[\"worksheet\",\"T1\",\"weights\"]",
+        "target": "root/T1/scale"
+      },
+      {
+        "role": "source",
+        "source": "obs1",
+        "target": "[\"worksheet\",\"T1\",\"weights\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs1",
+        "target": "entity/A17"
+      },
+      {
+        "role": "property",
+        "source": "obs1",
+        "target": "attribute/mass_kg"
+      },
+      {
+        "role": "value",
+        "source": "obs1",
+        "target": "value/mass_kg/20.0"
+      },
+      {
+        "role": "event",
+        "source": "obs1",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "source",
+        "source": "obs2",
+        "target": "[\"worksheet\",\"T1\",\"weights\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs2",
+        "target": "entity/B08"
+      },
+      {
+        "role": "property",
+        "source": "obs2",
+        "target": "attribute/mass_kg"
+      },
+      {
+        "role": "value",
+        "source": "obs2",
+        "target": "value/mass_kg/12.0"
+      },
+      {
+        "role": "event",
+        "source": "obs2",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "derived_from",
+        "source": "[\"worksheet\",\"T1\",\"description\"]",
+        "target": "root/P1"
+      },
+      {
+        "role": "source",
+        "source": "obs3",
+        "target": "[\"worksheet\",\"T1\",\"description\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs3",
+        "target": "entity/A17"
+      },
+      {
+        "role": "property",
+        "source": "obs3",
+        "target": "attribute/photo_color"
+      },
+      {
+        "role": "value",
+        "source": "obs3",
+        "target": "value/photo_color/蓝色"
+      },
+      {
+        "role": "event",
+        "source": "obs3",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "context",
+        "source": "obs3",
+        "target": "asset/P1"
+      },
+      {
+        "role": "conflicts_with",
+        "accepted_for_photo": "obs4",
+        "source": "obs3",
+        "target": "obs4"
+      },
+      {
+        "role": "derived_from",
+        "source": "[\"album\",\"P1\",\"photo\"]",
+        "target": "root/P1"
+      },
+      {
+        "role": "part_of",
+        "source": "region/R1",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "depicts",
+        "via": "plate/0",
+        "source": "region/R1",
+        "target": "entity/A17"
+      },
+      {
+        "role": "part_of",
+        "source": "region/R2",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "depicts",
+        "via": "plate/1",
+        "source": "region/R2",
+        "target": "entity/B08"
+      },
+      {
+        "role": "part_of",
+        "source": "plate/0",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "on_body",
+        "source": "plate/0",
+        "target": "region/R1"
+      },
+      {
+        "role": "source",
+        "source": "obs4",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs4",
+        "target": "entity/A17"
+      },
+      {
+        "role": "property",
+        "source": "obs4",
+        "target": "attribute/photo_color"
+      },
+      {
+        "role": "value",
+        "source": "obs4",
+        "target": "value/photo_color/红色"
+      },
+      {
+        "role": "event",
+        "source": "obs4",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "context",
+        "source": "obs4",
+        "target": "asset/P1"
+      },
+      {
+        "role": "observed_in",
+        "source": "obs4",
+        "target": "region/R1"
+      },
+      {
+        "role": "source",
+        "source": "obs5",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs5",
+        "target": "entity/A17"
+      },
+      {
+        "role": "property",
+        "source": "obs5",
+        "target": "attribute/side"
+      },
+      {
+        "role": "value",
+        "source": "obs5",
+        "target": "value/side/左侧"
+      },
+      {
+        "role": "event",
+        "source": "obs5",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "context",
+        "source": "obs5",
+        "target": "asset/P1"
+      },
+      {
+        "role": "observed_in",
+        "source": "obs5",
+        "target": "region/R1"
+      },
+      {
+        "role": "part_of",
+        "source": "plate/1",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "on_body",
+        "source": "plate/1",
+        "target": "region/R2"
+      },
+      {
+        "role": "source",
+        "source": "obs6",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs6",
+        "target": "entity/B08"
+      },
+      {
+        "role": "property",
+        "source": "obs6",
+        "target": "attribute/photo_color"
+      },
+      {
+        "role": "value",
+        "source": "obs6",
+        "target": "value/photo_color/蓝色"
+      },
+      {
+        "role": "event",
+        "source": "obs6",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "context",
+        "source": "obs6",
+        "target": "asset/P1"
+      },
+      {
+        "role": "observed_in",
+        "source": "obs6",
+        "target": "region/R2"
+      },
+      {
+        "role": "source",
+        "source": "obs7",
+        "target": "[\"album\",\"P1\",\"photo\"]"
+      },
+      {
+        "role": "subject",
+        "source": "obs7",
+        "target": "entity/B08"
+      },
+      {
+        "role": "property",
+        "source": "obs7",
+        "target": "attribute/side"
+      },
+      {
+        "role": "value",
+        "source": "obs7",
+        "target": "value/side/右侧"
+      },
+      {
+        "role": "event",
+        "source": "obs7",
+        "target": "event/acceptance-01"
+      },
+      {
+        "role": "context",
+        "source": "obs7",
+        "target": "asset/P1"
+      },
+      {
+        "role": "observed_in",
+        "source": "obs7",
+        "target": "region/R2"
+      }
+    ]
+  }
+}
