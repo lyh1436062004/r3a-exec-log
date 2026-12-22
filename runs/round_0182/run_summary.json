@@ -1,0 +1,18 @@
+{
+  "round": "round_0182",
+  "date": "2026-12-22",
+  "task": "Assess question-specific visual evidence without generative models",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " M": 9,
+    "??": 177,
+    " D": 29
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ]
+}
