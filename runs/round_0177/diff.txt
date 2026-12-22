@@ -1,0 +1,55 @@
+diff --git a/runs/round_0177/SUMMARY.md b/runs/round_0177/SUMMARY.md
+new file mode 100644
+index 0000000..d80a823
+--- /dev/null
++++ b/runs/round_0177/SUMMARY.md
+@@ -0,0 +1,15 @@
++# 查询图与图模式匹配
++
++查询图描述问题要求同时满足的关系，未知对象用变量表示。图模式匹配在已有的证据图中寻找满足这些关系的对象，同一个变量在每个条件中必须指向同一对象。
++
++| 查询条件 | 证据图中对应的内容 |
++| --- | --- |
++| 机器人 x 的称重记录是 20 kg | x 为 A17 |
++| 照片区域 r 对应机器人 x | 铭牌将 A17 对应到 R1 |
++| 读取区域 r 的位置和机身颜色 | R1 位于左侧，机身呈红色 |
++
++若改动铭牌的归属关系，r 会随之改变。不能把另一台机器人所在区域的颜色拼到 A17 身上。
++
++[固定问法原型](../round_0176/replay.py)以正则表达式提取重量，按预先写好的关系条件遍历证据图。把任意自然语言问题自动解析为查询图仍是拟研究的内容。
++
++图模式匹配的标准用法见 [W3C SPARQL 1.1 第 5 节](https://www.w3.org/TR/sparql11-query/#GraphPattern)。
+diff --git a/runs/round_0177/file_change.txt b/runs/round_0177/file_change.txt
+new file mode 100644
+index 0000000..a65cadc
+--- /dev/null
++++ b/runs/round_0177/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0177/SUMMARY.md
++A runs/round_0177/file_change.txt
++A runs/round_0177/run_summary.json
++A runs/round_0177/diff.txt
+diff --git a/runs/round_0177/run_summary.json b/runs/round_0177/run_summary.json
+new file mode 100644
+index 0000000..3bd7436
+--- /dev/null
++++ b/runs/round_0177/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0177",
++  "date": "2026-12-22",
++  "task": "Explain graph pattern matching using an existing multimodal retrieval example",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
