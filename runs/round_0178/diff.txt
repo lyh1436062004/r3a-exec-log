@@ -1,0 +1,49 @@
+diff --git a/runs/round_0178/SUMMARY.md b/runs/round_0178/SUMMARY.md
+new file mode 100644
+index 0000000..a3ec93b
+--- /dev/null
++++ b/runs/round_0178/SUMMARY.md
+@@ -0,0 +1,9 @@
++# 多模态记忆使用插件的建图范围
++
++对每次提问，插件将本次检索返回的候选记忆按来源分别解析，在同一张临时的局部知识图谱中建立可核验的跨记录关联。图允许包含互不相连的部分。未经确认的实体保持分开。插件不遍历全库，也不把本次裁决写回长期记忆。
++
++验收单 T1 的称重值与照片 P1 中的机身区域 R1 都指向同一次验收中的 A17。这个共同实体让程序能从称重值查到可见位置。T1 对 P1 的蓝色描述和 P1 中读取的红色分别保留出处，两者之间可以标记冲突。颜色分歧不妨碍使用重量。
++
++查询图表达问题要求满足的关系。证据子图是本次局部图中与这些要求匹配的部分，一个问题可以有多组候选匹配。
++
++[固定场景代码](../round_0176/replay.py)在遍历候选条目前只创建一次图。[样例图](../round_0176/example_graph.json)保留了不同来源、区域和冲突边。该原型只支持固定问法和指定验收场景。
+diff --git a/runs/round_0178/file_change.txt b/runs/round_0178/file_change.txt
+new file mode 100644
+index 0000000..6556b1f
+--- /dev/null
++++ b/runs/round_0178/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0178/SUMMARY.md
++A runs/round_0178/file_change.txt
++A runs/round_0178/run_summary.json
++A runs/round_0178/diff.txt
+diff --git a/runs/round_0178/run_summary.json b/runs/round_0178/run_summary.json
+new file mode 100644
+index 0000000..40b352c
+--- /dev/null
++++ b/runs/round_0178/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0178",
++  "date": "2026-12-22",
++  "task": "Clarify per-request graph scope and per-record provenance",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
