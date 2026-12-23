@@ -1,0 +1,14 @@
+--- report/word/document.xml (before)
++++ report/word/document.xml (after)
+@@ Study 1, between the introductory figure and section 3.3 @@
+  3.2 introduction and figure 4
+- 3.2.1 to 3.2.3, three existing table rows
++ 3.2.1 to 3.2.5, five imported subsections
++ 36 direct paragraphs including 6 numbered equations
++ 51 native OMML objects including the inline mathematics
++ 1 nested editable algorithm table with nine rows
+  3.3 and subsequent sections
+
+The script maps headings, body and formula settings to the report's styles.
+It keeps the original XML bytes before and after the replaced rows.
+The public log contains a structural diff, excluding the report text and identifying information.

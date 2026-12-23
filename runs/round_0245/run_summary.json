@@ -1,0 +1,35 @@
+{
+  "round": "round_0245",
+  "created_at": "2026-12-24T07:29:59.7460899+08:00",
+  "task": "Replace the first study's subsections in the local proposal",
+  "operation": "Copy from the start of source section 3.1.1 through the end of its body, into the report beginning at 3.2.1 and ending immediately before 3.3.",
+  "output": "Local DOCX, updated in place with a separate verified backup",
+  "public_artifacts": [
+    "merge_section.py",
+    "file_change.txt",
+    "diff.txt",
+    "run_summary.json"
+  ],
+  "replay": "python merge_section.py source.docx original.docx new-output.docx",
+  "verification": {
+    "source_unchanged": true,
+    "backup_identical_to_original": true,
+    "headings": 5,
+    "direct_paragraphs": 36,
+    "native_math_objects": 51,
+    "numbered_equations": 6,
+    "nested_algorithm_tables": 1,
+    "algorithm_rows": 9,
+    "unchanged_package_parts": 62,
+    "unchanged_xml_outside_replacement": true,
+    "separate_replay_identical": true,
+    "renderer": "WPS",
+    "pages": 41,
+    "body_folios_affected": [
+      20,
+      21,
+      22,
+      23
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+M  Local proposal DOCX, scoped update to word/document.xml only
+A  Local backup, verified byte-for-byte against the previous report
+A  merge_section.py, reproducible transfer and structural checks
+A  run_summary.json, diff.txt, file_change.txt
+The source and all other report sections remain unchanged. No personal documents are included in the public log.
