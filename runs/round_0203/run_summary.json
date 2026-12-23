@@ -1,0 +1,30 @@
+{
+  "round": "round_0203",
+  "task": "开题报告选题依据中科学问题与研究框架的修订",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "workspace_status_changed": false,
+  "experiments": false,
+  "local_document_scope": "Consolidate two adjacent parts of the rationale into a single research questions and framework subsection.",
+  "backup_local": true,
+  "checks": {
+    "pages_before": 46,
+    "pages_after": 45,
+    "unchanged_page_bodies": 41,
+    "problem_statement_checked": true,
+    "framework_diagram_preserved": true,
+    "field_instructions_preserved": 172,
+    "bookmarks_preserved": 77,
+    "unchanged_other_docx_parts": 38
+  },
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt",
+    "verification.md"
+  ]
+}

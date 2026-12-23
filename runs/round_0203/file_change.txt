@@ -1,0 +1,6 @@
+M local proposal DOCX, research questions and framework subsection only.
+A local backup and three-page preview. All proposal files remain local.
+A runs/round_0203/run_summary.json
+A runs/round_0203/file_change.txt
+A runs/round_0203/diff.txt
+A runs/round_0203/verification.md

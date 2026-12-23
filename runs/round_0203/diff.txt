@@ -1,0 +1,62 @@
+diff --git a/runs/round_0203/file_change.txt b/runs/round_0203/file_change.txt
+new file mode 100644
+index 0000000..18921b0
+--- /dev/null
++++ b/runs/round_0203/file_change.txt
+@@ -0,0 +1,6 @@
++M local proposal DOCX, research questions and framework subsection only.
++A local backup and three-page preview. All proposal files remain local.
++A runs/round_0203/run_summary.json
++A runs/round_0203/file_change.txt
++A runs/round_0203/diff.txt
++A runs/round_0203/verification.md
+diff --git a/runs/round_0203/run_summary.json b/runs/round_0203/run_summary.json
+new file mode 100644
+index 0000000..bb2beea
+--- /dev/null
++++ b/runs/round_0203/run_summary.json
+@@ -0,0 +1,30 @@
++{
++  "round": "round_0203",
++  "task": "开题报告选题依据中科学问题与研究框架的修订",
++  "project_files_changed": [],
++  "workspace_status_counts": {
++    " M": 9,
++    " D": 29,
++    "??": 177
++  },
++  "workspace_status_changed": false,
++  "experiments": false,
++  "local_document_scope": "Consolidate two adjacent parts of the rationale into a single research questions and framework subsection.",
++  "backup_local": true,
++  "checks": {
++    "pages_before": 46,
++    "pages_after": 45,
++    "unchanged_page_bodies": 41,
++    "problem_statement_checked": true,
++    "framework_diagram_preserved": true,
++    "field_instructions_preserved": 172,
++    "bookmarks_preserved": 77,
++    "unchanged_other_docx_parts": 38
++  },
++  "outputs": [
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt",
++    "verification.md"
++  ]
++}
+diff --git a/runs/round_0203/verification.md b/runs/round_0203/verification.md
+new file mode 100644
+index 0000000..fad3fac
+--- /dev/null
++++ b/runs/round_0203/verification.md
+@@ -0,0 +1,8 @@
++# 科学问题与研究框架修订核验
++
++合并相邻的两节，先说明单模态和多模态场景中的问题，再归纳总科学问题并引出原有研究框架图。图后说明框架的单模态验证和两项跨模态研究的目标。
++
++- 核对了总问题原句、三项研究的顺序和框架图位置。
++- 修订前后用 WPS 分别排版，页数由 46 页变为 45 页。核对修订区域和相邻小节，另 41 页在排除页码后正文渲染一致。
++- 原有图形、引文字段与书签均保留。除文档正文部件外，其余 38 个文档部件内容未变。
++- 未更改代码、实验配置、演示文稿或报告副本。原件、备份和预览仅保存在本地。
