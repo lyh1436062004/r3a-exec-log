@@ -1,0 +1,17 @@
+{
+  "round": "round_0186",
+  "task": "理论讨论三元组间关系标签的必要性",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "relation_labels.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
