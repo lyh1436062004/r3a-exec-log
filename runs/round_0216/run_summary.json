@@ -1,0 +1,13 @@
+{
+  "round": "round_0216",
+  "task": "Compare the proposed B1 and B2 mechanisms with multimodal agent memory methods and adjacent studies",
+  "scope": "Public literature and theory. No edits to the original slides, research code, data or memory systems. No benchmark runs.",
+  "project_files_changed": [],
+  "outputs": [
+    "b1_b2_prior_work.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "time_utc": "2026-12-23T20:03:48.108700+00:00"
+}
