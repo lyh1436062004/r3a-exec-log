@@ -1,0 +1,16 @@
+{
+  "round": "round_0184",
+  "task": "区分记忆记录、记忆单元与证据，避免在表示阶段预设真值",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "terminology.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
