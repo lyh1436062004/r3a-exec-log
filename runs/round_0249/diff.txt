@@ -1,0 +1,46 @@
+diff --git a/runs/round_0249/3.2 跨模态记忆冲突消除与3.3 跨模态记忆协作_工作方案及可行性分析_逻辑修订版.docx b/runs/round_0249/3.2 跨模态记忆冲突消除与3.3 跨模态记忆协作_工作方案及可行性分析_逻辑修订版.docx
+new file mode 100644
+index 0000000..16fd1e2
+Binary files /dev/null and b/runs/round_0249/3.2 跨模态记忆冲突消除与3.3 跨模态记忆协作_工作方案及可行性分析_逻辑修订版.docx differ
+diff --git a/runs/round_0249/file_change.txt b/runs/round_0249/file_change.txt
+new file mode 100644
+index 0000000..bb87849
+--- /dev/null
++++ b/runs/round_0249/file_change.txt
+@@ -0,0 +1,4 @@
++A	runs/round_0249/3.2 跨模态记忆冲突消除与3.3 跨模态记忆协作_工作方案及可行性分析_逻辑修订版.docx
++A	runs/round_0249/file_change.txt
++A	runs/round_0249/run_summary.json
++A	runs/round_0249/diff.txt
+diff --git a/runs/round_0249/run_summary.json b/runs/round_0249/run_summary.json
+new file mode 100644
+index 0000000..78cf312
+--- /dev/null
++++ b/runs/round_0249/run_summary.json
+@@ -0,0 +1,26 @@
++{
++  "round": "round_0249",
++  "task": "Revise sections 3.2 and 3.3 to trace inputs, connect the two algorithms, and handle incomplete evidence",
++  "scope": "Standalone proposal revision. No changes to source drafts, code or datasets. No model experiments.",
++  "project_files_changed": [],
++  "outputs": [
++    "3.2 跨模态记忆冲突消除与3.3 跨模态记忆协作_工作方案及可行性分析_逻辑修订版.docx",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "verification": {
++    "pages": 13,
++    "diagrams": 4,
++    "numbered_equations": 8,
++    "algorithm_blocks": 2,
++    "case_tables": 4,
++    "word_checked": true,
++    "word_field_errors": 0,
++    "cross_references": 28,
++    "interfaces_equal": true,
++    "example_cases": "Checked IDs, routes, visibility, conflicting and missing evidence, and candidate coverage against the diagram and table values."
++  },
++  "sha256": "9d47244fc550ed08a3c544f9955451d10939a46688240edb0b8b92378c929d28",
++  "time_utc": "2026-12-23T23:49:59.667047+00:00"
++}
