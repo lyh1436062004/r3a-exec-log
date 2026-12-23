@@ -1,0 +1,4 @@
+diff --git a/runs/round_0234/3.1 文本记忆的使用优化.docx b/runs/round_0234/3.1 文本记忆的使用优化.docx
+new file mode 100644
+index 0000000..45edb1a
+Binary files /dev/null and b/runs/round_0234/3.1 文本记忆的使用优化.docx differ

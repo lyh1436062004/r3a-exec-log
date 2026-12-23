@@ -1,0 +1,21 @@
+{
+  "round": "round_0234",
+  "created_at": "2026-12-24T06:25:10+08:00",
+  "task": "按开题模板编写独立章节《3.1 文本记忆的使用优化》",
+  "scope": "单模态文本记忆，复用现有技术路线图。原开题报告和原演示文稿未修改。",
+  "files": [
+    "3.1 文本记忆的使用优化.docx"
+  ],
+  "sha256": "0ad2d86a35fa6a874ad41c460f53defc347e23021c374b21fad488cafc8481bd",
+  "validation": [
+    "Checked OOXML integrity and the five subsections.",
+    "Inspected all four pages in an isolated WPS Writer preview. Six numbered equations and one algorithm table.",
+    "Verified historical complete-evidence conflict subset of 161 questions. No new experiment performed."
+  ],
+  "project_status": {
+    "pre_existing_deleted": 29,
+    "pre_existing_modified": 9,
+    "pre_existing_untracked": 177,
+    "source_edits": 0
+  }
+}
