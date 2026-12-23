@@ -1,0 +1,17 @@
+{
+  "round": "round_0192",
+  "task": "明确由 LLM 判断证据关系、程序逐条执行三元组准入的分工",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage2_admission.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
