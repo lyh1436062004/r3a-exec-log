@@ -1,0 +1,18 @@
+{
+  "round": "round_0229",
+  "date": "2026-12-24",
+  "task": "Condense section 2.2 to one central scientific question per research topic",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    "??": 177,
+    " M": 9,
+    " D": 29
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ]
+}

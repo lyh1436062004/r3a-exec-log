@@ -1,0 +1,50 @@
+diff --git a/runs/round_0229/SUMMARY.md b/runs/round_0229/SUMMARY.md
+new file mode 100644
+index 0000000..cbec80d
+--- /dev/null
++++ b/runs/round_0229/SUMMARY.md
+@@ -0,0 +1,10 @@
++## 2.2 需要解决的关键科学问题
++
++1. **文本记忆使用优化（A2）**  
++   与当前问题语义相关的文本记忆，在什么条件下可以作为回答该问题的有效证据？
++
++2. **跨模态记忆冲突消解（B1）**  
++   文本描述与图像内容之间的差异，在什么条件下构成对同一对象、同一属性的真实冲突？
++
++3. **跨模态证据协作（B2）**  
++   当图文证据各自有效时，它们之间的关联需要满足什么条件，才足以共同推出目标结论？
+diff --git a/runs/round_0229/file_change.txt b/runs/round_0229/file_change.txt
+new file mode 100644
+index 0000000..a2ede05
+--- /dev/null
++++ b/runs/round_0229/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0229/SUMMARY.md
++A runs/round_0229/file_change.txt
++A runs/round_0229/run_summary.json
++A runs/round_0229/diff.txt
+diff --git a/runs/round_0229/run_summary.json b/runs/round_0229/run_summary.json
+new file mode 100644
+index 0000000..9216c60
+--- /dev/null
++++ b/runs/round_0229/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0229",
++  "date": "2026-12-24",
++  "task": "Condense section 2.2 to one central scientific question per research topic",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " M": 9,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
