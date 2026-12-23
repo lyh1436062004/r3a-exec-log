@@ -1,0 +1,17 @@
+{
+  "round": "round_0205",
+  "task": "移除最小集合优化，按结论核验证据并约束回答",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage3_answer_constraints.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
