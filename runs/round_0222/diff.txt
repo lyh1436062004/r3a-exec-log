@@ -1,0 +1,45 @@
+diff --git a/runs/round_0222/SUMMARY.md b/runs/round_0222/SUMMARY.md
+new file mode 100644
+index 0000000..49657bb
+--- /dev/null
++++ b/runs/round_0222/SUMMARY.md
+@@ -0,0 +1,5 @@
++# （四）预期研究成果的学术价值和应用价值
++
++在学术价值方面，本课题拟围绕智能体长期记忆使用中引发回答幻觉的三类关键问题，形成系统的研究成果。针对文本记忆与当前问题语义相关但适用范围难以确定的问题，提出基于证据关系的文本记忆使用优化方法。针对图文记忆发生冲突时难以确定有效信息及其影响范围的问题，提出基于图文证据图的跨模态记忆冲突消解方法。针对分散在图文记忆中的信息容易因对象错配、条件混淆而引发错误推断的问题，提出基于对象关联与证据充分性判定的跨模态证据协作方法。上述成果有望将单条记忆的适用性分析与多条记忆的联合推理纳入统一的研究框架，并为在相同检索条件下分析幻觉成因、评估幻觉缓解效果及有效信息的保留情况提供可复现的实验方法。
++
++在应用价值方面，本课题预期成果可为需要长期跟踪任务进展、持续更新信息和综合利用图文资料的智能体提供方法与工具支持。拟研制的记忆使用增强插件可在保留原有记忆库和检索器的基础上接入现有智能体系统，降低不同系统采用相关方法的改造成本。在智能办公和个人事务管理场景中，相关成果可用于日程核对、通知变更追踪和任务提醒，帮助智能体依据最新生效的安排修正已变更事项，同时保留原通知中仍然有效的内容。在设备运维和工程管理场景中，相关成果可用于关联设备台账、巡检记录与现场照片，辅助核对设备状态、追踪部件更换情况及复核维护记录。当不同来源的信息存在分歧且暂时无法判定时，智能体可向用户说明已确认的内容，指出尚需核实的事项并提供相应出处，从而减少错误采信和有效信息遗漏，提高长期交互中智能体回答的可靠性与可追溯性。
+diff --git a/runs/round_0222/file_change.txt b/runs/round_0222/file_change.txt
+new file mode 100644
+index 0000000..ca4786a
+--- /dev/null
++++ b/runs/round_0222/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0222/SUMMARY.md
++A runs/round_0222/file_change.txt
++A runs/round_0222/run_summary.json
++A runs/round_0222/diff.txt
+diff --git a/runs/round_0222/run_summary.json b/runs/round_0222/run_summary.json
+new file mode 100644
+index 0000000..ea9e173
+--- /dev/null
++++ b/runs/round_0222/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0222",
++  "date": "2026-12-24",
++  "task": "Draft academic and application value of expected research outcomes",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " D": 29,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
