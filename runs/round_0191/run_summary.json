@@ -1,0 +1,42 @@
+{
+  "round": "round_0191",
+  "task": "核验开题报告 3.0 参考文献是否真实存在",
+  "verified_on": "2026-12-23",
+  "experiments": false,
+  "project_files_changed": [],
+  "source_document_changed": false,
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "workspace_status_changed": false,
+  "verified_records": 76,
+  "papers": 74,
+  "government_documents": 2,
+  "unmatched_records": 0,
+  "cited_as": {
+    "conference": 39,
+    "journal": 6,
+    "arxiv": 29,
+    "policy": 2
+  },
+  "arxiv_ids_checked": 30,
+  "doi_records_checked": 35,
+  "body_reference_numbers_covered": 76,
+  "version_or_page_notes": [
+    22,
+    23,
+    33,
+    66,
+    70
+  ],
+  "caveat": "第 66 条的 AAAI 2027 录用说明来自作者的 arXiv 备注。未独立核实正式论文集条目。",
+  "outputs": [
+    "reference_audit.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "local_only": "Searchable HTML with original bibliography fields. Source document and private text excluded."
+}

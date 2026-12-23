@@ -1,0 +1,7 @@
+No source document or tracked project files modified.
+A local HTML report provides search, links, and original reference fields.
+The log records only public bibliographic details, findings, and execution metadata.
+A runs/round_0191/reference_audit.md
+A runs/round_0191/run_summary.json
+A runs/round_0191/file_change.txt
+A runs/round_0191/diff.txt
