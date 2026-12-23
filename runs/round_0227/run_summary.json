@@ -1,0 +1,18 @@
+{
+  "round": "round_0227",
+  "date": "2026-12-24",
+  "task": "Clarify the shared evidence graph in B1 and B2 for section 2.1",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    "??": 177,
+    " D": 29,
+    " M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ]
+}
