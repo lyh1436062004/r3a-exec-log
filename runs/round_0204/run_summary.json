@@ -1,0 +1,30 @@
+{
+  "round": "round_0204",
+  "timestamp_utc": "2026-12-23 14:03:25 UTC",
+  "task": "Draw a native, editable Chinese research deck on the three-stage multimodal evidence graph method. Apply the requested terminology throughout.",
+  "source_files_modified": [],
+  "outputs": [
+    "图文记忆使用幻觉缓解_三阶段证据图技术路线.pptx",
+    "图文记忆使用幻觉缓解_三阶段证据图技术路线.pdf"
+  ],
+  "original_deck_unchanged": true,
+  "slides": 5,
+  "editable_text_boxes": 229,
+  "native_objects_including_text": 714,
+  "verification": [
+    "PPTX archive, slide and notes XML and document fields scanned",
+    "5 pages exported with PowerPoint, all text matched in PDF, 0 out-of-bounds shapes",
+    "No embedded slide images, all illustrations are DrawingML",
+    "Humanize PPT presentation check passed without transitions to match the reference deck"
+  ],
+  "sha256": {
+    "图文记忆使用幻觉缓解_三阶段证据图技术路线.pptx": "9001afe04a851441623ba9212d881853b5d24551aa3e8bbd0cae2842b33c5a07",
+    "图文记忆使用幻觉缓解_三阶段证据图技术路线.pdf": "cecd3f7cd46505b70de4dcda8780d36e332cf609087cfdae0bf8cab4d867ca45"
+  },
+  "experiments": "Only illustrated examples. No model evaluation performed.",
+  "workspace_status_counts": {
+    "M": 9,
+    "D": 29,
+    "??": 177
+  }
+}

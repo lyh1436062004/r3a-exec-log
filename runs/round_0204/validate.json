@@ -1,0 +1,52 @@
+[
+  {
+    "page": 1,
+    "editable_text_boxes": 43,
+    "native_objects": 127,
+    "raster_pictures": 0,
+    "outside_canvas": 0,
+    "notes": true,
+    "unexpected_text_intersections": 0,
+    "restricted_terms": 0
+  },
+  {
+    "page": 2,
+    "editable_text_boxes": 57,
+    "native_objects": 194,
+    "raster_pictures": 0,
+    "outside_canvas": 0,
+    "notes": true,
+    "unexpected_text_intersections": 0,
+    "restricted_terms": 0
+  },
+  {
+    "page": 3,
+    "editable_text_boxes": 42,
+    "native_objects": 209,
+    "raster_pictures": 0,
+    "outside_canvas": 0,
+    "notes": true,
+    "unexpected_text_intersections": 0,
+    "restricted_terms": 0
+  },
+  {
+    "page": 4,
+    "editable_text_boxes": 41,
+    "native_objects": 85,
+    "raster_pictures": 0,
+    "outside_canvas": 0,
+    "notes": true,
+    "unexpected_text_intersections": 0,
+    "restricted_terms": 0
+  },
+  {
+    "page": 5,
+    "editable_text_boxes": 46,
+    "native_objects": 99,
+    "raster_pictures": 0,
+    "outside_canvas": 0,
+    "notes": true,
+    "unexpected_text_intersections": 0,
+    "restricted_terms": 0
+  }
+]

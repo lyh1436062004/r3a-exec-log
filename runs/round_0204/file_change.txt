@@ -1,0 +1,8 @@
+A	runs/round_0204/diff.txt
+A	runs/round_0204/file_change.txt
+A	runs/round_0204/render.py
+A	runs/round_0204/run_summary.json
+A	runs/round_0204/slide_plan.json
+A	runs/round_0204/validate.json
+A	runs/round_0204/图文记忆使用幻觉缓解_三阶段证据图技术路线.pdf
+A	runs/round_0204/图文记忆使用幻觉缓解_三阶段证据图技术路线.pptx

@@ -1,0 +1,112 @@
+[
+  {
+    "title": "基于证据图的多模态记忆使用幻觉缓解方法",
+    "message": "已检索的图文记忆如何共同支持回答？",
+    "slide_id": "S01",
+    "speaker_intent": "先看准考证、更正通知和电梯口的导向牌。智能体可能沿用上午的旧安排，也可能读对了组别和时段，却把不同场次拼在一起。插件接收固定的检索结果，先把图文片段表示为可追溯的证据，再判断哪些证据可用、哪些需要合用。最后把可回答的范围交给原智能体。这里给出方法设计和示意案例，尚无模型实测结论。",
+    "layout_hint": "系统流程图和面试案例",
+    "visible_content": [
+      "基于证据图的多模态记忆使用幻觉缓解方法"
+    ],
+    "media": {
+      "image": {
+        "needed": false
+      },
+      "video": {
+        "needed": false
+      },
+      "diagram": {
+        "needed": true,
+        "kind": "native-shapes"
+      }
+    }
+  },
+  {
+    "title": "图文记忆的细粒度统一表示",
+    "message": "文本定位编号，图像保留铭牌、机身和两者的对应依据。",
+    "slide_id": "S02",
+    "speaker_intent": "直接在照片里寻找“20 kg”可能找不到任何区域。先从称重记录读出编号 A17，再把编号作为定位线索。在这张已经检索到的照片上，分别保留铭牌、机身、相邻对象及其位置。视觉定位产生候选区域，能否把颜色归给 A17 还需要检验铭牌的归属。图像为可编辑的示意图。\n方法参考　Everaert 等，Visual Grounding for Object Questions，CVPR 2026，正文第 3 至 6 节。https://martin-ev.github.io/vgoq/\n借鉴按问题定位视觉依据的思路。示例未调用论文模型，未假设作者训练权重可直接下载。",
+    "layout_hint": "验收单、机器人双对象区域示意及三元组",
+    "visible_content": [
+      "图文记忆的细粒度统一表示"
+    ],
+    "media": {
+      "image": {
+        "needed": false
+      },
+      "video": {
+        "needed": false
+      },
+      "diagram": {
+        "needed": true,
+        "kind": "native-shapes"
+      }
+    }
+  },
+  {
+    "title": "跨模态证据图的构建与关系核验",
+    "message": "候选对应需要回到原始片段和图像区域核验。",
+    "slide_id": "S03",
+    "speaker_intent": "请沿上方图中的边阅读。三元组记录片段内的信息，跨模态对应由共同编号提出，能否连接还取决于同一批次和铭牌归属。可用时间、轮次或位置时，用它们缩小候选范围，缺少时不虚构。只要归属仍有歧义，就保留多个候选。对照图只交换两块铭牌的位置，检查颜色结论是否跟随归属改变。这个对照是设计示例。\n方法参考　Li 等，GraphMemix，arXiv:2608.26983，第 3 节与附录 A.1。https://arxiv.org/html/2608.26983v1\n借鉴候选发现与关系验证分离的思路。这里只在已检索材料中建图，不扩展记忆库。",
+    "layout_hint": "关系图与铭牌交换对照",
+    "visible_content": [
+      "跨模态证据图的构建与关系核验"
+    ],
+    "media": {
+      "image": {
+        "needed": false
+      },
+      "video": {
+        "needed": false
+      },
+      "diagram": {
+        "needed": true,
+        "kind": "native-shapes"
+      }
+    }
+  },
+  {
+    "title": "B1　跨模态记忆冲突消解与证据准入",
+    "message": "先判断是否真的冲突，再判定可用版本，最后限定受影响的回答。",
+    "slide_id": "S04",
+    "speaker_intent": "两份记录都对应同一考生、同一场面试。组别和楼层一致，冲突只涉及时段。会务组明确确认更正生效时，采用下午，保留原有的 B 组和北馆三层。若没有依据确定版本，分歧只影响时段及依赖时段的路线。上传时间先后只能提供线索。若问题预设仍为上午，有效更正可作为反证，先纠正前提。",
+    "layout_hint": "准考证与通知对照，已核实和未决分支",
+    "visible_content": [
+      "B1　跨模态记忆冲突消解与证据准入"
+    ],
+    "media": {
+      "image": {
+        "needed": false
+      },
+      "video": {
+        "needed": false
+      },
+      "diagram": {
+        "needed": true,
+        "kind": "native-shapes"
+      }
+    }
+  },
+  {
+    "title": "B2　跨模态证据协作与充分性核验",
+    "message": "先用互补条件锁定同一场次，再沿分栏和箭头读取方向。",
+    "slide_id": "S05",
+    "speaker_intent": "先请听众看左栏。那里既有 B 组，又有下午，但一个在第一行，另一个在第二行。用场次作为共同变量，组别条件和时段条件求交后只有第四行满足。再沿第四行所在的分栏找到对应的箭头。如果时段仍有分歧，B 组上午和下午对应两个方向，只能分别说明。若所有可能场次都导向同一侧，且范围完整，仍可回答共同方向。",
+    "layout_hint": "双栏导向牌、场次求交、方向推导与回答",
+    "visible_content": [
+      "B2　跨模态证据协作与充分性核验"
+    ],
+    "media": {
+      "image": {
+        "needed": false
+      },
+      "video": {
+        "needed": false
+      },
+      "diagram": {
+        "needed": true,
+        "kind": "native-shapes"
+      }
+    }
+  }
+]
