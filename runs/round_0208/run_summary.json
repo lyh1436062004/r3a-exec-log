@@ -1,0 +1,11 @@
+{
+  "round": "round_0208",
+  "task": "Map multimodal challenges and scientific questions to the three-stage evidence graph design",
+  "scope": "Conceptual assessment of B1 and B2 only. No edits to slides, code, or experiment data.",
+  "outputs": [
+    "b1_b2_questions.md"
+  ],
+  "project_files_changed": [],
+  "verification": "Compared latest three-stage slides with overview and framework wording. No experiments run.",
+  "time_utc": "2026-12-23T16:24:53.396179+00:00"
+}

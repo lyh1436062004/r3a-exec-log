@@ -1,0 +1,58 @@
+diff --git a/runs/round_0208/b1_b2_questions.md b/runs/round_0208/b1_b2_questions.md
+new file mode 100644
+index 0000000..151e62e
+--- /dev/null
++++ b/runs/round_0208/b1_b2_questions.md
+@@ -0,0 +1,25 @@
++# 跨模态记忆使用的核心挑战与科学问题
++
++## 建议放在框架图中的表述
++
++| 研究内容 | 核心挑战 | 科学问题 |
++|---|---|---|
++| B1 跨模态记忆冲突消解 | 图文差异是否构成冲突、冲突影响哪些信息，均难判定 | 如何识别图文证据间的冲突，并界定各项证据对当前问题的适用范围？ |
++| B2 跨模态证据协作 | 图文线索的对应与依赖关系难以确定，单条证据难以独立支持结论 | 如何依据跨模态证据间的依赖关系组合证据，并判定其能否共同支持结论？ |
++
++共同问题可以概括为“在必要图文记忆已检索齐全的条件下，如何判定哪些证据可用、哪些证据必须合用，以及它们能支持哪些结论？”
++
++## 两个原问题的覆盖范围
++
++1. **取代关系。** 会务组确认同一考生的面试改到下午，原准考证上的上午场失效，北馆三层和 B 组仍可沿用。取代只涉及特定条件下发生更新的部分。若考号不同，两条记录可以并存。若同一考生的时段相互排斥且没有生效依据，则保留分歧。整条记忆二选一会丢掉可用内容。若取代专指两条证据能否相互替换，还需分别移除各方及其派生信息，看剩余依据能否独立推出同一结论。
++2. **证据组合。** B 组与下午分别指向一组候选场次，互补协作要求两个条件落在同一场次。确定场次后，链式协作沿场次、分栏、箭头找到方向。两种操作可在同一问题内先后出现。若时段不明且两场方向不同，只能给有条件的指引。若所有可能场次方向相同且范围完整，仍可给出共同方向。
++
++## 三阶段方法的额外作用
++
++- 统一表示与建图支持身份核验和出处追溯。称重记录中的 A17 需要先匹配照片中的铭牌，再确认铭牌属于哪台机身。编号相同或图像区域相邻只能提供候选联系。该步骤为冲突判断和证据组合共同服务。
++- 证据准入区分能独立作答的依据、只用于关联的中间线索以及反驳问题前提的依据。未决冲突仅限制依赖争议内容的回答。
++- 充分性核验逐项确定可回答范围，兼顾减少无依据断言和保留可答内容。保留原文与原图位置有助于复核提取和关联错误，无法保证模型一定正确。
++
++## 论证边界
++
++以上按三阶段路线和框架图核对设计覆盖范围，尚无真实图文实验结果。建议将“跨模态冲突消除”改为“跨模态冲突消解”，允许显式保留未决分歧。若需证明跨模态难点，增加只改变图像区域归属的对照。固定文字“验收照中 A17 为红色”，只改变 A17 铭牌指向的机身，观察冲突判断是否随之改变。只比较两份文字通知的时间更新，难以单独验证图文对齐的作用。
+diff --git a/runs/round_0208/file_change.txt b/runs/round_0208/file_change.txt
+new file mode 100644
+index 0000000..d8d321a
+--- /dev/null
++++ b/runs/round_0208/file_change.txt
+@@ -0,0 +1,4 @@
++A	runs/round_0208/b1_b2_questions.md
++A	runs/round_0208/run_summary.json
++A	runs/round_0208/file_change.txt
++A	runs/round_0208/diff.txt
+diff --git a/runs/round_0208/run_summary.json b/runs/round_0208/run_summary.json
+new file mode 100644
+index 0000000..7800e2b
+--- /dev/null
++++ b/runs/round_0208/run_summary.json
+@@ -0,0 +1,11 @@
++{
++  "round": "round_0208",
++  "task": "Map multimodal challenges and scientific questions to the three-stage evidence graph design",
++  "scope": "Conceptual assessment of B1 and B2 only. No edits to slides, code, or experiment data.",
++  "outputs": [
++    "b1_b2_questions.md"
++  ],
++  "project_files_changed": [],
++  "verification": "Compared latest three-stage slides with overview and framework wording. No experiments run.",
++  "time_utc": "2026-12-23T16:24:53.396179+00:00"
++}
