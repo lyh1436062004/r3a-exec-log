@@ -1,0 +1,59 @@
+diff --git a/runs/round_0235/SUMMARY.md b/runs/round_0235/SUMMARY.md
+new file mode 100644
+index 0000000..87bd148
+--- /dev/null
++++ b/runs/round_0235/SUMMARY.md
+@@ -0,0 +1,19 @@
++## 2.3 需要突破的关键技术问题
++
++围绕上述科学问题，本课题需要进一步突破自然语言记忆的结构化表示、跨模态实体及属性对齐、异构图文记忆的统一表示以及跨模态证据组合的有效性判定等关键技术，使智能体在检索结果给定的条件下，能够准确识别记忆中仍然适用的内容，区分跨模态记忆中并存的冲突与互补关系，合理组合分散在不同模态中的证据，从而缓解记忆使用不当引发的回答幻觉。
++
++### （1）自然语言记忆的结构化表示问题
++
++需要设计能够保留上下文关联的自然语言记忆结构化表示方法，结合前后文解析指代关系、补全省略成分，将记忆内容表示为〈主体，属性，取值〉三元组，并保留各项取值所属的事件、有效时间及适用条件。对于仅更新部分属性的记录，需要明确更新涉及的范围及其与原有记录的关联，为逐项判断记忆内容的有效性及证据作用提供依据。
++
++### （2）跨模态实体及属性对齐问题
++
++需要建立文本所指实体与图像中相应对象之间的对应关系，依据名称、编号及上下文线索定位候选图像区域，结合局部标记的位置、表格的行列布局及箭头的指向等视觉信息，确定各项属性值所属的对象及其适用范围，区分由实体错配或属性归属错误造成的表面差异与同一实体在相同条件下的属性取值冲突。
++
++### （3）异构图文记忆的统一表示问题
++
++需要设计适应不同检索结果组织形式的图文记忆统一表示方法，将结构化记录、自然语言片段和图像区域纳入同一张图文证据图。通过图中的节点和边表示实体、事件、属性值、图像区域及其关联，保留原始证据的出处、图像中的空间关系以及同一记录内各项条件之间的联系，使跨模态冲突判定与证据组合能够共享并追溯推理依据。
++
++### （4）跨模态证据组合的有效性判定问题
++
++需要建立基于图文证据图的证据组合有效性判定方法。对于相互补充的证据，核验分散在不同模态中的必要条件能否在同一对象或事件上同时成立，避免将互斥版本中的条件错误拼接。对于具有先后依赖关系的证据，沿图中的实体对应、区域归属及空间指向关系逐步核验推理依据，最终判定组合后的证据是否足以支持各项待求结论。
+diff --git a/runs/round_0235/file_change.txt b/runs/round_0235/file_change.txt
+new file mode 100644
+index 0000000..565d459
+--- /dev/null
++++ b/runs/round_0235/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0235/SUMMARY.md
++A runs/round_0235/file_change.txt
++A runs/round_0235/run_summary.json
++A runs/round_0235/diff.txt
+diff --git a/runs/round_0235/run_summary.json b/runs/round_0235/run_summary.json
+new file mode 100644
+index 0000000..58ca13f
+--- /dev/null
++++ b/runs/round_0235/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0235",
++  "date": "2026-12-24",
++  "task": "Draft section 2.3 on four key technical issues in text and multimodal memory use",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " D": 29,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
