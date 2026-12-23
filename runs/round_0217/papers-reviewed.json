@@ -1,0 +1,296 @@
+{
+  "MMA-AACL": {
+    "title": "MMA: Multimodal Memory Agent",
+    "source": "https://aclanthology.org/2026.aacl-long.85/",
+    "category": "记忆方法",
+    "section": "§3.2–4.2，表2、4",
+    "score": 10,
+    "relevance_components": [
+      3,
+      4,
+      3
+    ],
+    "finding": "逐条计算来源信誉、时间衰减和邻域共识。视觉支持低信誉来源时取得部分收益，原图模式下总体裁决准确率下降。",
+    "local_pdf": "papers/MMA-AACL.pdf"
+  },
+  "Guo-ACM": {
+    "title": "Design and Implementation of Multimodal Memory Management System Supporting Conflict Detection and Resolution",
+    "source": "https://doi.org/10.1145/3856389.3856464",
+    "category": "记忆管理系统",
+    "section": "Crossref 书目、OpenAlex 与 Scilit 摘要",
+    "score": 9,
+    "relevance_components": [
+      3,
+      3,
+      3
+    ],
+    "finding": "记忆图按实体、属性、值比较记录，结合自动处置和人工复核。仅能确认原型范围。",
+    "local_pdf": null
+  },
+  "MHG-Mem": {
+    "title": "Remembering Through Change: Provenance-Preserving Hypergraph Memory for Multimodal Agents",
+    "source": "https://arxiv.org/abs/2610.29995",
+    "category": "记忆方法",
+    "section": "§3，图3b，附录C.1",
+    "score": 9,
+    "relevance_components": [
+      3,
+      3,
+      3
+    ],
+    "finding": "按实体组织状态演变，可回看原始对话与图像。冲突题分数没有按矛盾双方的模态单独拆分。",
+    "local_pdf": "papers/MHG-Mem.pdf"
+  },
+  "GraphMemix": {
+    "title": "GraphMemix: Query-Aware Evidence Forests for Long-Term Multimodal Agent Memory",
+    "source": "https://arxiv.org/abs/2608.26983",
+    "category": "记忆方法",
+    "section": "§3.4，附录A.4，第21页",
+    "score": 9,
+    "relevance_components": [
+      3,
+      3,
+      3
+    ],
+    "finding": "过时和不相容均标记为冲突。关系不进入正向组合，记录仍可凭自身得分入选。",
+    "local_pdf": "papers/GraphMemix.pdf"
+  },
+  "SMMBench": {
+    "title": "SMMBench: A Benchmark for Source-Distributed Multimodal Agent Memory",
+    "source": "https://arxiv.org/abs/2605.15710",
+    "category": "记忆基准",
+    "section": "§3–4，表2、7、12",
+    "score": 9,
+    "relevance_components": [
+      3,
+      4,
+      2
+    ],
+    "finding": "区分漏召更新材料与新旧材料均在场却用错。冲突任务主要涉及更新，图像也可能只负责指认对象。",
+    "local_pdf": "papers/SMMBench.pdf"
+  },
+  "DSV-Mem": {
+    "title": "DSV-Mem: Evaluating Multimodal Memory in Professional Workflows for MLLM Agents",
+    "source": "https://arxiv.org/abs/2610.08102",
+    "category": "记忆基准与微调",
+    "section": "§3、附录D.4 表4",
+    "score": 8,
+    "relevance_components": [
+      3,
+      3,
+      2
+    ],
+    "finding": "研究图文版本、修订和生效范围。冲突与拒答合并计分，混有错误前提、争议未决和证据不足。",
+    "local_pdf": "papers/DSV-Mem.pdf"
+  },
+  "WorldMemArena": {
+    "title": "WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction",
+    "source": "https://arxiv.org/abs/2605.29341",
+    "category": "记忆基准",
+    "section": "任务定义 MC 与 CMR",
+    "score": 8,
+    "relevance_components": [
+      3,
+      3,
+      2
+    ],
+    "finding": "MC 要求利用上下文处理记忆分歧。跨模态推理另列，MC 本身不保证是一图一文。",
+    "local_pdf": "papers/WorldMemArena.pdf"
+  },
+  "Mem-Gallery": {
+    "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
+    "source": "https://arxiv.org/abs/2601.03515",
+    "category": "记忆基准",
+    "section": "附录A.3",
+    "score": 8,
+    "relevance_components": [
+      3,
+      3,
+      2
+    ],
+    "finding": "检测新陈述与既有历史是否矛盾，更新与拒答另测。",
+    "local_pdf": "papers/Mem-Gallery.pdf"
+  },
+  "H2HMem": {
+    "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human–Human Interactions",
+    "source": "https://arxiv.org/abs/2606.09461",
+    "category": "记忆基准",
+    "section": "Conflict Detection",
+    "score": 7,
+    "relevance_components": [
+      3,
+      2,
+      2
+    ],
+    "finding": "多人对话中的新陈述是否违背记忆，检测任务不要求在两个来源之间裁决。",
+    "local_pdf": "papers/H2HMem.pdf"
+  },
+  "OmniMemBench": {
+    "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+    "source": "https://arxiv.org/abs/2611.41580",
+    "category": "记忆基准",
+    "section": "表6、8 与 Core-5 定义",
+    "score": 7,
+    "relevance_components": [
+      3,
+      2,
+      2
+    ],
+    "finding": "错误前提、拒答、更新分开测试。仅靠文本也能在 ADV 得分，作者将其排除在媒体依赖核心指标外。",
+    "local_pdf": "papers/OmniMemBench.pdf"
+  },
+  "DeliverMem": {
+    "title": "Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents",
+    "source": "https://arxiv.org/abs/2609.32590",
+    "category": "记忆消融",
+    "section": "表1",
+    "score": 6,
+    "relevance_components": [
+      3,
+      2,
+      1
+    ],
+    "finding": "在相同消息上比较是否给原图，适合借鉴固定材料实验，但没有单测互斥图文双方的裁决。",
+    "local_pdf": "papers/DeliverMem.pdf"
+  },
+  "MMA-survey": {
+    "title": "Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory",
+    "source": "https://arxiv.org/abs/2610.19366",
+    "category": "综述",
+    "section": "Memory revision",
+    "score": 5,
+    "relevance_components": [
+      3,
+      1,
+      1
+    ],
+    "finding": "区分信息写入、修订和冲突协调，作为方法分类线索。",
+    "local_pdf": "papers/MMA-survey.pdf"
+  },
+  "CMC-Bench": {
+    "title": "When Image and Text Disagree: Cross-Modal Evidence Conflict in Multimodal Retrieval-Augmented Generation",
+    "source": "https://aclanthology.org/2026.magmar-main.3/",
+    "category": "图文检索问答",
+    "section": "表3",
+    "score": 8,
+    "relevance_components": [
+      2,
+      4,
+      2
+    ],
+    "finding": "四类图文对照模拟检索后作答。双错的官方得分不能当作拒答正确率。",
+    "local_pdf": "papers/CMC-Bench.pdf"
+  },
+  "CARGO-VL": {
+    "title": "CARGO-VL: Counterfactual Arbitration with Risk-Constrained Group Optimization for Vision–Language Models",
+    "source": "https://arxiv.org/abs/2608.04509",
+    "category": "图文裁决训练",
+    "section": "§3、表3",
+    "score": 8,
+    "relevance_components": [
+      2,
+      4,
+      2
+    ],
+    "finding": "同题四个证据版本组内训练，奖励维持正确答案、切换来源和恰当拒答。在静态问答上验证。",
+    "local_pdf": "papers/CARGO-VL.pdf"
+  },
+  "S2VA": {
+    "title": "Do Multimodal LLMs See Before They Read? Diagnosing Contextual Sycophancy",
+    "source": "https://aclanthology.org/2026.findings-emnlp.479/",
+    "category": "图文裁决方法",
+    "section": "§4、表2",
+    "score": 7,
+    "relevance_components": [
+      2,
+      3,
+      2
+    ],
+    "finding": "先独立观察图片，再比较文字与视觉报告。在文本故意误导的设置下改善幅度随模型变化。",
+    "local_pdf": "papers/S2VA.pdf"
+  },
+  "KC-Triad": {
+    "title": "Seeing the Conflict, Choosing Wrong: Diagnosing Explicit Reasoning Under Multimodal Knowledge Conflict",
+    "source": "https://arxiv.org/abs/2612.12306",
+    "category": "多模态知识冲突",
+    "section": "摘要、过程分析",
+    "score": 7,
+    "relevance_components": [
+      2,
+      3,
+      2
+    ],
+    "finding": "区分识别各来源支持什么与最终选对哪一方。含模型内部知识冲突。",
+    "local_pdf": "papers/KC-Triad.pdf"
+  },
+  "EviBench": {
+    "title": "EviBench: Multi-Modal Product Understanding under Missing and Conflicting Evidence",
+    "source": "https://arxiv.org/abs/2611.39498",
+    "category": "多模态商品问答",
+    "section": "§3–4、表2",
+    "score": 7,
+    "relevance_components": [
+      2,
+      3,
+      2
+    ],
+    "finding": "跨条件成对训练，分开评估答案、证据状态、冲突对、应拒和误拒。",
+    "local_pdf": "papers/EviBench.pdf"
+  },
+  "Clash": {
+    "title": "Clash: A Benchmark for Cross-Modal Contradiction Detection",
+    "source": "https://arxiv.org/abs/2511.19199v1",
+    "category": "冲突检测",
+    "section": "表3",
+    "score": 6,
+    "relevance_components": [
+      2,
+      3,
+      1
+    ],
+    "finding": "用矛盾样本微调提高检出率，不等同于选择可信来源。",
+    "local_pdf": "papers/Clash.pdf"
+  },
+  "CoRe-MMRAG": {
+    "title": "CoRe-MMRAG: Cross-Source Knowledge Reconciliation for Multimodal RAG",
+    "source": "https://aclanthology.org/2025.acl-long.1583/",
+    "category": "多模态检索问答",
+    "section": "图3、表5",
+    "score": 6,
+    "relevance_components": [
+      2,
+      3,
+      1
+    ],
+    "finding": "联合选择图文，协调检索内容与内部知识。条目选择成绩不能替代同一属性的图文取舍成绩。",
+    "local_pdf": "papers/CoRe-MMRAG.pdf"
+  },
+  "MMMC": {
+    "title": "Robust Multimodal Large Language Models Against Modality Conflict",
+    "source": "https://proceedings.mlr.press/v267/zhang25dq.html",
+    "category": "模态冲突",
+    "section": "摘要与方法",
+    "score": 5,
+    "relevance_components": [
+      2,
+      2,
+      1
+    ],
+    "finding": "对比提示、监督微调和强化学习，不是长期记忆实验。",
+    "local_pdf": "papers/MMMC.pdf"
+  },
+  "Arbitration": {
+    "title": "Beyond Modality Preference: Controlling Multimodal Arbitration under Modality Conflict in MLLMs",
+    "source": "https://arxiv.org/abs/2611.12883",
+    "category": "模态控制",
+    "section": "摘要与方法",
+    "score": 5,
+    "relevance_components": [
+      2,
+      2,
+      1
+    ],
+    "finding": "通过注意力头引导模型遵循指定的可信模态，实际使用前还需确定可信来源。",
+    "local_pdf": "papers/Arbitration.pdf"
+  }
+}

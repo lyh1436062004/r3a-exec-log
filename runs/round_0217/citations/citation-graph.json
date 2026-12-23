@@ -1,0 +1,44 @@
+{
+  "type": "正文或参考文献中确认的引用，非完整引用网络",
+  "nodes": [
+    "MMA-AACL",
+    "Guo-ACM",
+    "MHG-Mem",
+    "GraphMemix",
+    "SMMBench",
+    "DSV-Mem",
+    "WorldMemArena",
+    "Mem-Gallery",
+    "H2HMem",
+    "OmniMemBench",
+    "DeliverMem",
+    "MMA-survey",
+    "CMC-Bench",
+    "CARGO-VL",
+    "S2VA",
+    "KC-Triad",
+    "EviBench",
+    "Clash",
+    "CoRe-MMRAG",
+    "MMMC",
+    "Arbitration"
+  ],
+  "edges": [
+    [
+      "MHG-Mem",
+      "MMA-AACL"
+    ],
+    [
+      "MHG-Mem",
+      "Mem-Gallery"
+    ],
+    [
+      "MHG-Mem",
+      "WorldMemArena"
+    ],
+    [
+      "CARGO-VL",
+      "CMC-Bench"
+    ]
+  ]
+}

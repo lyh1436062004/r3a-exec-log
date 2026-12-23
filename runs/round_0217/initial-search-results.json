@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-24",
+  "queries": [
+    "multimodal memory conflict resolution multimodal agents conflicting memories",
+    "cross-modal evidence conflict multimodal retrieval augmented generation",
+    "multimodal memory management system conflict detection resolution",
+    "multi-session visual memory source credibility and conflicting evidence",
+    "图文记忆 冲突 消解 记忆图谱"
+  ],
+  "scope": "定向筛选后进入核查的文献，含引文跟踪，非所有搜索引擎命中。",
+  "items": [
+    {
+      "key": "MMA-AACL",
+      "source": "https://aclanthology.org/2026.aacl-long.85/",
+      "title": "MMA: Multimodal Memory Agent"
+    },
+    {
+      "key": "Guo-ACM",
+      "source": "https://doi.org/10.1145/3856389.3856464",
+      "title": "Design and Implementation of Multimodal Memory Management System Supporting Conflict Detection and Resolution"
+    },
+    {
+      "key": "MHG-Mem",
+      "source": "https://arxiv.org/abs/2610.29995",
+      "title": "Remembering Through Change: Provenance-Preserving Hypergraph Memory for Multimodal Agents"
+    },
+    {
+      "key": "GraphMemix",
+      "source": "https://arxiv.org/abs/2608.26983",
+      "title": "GraphMemix: Query-Aware Evidence Forests for Long-Term Multimodal Agent Memory"
+    },
+    {
+      "key": "SMMBench",
+      "source": "https://arxiv.org/abs/2605.15710",
+      "title": "SMMBench: A Benchmark for Source-Distributed Multimodal Agent Memory"
+    },
+    {
+      "key": "DSV-Mem",
+      "source": "https://arxiv.org/abs/2610.08102",
+      "title": "DSV-Mem: Evaluating Multimodal Memory in Professional Workflows for MLLM Agents"
+    },
+    {
+      "key": "WorldMemArena",
+      "source": "https://arxiv.org/abs/2605.29341",
+      "title": "WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction"
+    },
+    {
+      "key": "Mem-Gallery",
+      "source": "https://arxiv.org/abs/2601.03515",
+      "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents"
+    },
+    {
+      "key": "H2HMem",
+      "source": "https://arxiv.org/abs/2606.09461",
+      "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human–Human Interactions"
+    },
+    {
+      "key": "OmniMemBench",
+      "source": "https://arxiv.org/abs/2611.41580",
+      "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory"
+    },
+    {
+      "key": "DeliverMem",
+      "source": "https://arxiv.org/abs/2609.32590",
+      "title": "Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents"
+    },
+    {
+      "key": "MMA-survey",
+      "source": "https://arxiv.org/abs/2610.19366",
+      "title": "Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory"
+    },
+    {
+      "key": "CMC-Bench",
+      "source": "https://aclanthology.org/2026.magmar-main.3/",
+      "title": "When Image and Text Disagree: Cross-Modal Evidence Conflict in Multimodal Retrieval-Augmented Generation"
+    },
+    {
+      "key": "CARGO-VL",
+      "source": "https://arxiv.org/abs/2608.04509",
+      "title": "CARGO-VL: Counterfactual Arbitration with Risk-Constrained Group Optimization for Vision–Language Models"
+    },
+    {
+      "key": "S2VA",
+      "source": "https://aclanthology.org/2026.findings-emnlp.479/",
+      "title": "Do Multimodal LLMs See Before They Read? Diagnosing Contextual Sycophancy"
+    },
+    {
+      "key": "KC-Triad",
+      "source": "https://arxiv.org/abs/2612.12306",
+      "title": "Seeing the Conflict, Choosing Wrong: Diagnosing Explicit Reasoning Under Multimodal Knowledge Conflict"
+    },
+    {
+      "key": "EviBench",
+      "source": "https://arxiv.org/abs/2611.39498",
+      "title": "EviBench: Multi-Modal Product Understanding under Missing and Conflicting Evidence"
+    },
+    {
+      "key": "Clash",
+      "source": "https://arxiv.org/abs/2511.19199v1",
+      "title": "Clash: A Benchmark for Cross-Modal Contradiction Detection"
+    },
+    {
+      "key": "CoRe-MMRAG",
+      "source": "https://aclanthology.org/2025.acl-long.1583/",
+      "title": "CoRe-MMRAG: Cross-Source Knowledge Reconciliation for Multimodal RAG"
+    },
+    {
+      "key": "MMMC",
+      "source": "https://proceedings.mlr.press/v267/zhang25dq.html",
+      "title": "Robust Multimodal Large Language Models Against Modality Conflict"
+    },
+    {
+      "key": "Arbitration",
+      "source": "https://arxiv.org/abs/2611.12883",
+      "title": "Beyond Modality Preference: Controlling Multimodal Arbitration under Modality Conflict in MLLMs"
+    }
+  ]
+}
