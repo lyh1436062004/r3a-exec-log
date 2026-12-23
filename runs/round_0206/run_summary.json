@@ -1,0 +1,30 @@
+{
+  "round": "round_0206",
+  "task": "修订单模态 S 技术路线图",
+  "project_files_changed": [],
+  "source_modified": false,
+  "main_output": "技术路线总体框架与系统模型构建_单模态S修订版.pptx",
+  "output_sha256": "dca94726659ba57923c961a32e49edfcba7e141616cb0cbcdc77fbe488155512",
+  "archive": "Only the revised slide and its notes are included in the one-slide deck.",
+  "archive_sha256": "30d44865c90730226ccbc8002575bc23a1ed9ee95c97ca4e3e39750cd337612a",
+  "outputs": [
+    "S_检索后文本记忆准入方法.pptx",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "checks": {
+    "powerpoint_open": true,
+    "only_slide2_and_its_notes_changed": true,
+    "text_blocks": 91,
+    "overflow": 0,
+    "text_intersections": 0,
+    "embedded_images_on_slide": 0,
+    "single_slide_render_identical": true
+  }
+}
