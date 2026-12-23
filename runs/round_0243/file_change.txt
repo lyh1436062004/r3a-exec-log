@@ -1,0 +1,4 @@
+A	runs/round_0243/logic_audit.md
+A	runs/round_0243/file_change.txt
+A	runs/round_0243/run_summary.json
+A	runs/round_0243/diff.txt

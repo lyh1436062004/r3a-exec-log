@@ -1,0 +1,20 @@
+{
+  "round": "round_0243",
+  "task": "Review dependencies and logical gaps in sections 3.2 and 3.3",
+  "scope": "Read-only review of proposal drafts. The only additions are the audit and the required round records.",
+  "project_files_changed": [],
+  "outputs": [
+    "logic_audit.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "source_word_sha256": "136ffb846cc92440a912c82bbf67ddda04eba83fd93301903fd0b46d8734909a",
+  "verification": [
+    "Both versions of 3.1 reviewed",
+    "Figures 5 and 6 checked by enumerating the two role assignments and four guide entries",
+    "Table 4 outcomes checked in all four conditions",
+    "No experiments or work on source documents"
+  ],
+  "time_utc": "2026-12-23T23:15:46.282394+00:00"
+}
