@@ -1,0 +1,55 @@
+diff --git a/runs/round_0247/SUMMARY.md b/runs/round_0247/SUMMARY.md
+new file mode 100644
+index 0000000..9f9a03f
+--- /dev/null
++++ b/runs/round_0247/SUMMARY.md
+@@ -0,0 +1,15 @@
++### （2）多模态场景
++
++在多模态场景下，本课题拟围绕跨模态记忆之间的冲突与协作，重点研究以下两个科学问题。
++
++**① 如何识别跨模态记忆之间的取代关系？**
++
++一方面，识别跨模态记忆之间的取代关系，需要区分图文表达方式或适用情境不同所造成的表面差异与记忆内容之间的真实冲突。文本通常通过名称及上下文指代对象，图像则往往借助局部标记和空间布局体现信息的归属。即使图文记忆涉及同一事件，二者也可能描述不同的对象、时段或情境。因此，如何判断不同模态的记忆是否在相同条件下对同一对象的同一属性给出了相互排斥的描述，是识别跨模态记忆真实冲突的关键。
++
++另一方面，即使图文记忆给出了相互排斥的结论，也难以仅凭内容上的矛盾确定哪条记忆取代了另一条。记忆的记录时间与其所述内容的生效时间可能并不一致，较晚上传的图像可能仍然反映原有安排，来自不同来源的记录也可能分别对应暂定方案与正式安排。因此，如何综合考虑记忆所述内容的生效时间、信息来源及不同记录之间的更正与更新关系，判断一条记忆是否对另一条记忆构成有效修正，进而确定当前问题应当以哪条记忆为依据，是识别跨模态记忆取代关系的关键。
++
++**② 如何正确组合不同模态的记忆，使其在推理过程中有效协作？**
++
++一方面，回答当前问题所需的信息可能分散于不同模态的记忆中，各项信息在推理过程中所起的作用及相互依赖的方式也有所不同。有些问题需要不同模态分别提供的条件同时成立，有些问题则需要先依据一种模态提供的线索确定所指对象，才能从另一种模态中获取与该对象有关的信息。因此，如何结合当前问题的具体需求，确定哪些信息需要同时使用，哪些信息是后续推理的前提，是识别跨模态记忆之间推理依赖关系的关键。
++
++另一方面，即使各模态提供的信息分别准确，且已明确哪些记忆需要共同使用，智能体仍可能在组合过程中混淆不同信息之间的对应关系。例如，文字通知中的组别和场次共同决定了用户在导向图中应当参照的条目，而该条目所属的区域又决定了适用于用户的方向指引。因此，如何在组合不同模态记忆的过程中保持各项条件之间的原有关联，使文本中的指代关系与图像中的空间关系正确衔接，是实现跨模态记忆有效协作的关键。
+diff --git a/runs/round_0247/file_change.txt b/runs/round_0247/file_change.txt
+new file mode 100644
+index 0000000..cb55ef8
+--- /dev/null
++++ b/runs/round_0247/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0247/SUMMARY.md
++A runs/round_0247/file_change.txt
++A runs/round_0247/run_summary.json
++A runs/round_0247/diff.txt
+diff --git a/runs/round_0247/run_summary.json b/runs/round_0247/run_summary.json
+new file mode 100644
+index 0000000..734daaf
+--- /dev/null
++++ b/runs/round_0247/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0247",
++  "date": "2026-12-24",
++  "task": "Develop the two multimodal scientific questions on supersession and cooperation using points 4, 5, 7 and 8",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " M": 9,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
