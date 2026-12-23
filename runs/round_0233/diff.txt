@@ -1,0 +1,53 @@
+diff --git a/runs/round_0233/SUMMARY.md b/runs/round_0233/SUMMARY.md
+new file mode 100644
+index 0000000..d66f092
+--- /dev/null
++++ b/runs/round_0233/SUMMARY.md
+@@ -0,0 +1,13 @@
++## 2.2 需要解决的关键科学问题
++
++### （1）如何判断记忆与问题之间的证据关系？
++
++在长期交互中，后续记录可能只更新某一属性的取值，使得同一条记忆中既有已失效的信息，也有仍然适用的内容。即使是同一项有效信息，也可能在一个问题中直接支持回答，在另一个问题中用于纠正错误前提。因此，如何结合当前问题的前提、待求属性及记忆的适用条件，准确判定记忆中各项内容的证据作用，是本课题需要解决的关键科学问题。
++
++### （2）如何判断跨模态记忆之间的冲突与协作关系？
++
++文本通常通过名称和上下文指代对象，图像则通过局部标记及空间布局呈现属性与对象的对应关系。对象错配可能造成表面冲突，而指向同一对象的图文记忆也可能在部分属性上相互矛盾，在其他方面相互补充。因此，如何结合文本指代、视觉属性归属及适用条件，识别跨模态记忆中并存的冲突与协作关系，是本课题需要解决的关键科学问题。
++
++### （3）如何实现不同模态记忆之间的有效协作？
++
++当回答所需的信息分散在文本与图像中时，有些条件需要在同一对象或事件上同时成立，有些推理则需要先依据文本线索定位图像区域，再根据区域内的空间关系推导结论。即使各项信息准确，组合不当仍可能引发幻觉。因此，如何依据跨模态证据间的依赖关系组织推理，并判定多条证据能否共同支持目标结论，是本课题需要解决的关键科学问题。
+diff --git a/runs/round_0233/file_change.txt b/runs/round_0233/file_change.txt
+new file mode 100644
+index 0000000..6bc4d37
+--- /dev/null
++++ b/runs/round_0233/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0233/SUMMARY.md
++A runs/round_0233/file_change.txt
++A runs/round_0233/run_summary.json
++A runs/round_0233/diff.txt
+diff --git a/runs/round_0233/run_summary.json b/runs/round_0233/run_summary.json
+new file mode 100644
+index 0000000..16b4c90
+--- /dev/null
++++ b/runs/round_0233/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0233",
++  "date": "2026-12-24",
++  "task": "Expand the three key scientific questions to roughly 150 Chinese characters each",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    " D": 29,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
