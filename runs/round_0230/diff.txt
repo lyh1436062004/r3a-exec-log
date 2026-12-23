@@ -1,0 +1,62 @@
+diff --git a/runs/round_0230/SUMMARY.md b/runs/round_0230/SUMMARY.md
+new file mode 100644
+index 0000000..f2edabc
+--- /dev/null
++++ b/runs/round_0230/SUMMARY.md
+@@ -0,0 +1,22 @@
++## A2 的关键技术难题
++
++**当文本记忆发生局部更新时，如何阻止智能体沿用已经失效的取值，同时保留推导当前结论所必需的历史依据？**
++
++这一难点位于第二阶段的三元组准入与第三阶段的证据重组之间。某个属性值已经不能描述现状，却可能仍然是解释更新语句所需的依据。若第二阶段直接剔除所有旧值，第三阶段可能无法完成推理，即使最初的检索结果已经包含全部必要证据。
++
++### 最小对照示例
++
++同一场评审会原定 14:00 至 16:00，问题为“调整后几点结束？”
++
++| 更新通知 | 应保留的依据 | 正确答案 |
++|---|---|---|
++| 改为 15:00 开始，结束时间不变 | 原结束时间 16:00 | 16:00 |
++| 改为 15:00 开始，会议时长不变 | 原起止时间之差为 2 小时 | 17:00 |
++
++第二种情况下，旧的起止时间都不能直接用于描述新安排，但如果没有提前算出原时长，就必须保留这两个旧值供计算。若把旧结束时间直接交给回答模型，存在误答 16:00 的风险。
++
++### 拟研究的方法与验证
++
++拟在证据准入时区分可直接支持当前结论的取值和仅供推导的历史依据，记录更新涉及的属性、明确保持不变的条件及其所依赖的原始记录。由程序按这些关系重组证据并核验结论，限制旧值的使用范围。
++
++拟固定检索结果中的原始记录及问题，仅改变更新通知中的保留条件，比较直接剔除旧值和按用途保留依据两种策略。统计成对问题均答对的比例，同时检查误用旧值和证据齐全时错误拒答的情况。该难点来自技术路线分析，尚未通过实验确定其在现有错误中的占比。
+diff --git a/runs/round_0230/file_change.txt b/runs/round_0230/file_change.txt
+new file mode 100644
+index 0000000..5e35cda
+--- /dev/null
++++ b/runs/round_0230/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0230/SUMMARY.md
++A runs/round_0230/file_change.txt
++A runs/round_0230/run_summary.json
++A runs/round_0230/diff.txt
+diff --git a/runs/round_0230/run_summary.json b/runs/round_0230/run_summary.json
+new file mode 100644
+index 0000000..8ab96e8
+--- /dev/null
++++ b/runs/round_0230/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0230",
++  "date": "2026-12-24",
++  "task": "Analyze the technical challenge of retaining historical evidence after partial updates",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
