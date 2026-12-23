@@ -1,0 +1,17 @@
+{
+  "round": "round_0195",
+  "task": "区分三元组筛选与按问题重组证据并核验充分性",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "evidence_recombination.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
