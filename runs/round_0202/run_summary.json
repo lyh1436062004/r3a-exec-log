@@ -1,0 +1,37 @@
+{
+  "round": "round_0202",
+  "task": "GraphMemix and VGOQ primary-source review for a fixed-pool image-text memory plugin",
+  "timestamp_utc": "2026-12-23 13:39:37 UTC",
+  "scope": "Research design only. No changes to project code, decks, retriever, memory store, or model configuration.",
+  "methods": [
+    "Verify GraphMemix arXiv v1 sections 3-4 and Appendix A against public scripts and separate ATM-Hard extension at 1dccda9f041283350d45ae515f5196d702cb35cf.",
+    "Read VGOQ CVPR 2026 paper and supplementary material. No official pretrained VGOQ checkpoint located on project and author pages.",
+    "Map source-linked facts, B1 admissibility and B2 chain/condition composition into the existing three stages."
+  ],
+  "checks": {
+    "test": "in-memory exhaustive synthetic layout logic check",
+    "input": "Structured rows only. No image inference or benchmark.",
+    "layouts": 24,
+    "extra_direction_by_group": 16,
+    "extra_direction_by_panel": 8,
+    "extra_direction_by_same_session_row": 0,
+    "swap_arrow_and_reorder_checks": "passed",
+    "model_results": null
+  },
+  "outputs": [
+    "runs/round_0202/graphmemix_b1_b2.md"
+  ],
+  "modified_project_files": [],
+  "preexisting_worktree": {
+    "modified": 9,
+    "deleted": 29,
+    "untracked": 177
+  },
+  "source_links": [
+    "https://arxiv.org/html/2608.26983v1",
+    "https://github.com/memorax-ai/graphmemix",
+    "https://martin-ev.github.io/vgoq/",
+    "https://github.com/martin-ev/vgoq",
+    "https://huggingface.co/martin-ev"
+  ]
+}
