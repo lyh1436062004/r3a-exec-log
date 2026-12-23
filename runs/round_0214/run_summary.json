@@ -1,0 +1,27 @@
+{
+  "round": "round_0214",
+  "task": "Condense the three-stage multimodal evidence use design into one editable slide",
+  "summary": "沿用 S 的三阶段结构，图文片段共同建图，B1 按条件准入，B2 依据局部依赖关系进行互补匹配或链式推理，逐项核验回答范围。",
+  "simplifications": [
+    "共享一张候选证据图",
+    "按局部依赖组合，省去整题协作类型分类",
+    "只对新增或受影响的分歧复用冲突判定规则"
+  ],
+  "scope": "One separate slide and its preview. The source deck, agent memory and retrieval code are unchanged. No experiment was run.",
+  "outputs": [
+    "图文记忆使用_技术路线精简版.pptx",
+    "preview.png"
+  ],
+  "checks": {
+    "slides": 1,
+    "native_shapes": 99,
+    "editable_texts": 43,
+    "embedded_images": 0,
+    "bounds_ok": true,
+    "powerpoint_render_reviewed": true
+  },
+  "sha256": {
+    "图文记忆使用_技术路线精简版.pptx": "1bb720d95d89e89cfda78c4779917204f3164c2c20b641bc23fe72c2604aad7e",
+    "preview.png": "62c8335754a8b693bade0e3f2372b4b020164251eeee29f92889fb7951ad8735"
+  }
+}
