@@ -1,0 +1,6 @@
+M local report DOCX, section V only. No changes to source PPTX or project code.
+A local backup of original DOCX. Documents are excluded from the public log.
+A runs/round_0193/verification.md
+A runs/round_0193/run_summary.json
+A runs/round_0193/file_change.txt
+A runs/round_0193/diff.txt

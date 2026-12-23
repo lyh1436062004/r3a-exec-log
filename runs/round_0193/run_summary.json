@@ -1,0 +1,29 @@
+{
+  "round": "round_0193",
+  "task": "按单页演示更新学位论文工作计划并填写起止日期",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "workspace_status_changed": false,
+  "experiments": false,
+  "local_document_scope": "DOCX section V work plan and expected outcomes",
+  "slides_changed": false,
+  "backup_local": true,
+  "checks": {
+    "periods": 9,
+    "max_months_per_period": 3,
+    "consecutive_dates": true,
+    "same_layout_outside_scope": true,
+    "pages_compared": 46,
+    "unchanged_pages": 45
+  },
+  "outputs": [
+    "verification.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

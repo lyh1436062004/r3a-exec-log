@@ -1,0 +1,67 @@
+diff --git a/runs/round_0193/file_change.txt b/runs/round_0193/file_change.txt
+new file mode 100644
+index 0000000..c2a9a6b
+--- /dev/null
++++ b/runs/round_0193/file_change.txt
+@@ -0,0 +1,6 @@
++M local report DOCX, section V only. No changes to source PPTX or project code.
++A local backup of original DOCX. Documents are excluded from the public log.
++A runs/round_0193/verification.md
++A runs/round_0193/run_summary.json
++A runs/round_0193/file_change.txt
++A runs/round_0193/diff.txt
+diff --git a/runs/round_0193/run_summary.json b/runs/round_0193/run_summary.json
+new file mode 100644
+index 0000000..8db4736
+--- /dev/null
++++ b/runs/round_0193/run_summary.json
+@@ -0,0 +1,29 @@
++{
++  "round": "round_0193",
++  "task": "按单页演示更新学位论文工作计划并填写起止日期",
++  "project_files_changed": [],
++  "workspace_status_counts": {
++    " M": 9,
++    " D": 29,
++    "??": 177
++  },
++  "workspace_status_changed": false,
++  "experiments": false,
++  "local_document_scope": "DOCX section V work plan and expected outcomes",
++  "slides_changed": false,
++  "backup_local": true,
++  "checks": {
++    "periods": 9,
++    "max_months_per_period": 3,
++    "consecutive_dates": true,
++    "same_layout_outside_scope": true,
++    "pages_compared": 46,
++    "unchanged_pages": 45
++  },
++  "outputs": [
++    "verification.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
+diff --git a/runs/round_0193/verification.md b/runs/round_0193/verification.md
+new file mode 100644
+index 0000000..ad1a442
+--- /dev/null
++++ b/runs/round_0193/verification.md
+@@ -0,0 +1,14 @@
++# 学位论文工作计划表核验
++
++根据单页演示中的研究任务和成果安排更新文档第五节。保留原生三列表格、表头、行高、模板备注及其他章节。
++
++| 核验项目 | 结果 |
++| --- | --- |
++| 工作计划 | 9 个阶段，均填写起止日期 |
++| 时间范围 | 按月初、月末填写，连续且无重叠，每阶段最多 3 个月 |
++| 成果 | 每行包含可验收的成果及数量，表后补入总体目标 |
++| WPS 分页 | 修改前后共 46 页，计划表、成果汇总和备注同页 |
++| 变动范围 | 第五节所在页有变化，其余 45 页渲染比对一致 |
++| 文件完整性 | 仅正文 XML 内容发生变化，媒体、字体等其他 38 个部件解包内容未变 |
++
++原始演示、文档及备份均保留在本地。
