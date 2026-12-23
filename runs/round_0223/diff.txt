@@ -1,0 +1,45 @@
+diff --git a/runs/round_0223/SUMMARY.md b/runs/round_0223/SUMMARY.md
+new file mode 100644
+index 0000000..01a3e60
+--- /dev/null
++++ b/runs/round_0223/SUMMARY.md
+@@ -0,0 +1,5 @@
++# 三、研究内容
++
++## 1. 研究目标
++
++面向智能体在长期交互中利用文本、图像等历史信息回答问题的场景，本课题旨在缓解记忆使用不当引发的回答幻觉，构建适用于不同记忆系统的记忆使用增强框架。具体而言，本课题重点关注回答所需证据已检索齐全时智能体仍可能产生幻觉的问题，首先在文本记忆场景下研究基于证据关系的记忆使用优化方法，明确历史信息对当前问题的适用范围及其能够支持的结论。在此基础上，面向图文记忆场景，结合文本指代与图像区域之间的对应关系，研究跨模态记忆冲突消解与证据协作方法，使智能体能够在图文信息存在分歧时判断哪些内容可以采信，在必要信息分散于不同模态时准确关联并综合利用相关证据。通过上述研究，力求在保持原有记忆库、检索器及候选证据集合不变的条件下，减少缺乏依据的断言和对有效信息的遗漏，提高智能体在长期交互中回答问题的可靠性与完整性。
+diff --git a/runs/round_0223/file_change.txt b/runs/round_0223/file_change.txt
+new file mode 100644
+index 0000000..e98a1b7
+--- /dev/null
++++ b/runs/round_0223/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0223/SUMMARY.md
++A runs/round_0223/file_change.txt
++A runs/round_0223/run_summary.json
++A runs/round_0223/diff.txt
+diff --git a/runs/round_0223/run_summary.json b/runs/round_0223/run_summary.json
+new file mode 100644
+index 0000000..0d6bcfe
+--- /dev/null
++++ b/runs/round_0223/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0223",
++  "date": "2026-12-24",
++  "task": "Draft the research objective for multimodal memory hallucination mitigation",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " D": 29,
++    " M": 9
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
