@@ -1,0 +1,17 @@
+{
+  "round": "round_0194",
+  "task": "澄清整条记忆的关系判断、属性取值及三元组准入",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage2_relation_scope.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
