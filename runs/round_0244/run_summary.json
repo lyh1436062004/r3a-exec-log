@@ -1,0 +1,18 @@
+{
+  "round": "round_0244",
+  "date": "2026-12-24",
+  "task": "Separate multimodal conflict and cooperation into two difficulty-challenge pairs",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " D": 29,
+    "??": 177,
+    " M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ]
+}
