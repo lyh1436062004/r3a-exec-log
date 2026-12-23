@@ -1,0 +1,14 @@
+{
+  "round": "round_0213",
+  "task": "Clarify the theoretical status of the three-stage B1/B2 design",
+  "scope": "Discussion only. No new experiments or edits to slides or project files.",
+  "project_files_changed": [],
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "assessment": "The design covers the named problems at the mechanism level. Conditional consistency does not establish inference completeness, minimality or superiority over alternatives.",
+  "boundary_case": "If an image is guaranteed to contain exactly A17 and B08 once each and the right robot is identified as B08, a unique assignment implies A17 is the left robot even when its plate is hidden. The rules must specify whether such inference by elimination is in scope. Without a complete roster this inference need not hold.",
+  "time_utc": "2026-12-23T18:13:18.453393+00:00"
+}
