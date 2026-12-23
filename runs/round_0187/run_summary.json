@@ -1,0 +1,17 @@
+{
+  "round": "round_0187",
+  "task": "讨论 Stage 3 逐项核验问题前提与待答属性",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "stage3_scope.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
