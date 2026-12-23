@@ -1,0 +1,17 @@
+{
+  "round": "round_0197",
+  "task": "讨论将事件归属表示为三元组属性与按场次分组",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "event_membership.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
