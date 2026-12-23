@@ -1,0 +1,1 @@
+Design clarification and in-memory example only. No project changes.
