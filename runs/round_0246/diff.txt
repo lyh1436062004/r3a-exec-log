@@ -1,0 +1,47 @@
+diff --git a/runs/round_0246/SUMMARY.md b/runs/round_0246/SUMMARY.md
+new file mode 100644
+index 0000000..834ca78
+--- /dev/null
++++ b/runs/round_0246/SUMMARY.md
+@@ -0,0 +1,7 @@
++### （1）单模态场景
++
++在单模态场景下，本课题拟解决的核心科学问题是**如何确定记忆的使用方式与适用范围？**
++
++**一是依据记忆与问题之间的证据关系，确定记忆的使用方式。** 与当前问题语义相关的记忆，可能因时间推移、情境变化或后续修正而部分失效。即使同一项记忆内容仍然有效，其作用也会随问题的变化而改变。例如，“例会已改至周六”可以直接回答“例会改到哪一天”，也可以反驳“周五的例会在哪里召开”中隐含的时间前提。因此，需要明确记忆与当前问题的相关性、记忆在所问时间和情境下的有效性，以及有效信息对问题前提的支持或反驳关系，进而判断哪些内容可直接用于作答，哪些内容可用于核实或纠正问题前提。
++
++**二是依据证据的充分性，确定记忆的适用范围。** 回答同一问题所涉及的各项结论，可能需要不同的证据支持。例如，改期通知中“地点不变”的表述只有与原会场记录相结合，才能确定改期后的会议地点。若缺少原会场记录，或不同记录对会场的描述相互矛盾且无法判断哪一项仍然有效，智能体仍可纠正会议日期，却无法确定会议地点。因此，需要明确各项结论成立所需的条件，判断现有记忆是否完整覆盖这些条件、相关内容是否相互一致，以及尚存的分歧会影响哪些结论，从而确定现有证据能够支持的回答范围。
+diff --git a/runs/round_0246/file_change.txt b/runs/round_0246/file_change.txt
+new file mode 100644
+index 0000000..7dc0dbd
+--- /dev/null
++++ b/runs/round_0246/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0246/SUMMARY.md
++A runs/round_0246/file_change.txt
++A runs/round_0246/run_summary.json
++A runs/round_0246/diff.txt
+diff --git a/runs/round_0246/run_summary.json b/runs/round_0246/run_summary.json
+new file mode 100644
+index 0000000..a0fac2b
+--- /dev/null
++++ b/runs/round_0246/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0246",
++  "date": "2026-12-24",
++  "task": "Draft the single-modality scientific question on evidence roles and sufficiency",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    "??": 177,
++    " M": 9,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
