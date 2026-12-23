@@ -1,0 +1,27 @@
+{
+  "round": "round_0201",
+  "task": "修订开题报告中研究背景与现实需求小节",
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "workspace_status_changed": false,
+  "experiments": false,
+  "local_document_scope": "One subsection of the original DOCX",
+  "backup_local": true,
+  "checks": {
+    "policy_records": 2,
+    "usage_examples": 5,
+    "unchanged_pages": 45,
+    "pages_total": 46,
+    "citation_bookmarks_preserved": true
+  },
+  "outputs": [
+    "verification.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

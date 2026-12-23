@@ -1,0 +1,6 @@
+M local DOCX research background subsection only. Source presentation and separate copy unchanged.
+A local pre-edit backup. Report files excluded from this public log.
+A runs/round_0201/verification.md
+A runs/round_0201/run_summary.json
+A runs/round_0201/file_change.txt
+A runs/round_0201/diff.txt

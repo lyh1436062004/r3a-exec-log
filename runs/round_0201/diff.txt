@@ -1,0 +1,61 @@
+diff --git a/runs/round_0201/file_change.txt b/runs/round_0201/file_change.txt
+new file mode 100644
+index 0000000..3341dbf
+--- /dev/null
++++ b/runs/round_0201/file_change.txt
+@@ -0,0 +1,6 @@
++M local DOCX research background subsection only. Source presentation and separate copy unchanged.
++A local pre-edit backup. Report files excluded from this public log.
++A runs/round_0201/verification.md
++A runs/round_0201/run_summary.json
++A runs/round_0201/file_change.txt
++A runs/round_0201/diff.txt
+diff --git a/runs/round_0201/run_summary.json b/runs/round_0201/run_summary.json
+new file mode 100644
+index 0000000..b54817b
+--- /dev/null
++++ b/runs/round_0201/run_summary.json
+@@ -0,0 +1,27 @@
++{
++  "round": "round_0201",
++  "task": "修订开题报告中研究背景与现实需求小节",
++  "project_files_changed": [],
++  "workspace_status_counts": {
++    " M": 9,
++    " D": 29,
++    "??": 177
++  },
++  "workspace_status_changed": false,
++  "experiments": false,
++  "local_document_scope": "One subsection of the original DOCX",
++  "backup_local": true,
++  "checks": {
++    "policy_records": 2,
++    "usage_examples": 5,
++    "unchanged_pages": 45,
++    "pages_total": 46,
++    "citation_bookmarks_preserved": true
++  },
++  "outputs": [
++    "verification.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
+diff --git a/runs/round_0201/verification.md b/runs/round_0201/verification.md
+new file mode 100644
+index 0000000..afdf755
+--- /dev/null
++++ b/runs/round_0201/verification.md
+@@ -0,0 +1,10 @@
++# 研究背景与现实需求修订核验
++
++修订范围为开题报告选题依据中的第一小节。开头补充政策背景，说明智能体持续执行任务对记忆的需求，以五种误用表现引出研究目标。
++
++- 对照[国务院文件](https://www.miit.gov.cn/xwfb/szyw/art/2025/art_f8bd63905b384841a84e643c1b9455c7.html)和[三部门实施意见](https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm)核对政策表述。
++- 保留原文献编号、上标、书签及引用链接。政策文献在正文中提前出现。
++- WPS 修改前后均为 46 页。仅正文第一页有变化，其他 45 页的文本和渲染比对一致。
++- 文档其余段落、媒体、字体及其他部件保持不变。副本和演示文稿未修改。
++
++原始文档、修改后的文档和备份均保留在本地。
