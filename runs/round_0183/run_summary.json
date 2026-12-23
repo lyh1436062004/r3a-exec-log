@@ -1,0 +1,23 @@
+{
+  "round": "round_0183",
+  "task": "核对单模态 S 路线中关系标注的生成位置",
+  "consulted": [
+    "runs/round_0170/a2_b1_correction.md",
+    "脚本/longmemeval_flash_v1/a2_schema.py",
+    "脚本/longmemeval_flash_v1/a2_stage1_estimator.py",
+    "outputs/a2_abc_20261221/prepare.py",
+    "outputs/a2_abc_20261221/abc_gate.py"
+  ],
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "s_fact_relations.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
