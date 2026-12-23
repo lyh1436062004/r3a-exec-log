@@ -1,0 +1,11 @@
+{
+  "round": "round_0209",
+  "task": "Distinguish shared text memory operations from image-text correspondence requirements in B1 and B2",
+  "scope": "Conceptual assessment of S, B1 and B2. No edits to slides, code, or experiment data.",
+  "outputs": [
+    "s_b1_b2_scope.md"
+  ],
+  "project_files_changed": [],
+  "verification": "Verified S slide 2 and evidence graph slides 3 through 5. No experiments run.",
+  "time_utc": "2026-12-23T16:42:31.681480+00:00"
+}
