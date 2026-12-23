@@ -1,0 +1,1 @@
+Conceptual clarification and in-memory example. No project changes.
