@@ -1,0 +1,17 @@
+{
+  "round": "round_0207",
+  "task": "核对 WPS 打开的单模态修订版及其页码",
+  "experiments": false,
+  "project_files_changed": [],
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 177
+  },
+  "outputs": [
+    "slide_version_check.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
