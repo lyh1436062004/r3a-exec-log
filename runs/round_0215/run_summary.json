@@ -1,0 +1,19 @@
+{
+  "round": "round_0215",
+  "task": "Check conditional consistency of the compact three-stage B1/B2 design",
+  "scope": "Theory only. Reviewed the slide and notes against earlier evidence-use checks. No project files changed or model runs.",
+  "project_files_changed": [],
+  "assessment": "The three tasks remain distinct if provenance, applicability and dependencies survive simplification. A one-pass hard filter or premature exit on a direct answer can miss conflicts that only become comparable after linking.",
+  "checks": [
+    "Keep candidates needed for linking and separate incompatible versions.",
+    "Use combinations to expose new comparisons. Reuse B1 on affected claims and revisit dependent conclusions, including alternate support.",
+    "For a definite direction, require support in all remaining relevant cases with justified coverage and no unresolved applicable counterevidence. An unknown direction is not a vote for the other case."
+  ],
+  "counterexample": "Text assigns C17 to group B in the afternoon and another note says left. Signage assigns that group and time to the right. If both directions refer to the same event and exit, the discrepancy emerges after joining, so a direct answer must wait.",
+  "outputs": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "time_utc": "2026-12-23T18:31:16.094623+00:00"
+}
