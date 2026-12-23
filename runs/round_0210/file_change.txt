@@ -1,0 +1,4 @@
+A	runs/round_0210/multimodal_logic_review.md
+A	runs/round_0210/run_summary.json
+A	runs/round_0210/file_change.txt
+A	runs/round_0210/diff.txt
