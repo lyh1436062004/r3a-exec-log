@@ -1,0 +1,51 @@
+diff --git a/runs/round_0220/SUMMARY.md b/runs/round_0220/SUMMARY.md
+new file mode 100644
+index 0000000..d06e792
+--- /dev/null
++++ b/runs/round_0220/SUMMARY.md
+@@ -0,0 +1,11 @@
++# 研究意义
++
++| 研究内容 | 理论意义 | 实际应用意义 |
++|---|---|---|
++| 文本记忆使用优化 | 深化对文本记忆使用幻觉成因的认识 | 提高长期交互中记忆使用的准确性 |
++| 跨模态冲突消除 | 揭示跨模态记忆冲突对信息采信的影响 | 降低智能体误信冲突信息的风险 |
++| 跨模态证据协作 | 阐明跨模态信息互补在联合推理中的作用 | 提高多源信息联合推理的可靠性 |
++
++## 理论意义
++
++本课题从长期记忆使用的角度探讨智能体回答幻觉的成因，有助于解释智能体在获得相关记忆后仍可能得出错误结论的现象。通过进一步考察不同模态信息之间的冲突与互补关系，本研究有助于阐明多模态信息交互对智能体判断与推理的影响，为理解长期记忆在智能体可靠推理中的作用提供理论依据。
+diff --git a/runs/round_0220/file_change.txt b/runs/round_0220/file_change.txt
+new file mode 100644
+index 0000000..9571d6a
+--- /dev/null
++++ b/runs/round_0220/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0220/SUMMARY.md
++A runs/round_0220/file_change.txt
++A runs/round_0220/run_summary.json
++A runs/round_0220/diff.txt
+diff --git a/runs/round_0220/run_summary.json b/runs/round_0220/run_summary.json
+new file mode 100644
+index 0000000..082f0c3
+--- /dev/null
++++ b/runs/round_0220/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0220",
++  "date": "2026-12-24",
++  "task": "Summarize theoretical significance independently of implementation details",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ]
++}
