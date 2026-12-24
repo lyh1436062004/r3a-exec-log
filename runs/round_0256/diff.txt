@@ -1,0 +1,64 @@
+diff --git a/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png b/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png
+new file mode 100644
+index 0000000..ab4efe7
+Binary files /dev/null and b/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png differ
+diff --git a/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx b/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx
+new file mode 100644
+index 0000000..f43353f
+Binary files /dev/null and b/runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx differ
+diff --git a/runs/round_0256/file_change.txt b/runs/round_0256/file_change.txt
+new file mode 100644
+index 0000000..6011596
+--- /dev/null
++++ b/runs/round_0256/file_change.txt
+@@ -0,0 +1,6 @@
++A	runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx
++A	runs/round_0256/B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png
++A	runs/round_0256/多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx
++A	runs/round_0256/file_change.txt
++A	runs/round_0256/run_summary.json
++A	runs/round_0256/diff.txt
+diff --git a/runs/round_0256/run_summary.json b/runs/round_0256/run_summary.json
+new file mode 100644
+index 0000000..4010031
+--- /dev/null
++++ b/runs/round_0256/run_summary.json
+@@ -0,0 +1,34 @@
++{
++  "round": "round_0256",
++  "task": "Redraw B2 as an editable method diagram matching B1, without examples on the B2 slide.",
++  "scope": "New one-slide deck, its 4K preview and a revised full copy with only slide 4 and its speaker notes replaced. No prior files changed.",
++  "project_files_changed": [],
++  "outputs": [
++    "B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx",
++    "B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png",
++    "多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "verification": {
++    "wps_rendered": true,
++    "standalone_slides": 1,
++    "full_slides": 4,
++    "b2_embedded_images": 0,
++    "b2_shapes": 89,
++    "b2_connectors": 50,
++    "full_pages_1_2_3_unchanged": true,
++    "standalone_equals_slide_4": true,
++    "preview_pixels": [
++      3840,
++      2160
++    ]
++  },
++  "sha256": {
++    "B2_跨模态记忆协作与联合证据充分性核验_技术路线图.pptx": "325a2c62633f02a788080bebe7772e4461ed09d7f42de9b8fbe1aa3420f82d0f",
++    "B2_跨模态记忆协作与联合证据充分性核验_技术路线图.png": "35160e7b7d9647d23226099c6a580d4ce31a142c46998bf35735474c2540494a",
++    "多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx": "47ca0bfb730aa5d73c5e0bb9886ea41c1b7833a0da07b7f0933a648060896858"
++  },
++  "time_utc": "2026-12-24T01:16:27.612487+00:00"
++}
+diff --git a/runs/round_0256/多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx b/runs/round_0256/多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx
+new file mode 100644
+index 0000000..b092817
+Binary files /dev/null and b/runs/round_0256/多模态记忆使用幻觉缓解技术路线_B1与B2重绘版.pptx differ
