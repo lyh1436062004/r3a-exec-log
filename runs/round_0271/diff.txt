@@ -1,0 +1,31 @@
+diff --git a/runs/round_0271/file_change.txt b/runs/round_0271/file_change.txt
+new file mode 100644
+index 0000000..82b71b6
+--- /dev/null
++++ b/runs/round_0271/file_change.txt
+@@ -0,0 +1,3 @@
++A	runs/round_0271/file_change.txt
++A	runs/round_0271/run_summary.json
++A	runs/round_0271/diff.txt
+diff --git a/runs/round_0271/run_summary.json b/runs/round_0271/run_summary.json
+new file mode 100644
+index 0000000..6de1006
+--- /dev/null
++++ b/runs/round_0271/run_summary.json
+@@ -0,0 +1,16 @@
++{
++  "round": "round_0271",
++  "task": "Clarify the VGOQ relevance score.",
++  "result": "Image-level relevance is separate from segmentation and does not certify evidence reliability. Discussed its optional use in processing order.",
++  "references": [
++    "https://martin-ev.github.io/vgoq/"
++  ],
++  "scope": "Conceptual clarification only. No changes to research files or presentations.",
++  "project_files_changed": [],
++  "outputs": [
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "time_utc": "2026-12-24T06:00:36.967449+00:00"
++}
