@@ -1,0 +1,5 @@
+Presentation-only change to local proposal
+- 27 outer rows in first affected section, 119 in second
++ One continuous outer cell per affected section
++ Paragraph spacing and heading pagination settings for intact diagrams and algorithms
+  Text, equations, data tables and outside border settings unchanged

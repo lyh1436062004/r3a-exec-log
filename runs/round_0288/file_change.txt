@@ -1,0 +1,3 @@
+Updated the local revised DOCX in place and created a pre-edit backup.
+No changes to project files or original manuscript.
+Added four execution log files.

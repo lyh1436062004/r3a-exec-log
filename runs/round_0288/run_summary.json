@@ -1,0 +1,32 @@
+{
+  "round": "round_0288",
+  "date": "2026-12-24",
+  "task": "Restore continuous paragraphs within the original proposal borders",
+  "outer_row_counts_before": [
+    27,
+    119
+  ],
+  "outer_row_counts_after": [
+    1,
+    1
+  ],
+  "rendered_pages": 39,
+  "inline_tables_preserved": 15,
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " D": 29,
+    " M": 9,
+    "??": 178
+  },
+  "private_local_outputs": [
+    "Updated proposal DOCX",
+    "Pre-edit backup"
+  ],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
