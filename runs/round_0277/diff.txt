@@ -1,0 +1,28 @@
+diff --git a/runs/round_0277/file_change.txt b/runs/round_0277/file_change.txt
+new file mode 100644
+index 0000000..ab94ad2
+--- /dev/null
++++ b/runs/round_0277/file_change.txt
+@@ -0,0 +1,3 @@
++A	runs/round_0277/file_change.txt
++A	runs/round_0277/run_summary.json
++A	runs/round_0277/diff.txt
+diff --git a/runs/round_0277/run_summary.json b/runs/round_0277/run_summary.json
+new file mode 100644
+index 0000000..bea31a4
+--- /dev/null
++++ b/runs/round_0277/run_summary.json
+@@ -0,0 +1,13 @@
++{
++  "round": "round_0277",
++  "task": "Propose evidence-to-evidence relation labels for a shared graph.",
++  "result": "Separate reference and structural links from updates and incompatibility. Identify complementary conditions and chained dependencies relative to the question at inference time.",
++  "scope": "Conceptual clarification only. No changes to research files or presentations.",
++  "project_files_changed": [],
++  "outputs": [
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "time_utc": "2026-12-24T06:38:34.180632+00:00"
++}
