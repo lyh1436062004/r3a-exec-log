@@ -1,0 +1,28 @@
+diff --git a/runs/round_0264/file_change.txt b/runs/round_0264/file_change.txt
+new file mode 100644
+index 0000000..93d69a1
+--- /dev/null
++++ b/runs/round_0264/file_change.txt
+@@ -0,0 +1,3 @@
++A	runs/round_0264/file_change.txt
++A	runs/round_0264/run_summary.json
++A	runs/round_0264/diff.txt
+diff --git a/runs/round_0264/run_summary.json b/runs/round_0264/run_summary.json
+new file mode 100644
+index 0000000..f021bc7
+--- /dev/null
++++ b/runs/round_0264/run_summary.json
+@@ -0,0 +1,13 @@
++{
++  "round": "round_0264",
++  "task": "Explain the same-object question on a dashed edge.",
++  "result": "Two evidence units may refer to the same person or object. The label describes a proposed link, which must be verified before transferring attributes.",
++  "scope": "Conversational clarification only. No presentation, research file or code changes.",
++  "project_files_changed": [],
++  "outputs": [
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "time_utc": "2026-12-24T03:39:44.396583+00:00"
++}
