@@ -1,0 +1,3 @@
+Local output: one revised presentation saved alongside the source. Original retained.
+No project code or source documents changed.
+Log additions: run_summary.json, file_change.txt, diff.txt, verification.json.

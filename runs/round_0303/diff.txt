@@ -1,0 +1,9 @@
+Local presentation revision (structural summary)
+  1-14 unchanged, including notes
+  15 updated section introduction in notes
+- 16-18 original implementation section
++ 16 preliminary work and resources, editable chart
++ 17 evaluation protocol and controlled comparisons
++ 18 practical challenges and mitigations
++ 19 nine-period schedule and deliverables
+  19 -> 20 closing slide retained with revised notes

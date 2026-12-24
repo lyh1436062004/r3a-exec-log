@@ -1,0 +1,51 @@
+{
+  "output_sha256": "235d88375eaad93a04f097480c8acc4ec51b87c942200fe9a2f2eae9b2078d4c",
+  "slides_before": 19,
+  "slides_after": 20,
+  "unchanged_slide_content": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20
+  ],
+  "updated_notes": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "render_check": {
+    "application": "WPS",
+    "slides": [
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "chart_matches_embedded_workbook": true,
+  "schedule_rows_matched_to_report": 9,
+  "navigation_checked": [
+    2,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "package_relationships_valid": true
+}
