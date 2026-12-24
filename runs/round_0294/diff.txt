@@ -1,0 +1,45 @@
+diff --git a/runs/round_0294/file_change.txt b/runs/round_0294/file_change.txt
+new file mode 100644
+index 0000000..9a5a2b2
+--- /dev/null
++++ b/runs/round_0294/file_change.txt
+@@ -0,0 +1,5 @@
++A	runs/round_0294/技术路线总体框架与系统模型构建_跨模态双板块.pptx
++A	runs/round_0294/技术路线四页合辑_总体框架与三项方法.pptx
++A	runs/round_0294/file_change.txt
++A	runs/round_0294/run_summary.json
++A	runs/round_0294/diff.txt
+diff --git a/runs/round_0294/run_summary.json b/runs/round_0294/run_summary.json
+new file mode 100644
+index 0000000..e4ba76c
+--- /dev/null
++++ b/runs/round_0294/run_summary.json
+@@ -0,0 +1,20 @@
++{
++  "round": "round_0294",
++  "task": "Create the two-panel cross-modal overview using the supplied defense slide design.",
++  "result": "Editable single-slide overview with an enlarged memory-use control plugin and a C17 example across alignment and collaboration, plus a four-slide bundle.",
++  "verification": "WPS rendering verified for all four slides. No text missing from the overview. Byte-identical slide and notes XML and pixel-identical rendering of the three prior slides.",
++  "scope": "New presentations only. No existing files modified.",
++  "project_files_changed": [],
++  "outputs": [
++    "技术路线总体框架与系统模型构建_跨模态双板块.pptx",
++    "技术路线四页合辑_总体框架与三项方法.pptx",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "sha256": {
++    "技术路线总体框架与系统模型构建_跨模态双板块.pptx": "b6f5d8a15a68f0e035e566ceb21f5a72a6516ec48f4c1cfa863ea115026b3939",
++    "技术路线四页合辑_总体框架与三项方法.pptx": "7311f241b9225d04fa0d680ceadb8ce841c796021fdda4cce4057e157b7cfa2d"
++  },
++  "time_utc": "2026-12-24T14:58:04.973984+00:00"
++}
+diff --git a/runs/round_0294/技术路线四页合辑_总体框架与三项方法.pptx b/runs/round_0294/技术路线四页合辑_总体框架与三项方法.pptx
+new file mode 100644
+index 0000000..d2ffa5d
+Binary files /dev/null and b/runs/round_0294/技术路线四页合辑_总体框架与三项方法.pptx differ
+diff --git a/runs/round_0294/技术路线总体框架与系统模型构建_跨模态双板块.pptx b/runs/round_0294/技术路线总体框架与系统模型构建_跨模态双板块.pptx
+new file mode 100644
+index 0000000..c41c7bf
+Binary files /dev/null and b/runs/round_0294/技术路线总体框架与系统模型构建_跨模态双板块.pptx differ
