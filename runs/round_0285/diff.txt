@@ -1,0 +1,49 @@
+diff --git a/runs/round_0285/SUMMARY.md b/runs/round_0285/SUMMARY.md
+new file mode 100644
+index 0000000..2cd1a60
+--- /dev/null
++++ b/runs/round_0285/SUMMARY.md
+@@ -0,0 +1,9 @@
++## 开题聚焦的问题
++
++本课题聚焦于智能体在长期交互中的记忆使用幻觉。即使回答问题所需的证据已经检索齐全，智能体仍可能因误用记忆而给出与有效证据相矛盾或超出证据支持范围的回答。本课题研究如何在保持记忆库、检索器和本次检索结果不变的条件下，缓解这类幻觉。
++
++- 文本记忆使用。判断哪些内容在当前情境下仍然适用，能够支持哪些结论。
++- 跨模态记忆冲突。判断图文记录中哪些内容已被取代，避免采信失效信息。
++- 跨模态记忆协作。正确关联分散在图文中的必要信息，避免将不同对象、场次或版本的内容错误组合。
++
++例如，复试表显示 C17 属于 B 组上午场，已生效的更正通知将其改到下午场，组别不变。导向牌显示 B 组上午向左，下午向右。三条记录均已检索到，智能体却沿用旧场次，回答“向左”。这说明检索齐全并不能保证记忆使用正确。
+diff --git a/runs/round_0285/file_change.txt b/runs/round_0285/file_change.txt
+new file mode 100644
+index 0000000..f408573
+--- /dev/null
++++ b/runs/round_0285/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0285/SUMMARY.md
++A runs/round_0285/run_summary.json
++A runs/round_0285/file_change.txt
++A runs/round_0285/diff.txt
+diff --git a/runs/round_0285/run_summary.json b/runs/round_0285/run_summary.json
+new file mode 100644
+index 0000000..be538b7
+--- /dev/null
++++ b/runs/round_0285/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0285",
++  "date": "2026-12-24",
++  "task": "State the proposal focus on memory use hallucinations given complete retrieval",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " D": 29,
++    " M": 9,
++    "??": 177
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
