@@ -1,0 +1,16 @@
+{
+  "round": "round_0270",
+  "task": "Explain the extraction of image evidence units after visual grounding.",
+  "result": "Distinguish localization from attribute extraction. Describe region-grounded reading for photos and cell parsing for tables. Keep local identifiers distinct from cross-modal identity.",
+  "references": [
+    "https://martin-ev.github.io/vgoq/"
+  ],
+  "scope": "Conceptual clarification only. No changes to research files or presentations.",
+  "project_files_changed": [],
+  "outputs": [
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "time_utc": "2026-12-24T05:56:29.919058+00:00"
+}
