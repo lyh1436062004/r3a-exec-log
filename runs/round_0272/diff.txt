@@ -1,0 +1,52 @@
+diff --git a/runs/round_0272/SUMMARY.md b/runs/round_0272/SUMMARY.md
+new file mode 100644
+index 0000000..96a6ed5
+--- /dev/null
++++ b/runs/round_0272/SUMMARY.md
+@@ -0,0 +1,12 @@
++## Stage 2　冲突消除与证据准入
++
++输入为 Stage 1 的问题分解结果和候选图文证据图。Stage 2 确定哪些关联可以用于推理、哪些信息在当前问题下有效，以及使用这些信息需要满足什么条件。
++
++1. **核验候选关系。** 回查原句和图像区域，核实对象、事件、属性归属。将候选边标记为成立、排除或待核实。只有已成立的边可以传递取值。
++2. **处理明确的更正或撤销。** 核对发布权限、变更范围和生效条件，仅更新本次作答涉及的证据状态。已失效的取值仍可作为历史依据。
++3. **判定并处理剩余冲突。** 比较同一对象、同一属性、相同适用情境下的取值。可并存时分别保留，有充分依据裁定时采信有效值，未决时按版本保留取值及关联条件。
++4. **确定影响范围并逐项准入。** 不受争议影响的证据独立使用，依赖未决条件的证据仅在对应版本中使用。标明哪些内容支持或反驳问题前提，保留后续推理所需的中间依据。
++
++例如，原复试表将 C17 列在 B 组上午场，地点为北馆三层。经核实的有效通知只将 C17 改为下午场。若问题为“我还是上午场吗”，且已核实用户为该轮次的 C17，则下午场反驳问题前提，B 组和北馆三层仍然有效。若通知效力待核实，则时段按版本保留，独立成立的组别与地点仍可使用。
++
++输出是带核验状态的证据图以及每项证据的用途、适用范围和未决条件。Stage 3 在此基础上组合证据，逐项核验结论是否有充分依据。
+diff --git a/runs/round_0272/file_change.txt b/runs/round_0272/file_change.txt
+new file mode 100644
+index 0000000..88c9d0b
+--- /dev/null
++++ b/runs/round_0272/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0272/SUMMARY.md
++A runs/round_0272/run_summary.json
++A runs/round_0272/file_change.txt
++A runs/round_0272/diff.txt
+diff --git a/runs/round_0272/run_summary.json b/runs/round_0272/run_summary.json
+new file mode 100644
+index 0000000..f16ef94
+--- /dev/null
++++ b/runs/round_0272/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0272",
++  "date": "2026-12-24",
++  "task": "Explain stage 2 of the multimodal framework",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    "??": 177,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
