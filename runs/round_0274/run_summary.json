@@ -1,0 +1,18 @@
+{
+  "round": "round_0274",
+  "date": "2026-12-24",
+  "task": "Distinguish candidate relation generation from evidence verification",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    "??": 177,
+    " D": 29,
+    " M": 9
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
