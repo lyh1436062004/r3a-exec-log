@@ -1,0 +1,13 @@
+{
+  "round": "round_0261",
+  "task": "Clarify the textual source of evidence in the multimodal graph.",
+  "result": "Distinguish the retrieved text span, its speaker or publisher, and the subject described in the extracted unit. Preserve the available source type for summaries and fields.",
+  "scope": "Conversational clarification only. No presentation, research file or code changes.",
+  "project_files_changed": [],
+  "outputs": [
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "time_utc": "2026-12-24T03:25:46.638374+00:00"
+}

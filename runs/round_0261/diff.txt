@@ -1,0 +1,28 @@
+diff --git a/runs/round_0261/file_change.txt b/runs/round_0261/file_change.txt
+new file mode 100644
+index 0000000..52a6f79
+--- /dev/null
++++ b/runs/round_0261/file_change.txt
+@@ -0,0 +1,3 @@
++A	runs/round_0261/file_change.txt
++A	runs/round_0261/run_summary.json
++A	runs/round_0261/diff.txt
+diff --git a/runs/round_0261/run_summary.json b/runs/round_0261/run_summary.json
+new file mode 100644
+index 0000000..a18f57b
+--- /dev/null
++++ b/runs/round_0261/run_summary.json
+@@ -0,0 +1,13 @@
++{
++  "round": "round_0261",
++  "task": "Clarify the textual source of evidence in the multimodal graph.",
++  "result": "Distinguish the retrieved text span, its speaker or publisher, and the subject described in the extracted unit. Preserve the available source type for summaries and fields.",
++  "scope": "Conversational clarification only. No presentation, research file or code changes.",
++  "project_files_changed": [],
++  "outputs": [
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "time_utc": "2026-12-24T03:25:46.638374+00:00"
++}
