@@ -1,0 +1,15 @@
+Modified locally
+  Defense presentation: slide 8 and its notes only
+New locally
+  Original deck backup, standalone page 8 and PNG preview
+Execution log
+  page8.pptx
+  page8.png
+  page8.json
+  revise8.py
+  verify8.py
+  export.py
+  verification.json
+  run_summary.json
+  file_change.txt
+  diff.txt

@@ -1,0 +1,13 @@
+{
+  "changed": [
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/slides/slide8.xml"
+  ],
+  "wps_changed_pages": [
+    8
+  ],
+  "pages": 19,
+  "shapes_on_page8": 46,
+  "original_sha256": "f7b21a42e55c9e9de797b004b81a63e1b7df82201b7e440c6e855406e574cffb",
+  "revised_sha256": "2419b19142e14d0ba3e366717a65b605f4281d291b0cda98bd6d69d3a4cf8fed"
+}

@@ -1,0 +1,42 @@
+{
+  "round": "round_0298",
+  "timestamp_utc": "2026-12-24T21:44:14.740196+00:00",
+  "task": "Revise the literature review and proposed contributions on slide 8 of the defense presentation.",
+  "scope": "Presentation page 8 and its speaker notes only. No changes to the research code or report.",
+  "changes": [
+    "Present a unified framework with initial validation using text memories.",
+    "Group cross-modal memory alignment and cooperation as two challenges within the framework.",
+    "Compare prior work and proposed contributions in three rows."
+  ],
+  "validation": {
+    "changed": [
+      "ppt/notesSlides/notesSlide8.xml",
+      "ppt/slides/slide8.xml"
+    ],
+    "wps_changed_pages": [
+      8
+    ],
+    "pages": 19,
+    "shapes_on_page8": 46,
+    "original_sha256": "f7b21a42e55c9e9de797b004b81a63e1b7df82201b7e440c6e855406e574cffb",
+    "revised_sha256": "2419b19142e14d0ba3e366717a65b605f4281d291b0cda98bd6d69d3a4cf8fed"
+  },
+  "wps_standalone_matches_page8": true,
+  "artifacts": [
+    "page8.pptx",
+    "page8.png",
+    "page8.json",
+    "revise8.py",
+    "verify8.py",
+    "export.py",
+    "verification.json"
+  ],
+  "privacy": "Full deck and backup retained locally. Only the revised page and its supporting files are logged.",
+  "reproduce": [
+    "Copy an unmodified original deck as source.pptx",
+    "python revise8.py source.pptx ready.pptx",
+    "python export.py source ready",
+    "python verify8.py",
+    "python export.py page8"
+  ]
+}
