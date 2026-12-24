@@ -1,0 +1,16 @@
+--- report/word/document.xml
++++ report/word/document.xml
+@@ Between study one and section 3.5 @@
+  3.2 previous study retained
+- 3.3 study two, three subsections
+- 3.4 study three, three subsections
++ 3.3 study two, six subsections mapped from source 3.2
++ 3.4 study three, seven subsections mapped from source 3.3
++ Figures 5-8, tables 3-6, algorithms 2-3 and equations 7-14
++ Two references to the first imported section and one to the second study's evaluation subsection updated
+  3.5 and later entries retained
+--- report/word/_rels/document.xml.rels
++++ report/word/_rels/document.xml.rels
++ Five hyperlink relationships for the seven imported links
+
+This structural diff omits document content. The merge script verifies every imported block.

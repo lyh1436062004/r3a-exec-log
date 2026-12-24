@@ -1,0 +1,39 @@
+{
+  "round": "round_0251",
+  "created_at": "2026-12-24T08:18:58.8146035+08:00",
+  "task": "Insert the revised multimodal conflict and evidence collaboration studies in the local proposal",
+  "operation": "Map source sections 3.2 and 3.3 to report sections 3.3 and 3.4. Keep the existing study titles and all content outside the two sections.",
+  "output": "Local report updated in place with an independent local backup",
+  "public_artifacts": [
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt",
+    "merge_section.py"
+  ],
+  "replay": "python merge_section.py source.docx original.docx new-output.docx",
+  "verification": {
+    "source_unchanged": true,
+    "backup_identical_to_original": true,
+    "subsections_renumbered": 13,
+    "in_text_section_numbers_updated": 3,
+    "imported_blocks": 116,
+    "native_math_objects": 93,
+    "numbered_equations": 8,
+    "vector_groups": 4,
+    "data_tables": 4,
+    "algorithm_tables": 2,
+    "field_codes": 44,
+    "bookmarks_remapped": 16,
+    "hyperlink_occurrences": 7,
+    "relationships_added": 5,
+    "unchanged_package_parts": 42,
+    "unchanged_body_xml_outside_replacement": true,
+    "separate_replay_identical": true,
+    "renderer": "WPS",
+    "pages": 54,
+    "body_folios_affected": [
+      26,
+      39
+    ]
+  }
+}

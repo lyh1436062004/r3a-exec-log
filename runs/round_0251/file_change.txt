@@ -1,0 +1,5 @@
+M  Local report DOCX, sections 3.3 and 3.4 and five new hyperlink relationships
+A  Verified local backup of the current report before integration
+A  merge_section.py, reproducible transfer with checks of text, equations, diagrams, links and boundaries
+A  run_summary.json, diff.txt, file_change.txt
+Full documents, renderings and identifying data stay local.
