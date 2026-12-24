@@ -1,0 +1,18 @@
+{
+  "round": "round_0280",
+  "date": "2026-12-24",
+  "task": "Clarify coexistence, compatibility and unresolved conflicts in B1",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " M": 9,
+    "??": 177,
+    " D": 29
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

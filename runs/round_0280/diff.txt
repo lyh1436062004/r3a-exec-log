@@ -1,0 +1,54 @@
+diff --git a/runs/round_0280/SUMMARY.md b/runs/round_0280/SUMMARY.md
+new file mode 100644
+index 0000000..57b2c2e
+--- /dev/null
++++ b/runs/round_0280/SUMMARY.md
+@@ -0,0 +1,14 @@
++## Stage 2 中的“可以并存”
++
++两条记录在各自适用条件下可以同时为真，且没有一条否定、取代或撤销另一条的相关内容时，可以分别保留。能否用于同一次推理，还取决于它们是否适用于当前问题及同一情形。
++
++| 情形 | 图像记忆 | 文本记忆 | 如何处理 |
++|---|---|---|---|
++| 适用条件不同 | C17 于 5 月 15 日上午参加校内复试 | C17 于 5 月 16 日下午参加另一轮复试 | 分开保留，回答时匹配轮次 |
++| 同一属性的描述相容 | 本场复试地点在北馆 | 本场复试地点在北馆三层 | 详略不同，两者相容 |
++| 同一属性允许多个取值 | 复试须携带身份证 | 复试须携带准考证 | 若清单允许多项且两条均有效，两项要求可以同时成立 |
++| 取值互斥但无法裁定 | 本轮 C17 在上午场 | 本轮 C17 在下午场 | 已知每人仅一场，又无足够依据判断哪个版本生效，按未决版本分别保留，不得合并 |
++
++若尚不能确认是否属于同一人、同一轮次或取值是否互斥，则标记为待核实。缺乏冲突依据不足以证明两条记录可以并存。
++
++图中建议将不同适用情境的记录在前面的可比性核验中分开处理，剩余取值进入冲突判断。原“可并存”分支可写为“取值相容，按适用条件保留”。
+diff --git a/runs/round_0280/file_change.txt b/runs/round_0280/file_change.txt
+new file mode 100644
+index 0000000..3b30d1b
+--- /dev/null
++++ b/runs/round_0280/file_change.txt
+@@ -0,0 +1,4 @@
++A runs/round_0280/SUMMARY.md
++A runs/round_0280/run_summary.json
++A runs/round_0280/file_change.txt
++A runs/round_0280/diff.txt
+diff --git a/runs/round_0280/run_summary.json b/runs/round_0280/run_summary.json
+new file mode 100644
+index 0000000..d9bc03f
+--- /dev/null
++++ b/runs/round_0280/run_summary.json
+@@ -0,0 +1,18 @@
++{
++  "round": "round_0280",
++  "date": "2026-12-24",
++  "task": "Clarify coexistence, compatibility and unresolved conflicts in B1",
++  "project_files_added": [],
++  "project_files_modified": [],
++  "workspace_status_counts": {
++    " M": 9,
++    "??": 177,
++    " D": 29
++  },
++  "outputs": [
++    "SUMMARY.md",
++    "run_summary.json",
++    "file_change.txt",
++    "diff.txt"
++  ]
++}
