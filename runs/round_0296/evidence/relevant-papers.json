@@ -1,0 +1,192 @@
+{
+  "framework": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    16,
+    19,
+    23,
+    24,
+    25
+  ],
+  "alignment": [
+    7,
+    8,
+    9,
+    10,
+    21,
+    26
+  ],
+  "collaboration": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    22
+  ],
+  "links": [
+    {
+      "number": 1,
+      "title": "HaluMem: Evaluating Hallucinations in Memory Systems of Agents",
+      "url": "https://aclanthology.org/2026.emnlp-main.220/",
+      "section": "问答评分说明，PDF 第 25 页"
+    },
+    {
+      "number": 2,
+      "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/33dffa2e3d2ab74a783d1a8c292f66d9-Paper-Conference.pdf",
+      "section": "表 4(a)、附录评分标准"
+    },
+    {
+      "number": 3,
+      "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
+      "url": "https://aclanthology.org/2026.acl-long.1892.pdf#page=34",
+      "section": "附录 A.2.1、PDF 第 28、34 页图 17"
+    },
+    {
+      "number": 4,
+      "title": "CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA",
+      "url": "https://aclanthology.org/2026.aacl-long.88.pdf#page=4",
+      "section": "§3、图 2"
+    },
+    {
+      "number": 5,
+      "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+      "url": "https://arxiv.org/html/2610.11188v1",
+      "section": "§3，准入与呈现的对照"
+    },
+    {
+      "number": 6,
+      "title": "Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents",
+      "url": "https://arxiv.org/html/2609.32590v1",
+      "section": "摘要、固定证据的消融"
+    },
+    {
+      "number": 7,
+      "title": "MDETR – Modulated Detection for End-to-End Multi-Modal Understanding",
+      "url": "https://arxiv.org/abs/2104.12763",
+      "section": "摘要、方法与指代表达理解实验"
+    },
+    {
+      "number": 8,
+      "title": "New Dataset and Methods for Fine-Grained Compositional Referring Expression Comprehension via Specialist-MLLM Collaboration",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40522790/",
+      "section": "第 47 卷第 10 期，8598–8612 页，DOI 10.1109/TPAMI.2025.3580090"
+    },
+    {
+      "number": 9,
+      "title": "MemRR: Benchmarking Cross-Modal Referential Reasoning in Long-Term Multimodal Memory",
+      "url": "https://arxiv.org/html/2611.40794v1",
+      "section": "任务定义 RR-IR、RR-ER、RR-SR"
+    },
+    {
+      "number": 10,
+      "title": "Remembering Through Change: Provenance-Preserving Hypergraph Memory for Multimodal Agents",
+      "url": "https://arxiv.org/html/2610.29995v1",
+      "section": "图 1、方法与案例分析"
+    },
+    {
+      "number": 11,
+      "title": "MultiModalQA: Complex Question Answering over Text, Tables and Images",
+      "url": "https://openreview.net/pdf?id=ee6W5UgQLa",
+      "section": "§2.4，COMPOSE 与 INTERSECT，表 5"
+    },
+    {
+      "number": 12,
+      "title": "Compose and Fuse: Revisiting the Foundational Bottlenecks in Multimodal Reasoning",
+      "url": "https://openreview.net/pdf?id=oIvIsK5AwB",
+      "section": "§2.2、§3.2–3.3"
+    },
+    {
+      "number": 13,
+      "title": "GraphMemix: Query-Aware Evidence Forests for Long-Term Multimodal Agent Memory",
+      "url": "https://arxiv.org/html/2608.26983v1",
+      "section": "式 7–8，Evidence-Chain Verifier 与证据选择"
+    },
+    {
+      "number": 14,
+      "title": "MuSiQue: Multihop Questions via Single-hop Question Composition",
+      "url": "https://aclanthology.org/2022.tacl-1.31.pdf#page=7",
+      "section": "方法 S8 及对照实验"
+    },
+    {
+      "number": 15,
+      "title": "SMMBench: A Benchmark for Source-Distributed Multimodal Agent Memory",
+      "url": "https://arxiv.org/html/2605.15710v1",
+      "section": "图 5、错误分析和诊断提示"
+    },
+    {
+      "number": 16,
+      "title": "EvalMem: An Operation-Level Diagnostic Framework for Long-Term Memory Systems",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1134.pdf#page=4",
+      "section": "Generation Examiner，式 4"
+    },
+    {
+      "number": 17,
+      "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+      "url": "https://arxiv.org/html/2611.41580v1",
+      "section": "检索诊断、表 13、表 15"
+    },
+    {
+      "number": 18,
+      "title": "CrossModalQA: A Cross-modal and Multi-hop Benchmark for Multimodal Retrieval-augmented Generation",
+      "url": "https://arxiv.org/html/2609.05518v1",
+      "section": "表 2，Overall EM"
+    },
+    {
+      "number": 19,
+      "title": "mtRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems",
+      "url": "https://aclanthology.org/2025.tacl-1.36.pdf#page=18",
+      "section": "问题标注与部分可答定义，PDF 第 18 页"
+    },
+    {
+      "number": 20,
+      "title": "MQuAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions",
+      "url": "https://aclanthology.org/2023.emnlp-main.971/",
+      "section": "摘要与任务定义"
+    },
+    {
+      "number": 21,
+      "title": "TACR: A Table Alignment-based Cell Selection Method for HybridQA",
+      "url": "https://aclanthology.org/2023.findings-acl.409/",
+      "section": "摘要与方法"
+    },
+    {
+      "number": 22,
+      "title": "Visual Programming: Compositional Visual Reasoning Without Training",
+      "url": "https://arxiv.org/abs/2211.11559",
+      "section": "摘要、系统设计"
+    },
+    {
+      "number": 23,
+      "title": "MMA: Multimodal Memory Agent",
+      "url": "https://aclanthology.org/2026.aacl-long.85.pdf#page=4",
+      "section": "图 2、来源与时间加权"
+    },
+    {
+      "number": 24,
+      "title": "Self-Correction Can Amplify Hallucinations: Fact-Level Repair with Graph-Based Evidence Routing in Multimodal Generation",
+      "url": "https://aclanthology.org/2026.emnlp-main.641/",
+      "section": "摘要、方法"
+    },
+    {
+      "number": 25,
+      "title": "Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents",
+      "url": "https://aclanthology.org/2026.aacl-long.246.pdf#page=3",
+      "section": "§3，成对约束与集合调整"
+    },
+    {
+      "number": 26,
+      "title": "Investigating Compositional Challenges in Vision-Language Models for Visual Grounding",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Zeng_Investigating_Compositional_Challenges_in_Vision-Language_Models_for_Visual_Grounding_CVPR_2024_paper.pdf",
+      "section": "摘要与引言"
+    }
+  ]
+}

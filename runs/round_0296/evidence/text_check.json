@@ -1,0 +1,247 @@
+{
+  "source": "outputs/a2_evidence_gate_flash_v1/paired.csv",
+  "date": "2026-12-15",
+  "sha256": "a9f6f2823c4c5080ebbd71e2825ca6e792fcbed4f3f54bb98d172058f10d9c82",
+  "selection": "pool H and complete 1 (historical supported annotations, post hoc only)",
+  "labels": {
+    "C": "correct",
+    "H": "hallucination",
+    "O": "omission"
+  },
+  "limits": "Text pilot, automated support selection, all includes dev. Check set held apart only within that iteration. Descriptive, not an independent replication. No multimodal results.",
+  "all": {
+    "n": 1368,
+    "methods": {
+      "direct": {
+        "counts": {
+          "C": 1039,
+          "H": 265,
+          "O": 64
+        },
+        "pct": {
+          "C": 75.95,
+          "H": 19.37,
+          "O": 4.68
+        }
+      },
+      "no_admission": {
+        "counts": {
+          "C": 1200,
+          "H": 112,
+          "O": 56
+        },
+        "pct": {
+          "C": 87.72,
+          "H": 8.19,
+          "O": 4.09
+        }
+      },
+      "calibrated": {
+        "counts": {
+          "C": 1181,
+          "H": 104,
+          "O": 83
+        },
+        "pct": {
+          "C": 86.33,
+          "H": 7.6,
+          "O": 6.07
+        }
+      }
+    },
+    "pairs": {
+      "direct_to_calibrated": {
+        "transitions": {
+          "C-C": 988,
+          "C-H": 19,
+          "C-O": 32,
+          "H-C": 155,
+          "H-H": 78,
+          "H-O": 32,
+          "O-C": 38,
+          "O-H": 7,
+          "O-O": 19
+        },
+        "net_change": {
+          "C": 142,
+          "H": -161,
+          "O": 19
+        }
+      },
+      "no_admission_to_calibrated": {
+        "transitions": {
+          "C-C": 1159,
+          "C-H": 17,
+          "C-O": 24,
+          "H-C": 17,
+          "H-H": 84,
+          "H-O": 11,
+          "O-C": 5,
+          "O-H": 3,
+          "O-O": 48
+        },
+        "net_change": {
+          "C": -19,
+          "H": -8,
+          "O": 27
+        }
+      }
+    }
+  },
+  "dev": {
+    "n": 302,
+    "methods": {
+      "direct": {
+        "counts": {
+          "C": 233,
+          "H": 53,
+          "O": 16
+        },
+        "pct": {
+          "C": 77.15,
+          "H": 17.55,
+          "O": 5.3
+        }
+      },
+      "no_admission": {
+        "counts": {
+          "C": 270,
+          "H": 22,
+          "O": 10
+        },
+        "pct": {
+          "C": 89.4,
+          "H": 7.28,
+          "O": 3.31
+        }
+      },
+      "calibrated": {
+        "counts": {
+          "C": 265,
+          "H": 20,
+          "O": 17
+        },
+        "pct": {
+          "C": 87.75,
+          "H": 6.62,
+          "O": 5.63
+        }
+      }
+    },
+    "pairs": {
+      "direct_to_calibrated": {
+        "transitions": {
+          "C-C": 223,
+          "C-H": 2,
+          "C-O": 8,
+          "H-C": 35,
+          "H-H": 14,
+          "H-O": 4,
+          "O-C": 7,
+          "O-H": 4,
+          "O-O": 5
+        },
+        "net_change": {
+          "C": 32,
+          "H": -33,
+          "O": 1
+        }
+      },
+      "no_admission_to_calibrated": {
+        "transitions": {
+          "C-C": 262,
+          "C-H": 3,
+          "C-O": 5,
+          "H-C": 3,
+          "H-H": 17,
+          "H-O": 2,
+          "O-O": 10
+        },
+        "net_change": {
+          "C": -5,
+          "H": -2,
+          "O": 7
+        }
+      }
+    }
+  },
+  "check": {
+    "n": 1066,
+    "methods": {
+      "direct": {
+        "counts": {
+          "C": 806,
+          "H": 212,
+          "O": 48
+        },
+        "pct": {
+          "C": 75.61,
+          "H": 19.89,
+          "O": 4.5
+        }
+      },
+      "no_admission": {
+        "counts": {
+          "C": 930,
+          "H": 90,
+          "O": 46
+        },
+        "pct": {
+          "C": 87.24,
+          "H": 8.44,
+          "O": 4.32
+        }
+      },
+      "calibrated": {
+        "counts": {
+          "C": 916,
+          "H": 84,
+          "O": 66
+        },
+        "pct": {
+          "C": 85.93,
+          "H": 7.88,
+          "O": 6.19
+        }
+      }
+    },
+    "pairs": {
+      "direct_to_calibrated": {
+        "transitions": {
+          "C-C": 765,
+          "C-H": 17,
+          "C-O": 24,
+          "H-C": 120,
+          "H-H": 64,
+          "H-O": 28,
+          "O-C": 31,
+          "O-H": 3,
+          "O-O": 14
+        },
+        "net_change": {
+          "C": 110,
+          "H": -128,
+          "O": 18
+        }
+      },
+      "no_admission_to_calibrated": {
+        "transitions": {
+          "C-C": 897,
+          "C-H": 14,
+          "C-O": 19,
+          "H-C": 14,
+          "H-H": 67,
+          "H-O": 9,
+          "O-C": 5,
+          "O-H": 3,
+          "O-O": 38
+        },
+        "net_change": {
+          "C": -14,
+          "H": -6,
+          "O": 20
+        }
+      }
+    }
+  }
+}

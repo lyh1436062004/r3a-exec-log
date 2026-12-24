@@ -1,0 +1,50 @@
+Previous revision d6437ad
+New round round_0296
+No existing files changed in the log repository.
+Local presentation diff by slide number
+Presentation parts other than slide and notes XML are identical.
+  slide 01   shapes  0   table cells  0   notes updated
+  slide 02   shapes  0   table cells  0   notes updated
+  slide 03   shapes  0   table cells  0   notes updated
+  slide 04   shapes 10   table cells  0   notes updated
+  slide 05   shapes 14   table cells  0   notes updated
+  slide 06   shapes  0   table cells  0   notes updated
+  slide 07   shapes 34   table cells  0   notes updated
+  slide 08   shapes 16   table cells  0   notes updated
+  slide 09   shapes  0   table cells  0   notes updated
+  slide 10   shapes  6   table cells  0   notes updated
+  slide 11   shapes  2   table cells  0   notes updated
+  slide 12   shapes 15   table cells  0   notes updated
+  slide 13   shapes  3   table cells  0   notes updated
+  slide 14   shapes  2   table cells  0   notes updated
+  slide 15   shapes  0   table cells  0   notes updated
+  slide 16   shapes  8   table cells  0   notes updated
+  slide 17   shapes  2   table cells 15   notes updated
+  slide 18   shapes  0   table cells  6   notes updated
+  slide 19   shapes  0   table cells  0   notes updated
+
+Added outputs and checksums
++ 2412e08d62d5ec5fcda702f14e9418fa106dc2320ffcb35d14aa857d11af023a evidence/citations/citation-graph.json
++ 8e3ba9d5564ccaa550aad93cef3a319048bac3bc17bfcff63acab6825b28f15e evidence/data_check.py
++ 309cc4c2da4c84b5e7d789929824f28e110d5083ff268119dfe323137dc86493 evidence/initial-search-results.json
++ d8fb63706d1f4e5af65e10c379069021a58b76dad87902c03c081d7af0c6e203 evidence/papers-reviewed.json
++ d125cd553d8963f93585bc107333d8f22c34a249d03e8bab36a379ab18f3a46c evidence/relevant-papers.json
++ 51c3db7ba1aa7f6fc7c5f3203dd2960e6f9a41e571ae9e8e09adde10733752d0 evidence/SUMMARY.md
++ 1bdad37748dd0e1f38f45e5600464f0da5ef5702910275cf440f68b96051fbb0 evidence/text_check.json
++ cd201adeac0cd75ed4adadd3296b6bd77b60abb8b2b6621329f0d62ab6af835b evidence/答辩随身卡.md
++ c25c663a6733469a567960e971e076dde7d38d02b1a64cb050a89efef79c21f4 materials/extra.pdf
++ 0e312e5531d58da4e9c93b27481622c56c9e322b4b5081192322a8934fcd76dd materials/extra.pptx
++ 13a3b7aea8515c4901f50f1767c8a14134c54b50eeed302882617695964ded93 materials/oral.docx
++ 277aae2c4f036987ebbf0632b615a1ff987b37d830f676a46bc5c67f67402d06 materials/oral.pdf
++ 6e1c61807368897e0dba844ad0d8d8f9d67749854f78baa4248a77b4202d9afb materials/writing.docx
++ 067e810856014fd103ca0db7dd85a485a8167c5651cb75f0cb225925d72f9f76 materials/writing.pdf
++ cc971c2f858bbe6b761d004236bae0c9bfce69408515cb858242e88244904f83 README.md
++ 6fb559fb0af594879cfc78927db77ca11677a9e21b4360fd8b4b0bd5a1529b05 source/build.py
++ 7e4abff223044998150647cb3d0a7b5998f265546defeb9f3242109070dc3ddb source/check.py
++ 4ee0f10872106838caa078526170b7f341f7053f2037497e546760e90a40cd33 source/checkextra.py
++ ae08afad3827d78fb52cc0355e0e4e6f92e7487a92f011fe772eecebe782d2f8 source/deck_edits.json
++ 763fbb77930e01edda2322069ce45b251e35526257b564777c87f68ca2074a77 source/exdoc.py
++ 485b7116781ac0312151720f256dfb9325d6df345804a1a232df126453595ea0 source/export.py
++ 242517aa19ea402abee0acd0e1f59c73de194305332dbd1fe695c7d2402c0ce2 source/extra.py
++ 1f889e8ae66fb6ffd4ef1e41c20e7347d57d469031f009fb074f60bda82eee83 source/handbook.json
++ 66654896f354d530b9ec5f808229804b0f15c60f525336a79c044c35fcff1822 source/make.cjs

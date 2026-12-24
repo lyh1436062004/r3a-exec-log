@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-25",
+  "scope": "以实际进入本次评述或对照设计且查到论文原始记录的文献为限，检索具有针对性，未进行系统综述或穷尽性查新。",
+  "collections": [
+    "ACL Anthology",
+    "OpenReview / ICLR Proceedings",
+    "CVF",
+    "PubMed",
+    "arXiv"
+  ],
+  "themes": [
+    "agent memory hallucination, evidence sufficiency, conflict control, admission, post-retrieval",
+    "multimodal agent memory, cross-session referential reasoning, visual grounding, attributes",
+    "multimodal QA, composition, intersection, cross-modal complementarity, counterfactual updates"
+  ],
+  "entries": [
+    {
+      "number": 1,
+      "short": "HaluMem",
+      "title": "HaluMem: Evaluating Hallucinations in Memory Systems of Agents",
+      "url": "https://aclanthology.org/2026.emnlp-main.220/",
+      "venue": "EMNLP 2026 主会",
+      "doi": "10.18653/2026.emnlp-main.220"
+    },
+    {
+      "number": 2,
+      "short": "Sufficient Context",
+      "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/33dffa2e3d2ab74a783d1a8c292f66d9-Paper-Conference.pdf",
+      "venue": "ICLR 2025"
+    },
+    {
+      "number": 3,
+      "short": "Mem-Gallery",
+      "title": "Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
+      "url": "https://aclanthology.org/2026.acl-long.1892.pdf#page=34",
+      "venue": "ACL 2026 主会",
+      "doi": "10.18653/v1/2026.acl-long.1892"
+    },
+    {
+      "number": 4,
+      "short": "CoMMA",
+      "title": "CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA",
+      "url": "https://aclanthology.org/2026.aacl-long.88.pdf#page=4",
+      "venue": "AACL-IJCNLP 2026",
+      "doi": "10.18653/2026.aacl-long.88"
+    },
+    {
+      "number": 5,
+      "short": "What to Admit and How to Present",
+      "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+      "url": "https://arxiv.org/html/2610.11188v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 6,
+      "short": "DeliverMem",
+      "title": "Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents",
+      "url": "https://arxiv.org/html/2609.32590v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 7,
+      "short": "MDETR",
+      "title": "MDETR – Modulated Detection for End-to-End Multi-Modal Understanding",
+      "url": "https://arxiv.org/abs/2104.12763",
+      "venue": "ICCV 2021"
+    },
+    {
+      "number": 8,
+      "short": "FineCops-Ref",
+      "title": "New Dataset and Methods for Fine-Grained Compositional Referring Expression Comprehension via Specialist-MLLM Collaboration",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40522790/",
+      "venue": "IEEE TPAMI 2025",
+      "doi": "10.1109/TPAMI.2025.3580090"
+    },
+    {
+      "number": 9,
+      "short": "MemRR",
+      "title": "MemRR: Benchmarking Cross-Modal Referential Reasoning in Long-Term Multimodal Memory",
+      "url": "https://arxiv.org/html/2611.40794v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 10,
+      "short": "MHG-Mem",
+      "title": "Remembering Through Change: Provenance-Preserving Hypergraph Memory for Multimodal Agents",
+      "url": "https://arxiv.org/html/2610.29995v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 11,
+      "short": "MultiModalQA",
+      "title": "MultiModalQA: Complex Question Answering over Text, Tables and Images",
+      "url": "https://openreview.net/pdf?id=ee6W5UgQLa",
+      "venue": "ICLR 2021"
+    },
+    {
+      "number": 12,
+      "short": "Compose and Fuse",
+      "title": "Compose and Fuse: Revisiting the Foundational Bottlenecks in Multimodal Reasoning",
+      "url": "https://openreview.net/pdf?id=oIvIsK5AwB",
+      "venue": "ICLR 2026"
+    },
+    {
+      "number": 13,
+      "short": "GraphMemix",
+      "title": "GraphMemix: Query-Aware Evidence Forests for Long-Term Multimodal Agent Memory",
+      "url": "https://arxiv.org/html/2608.26983v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 14,
+      "short": "MuSiQue",
+      "title": "MuSiQue: Multihop Questions via Single-hop Question Composition",
+      "url": "https://aclanthology.org/2022.tacl-1.31.pdf#page=7",
+      "venue": "TACL 2022",
+      "doi": "10.1162/tacl_a_00475"
+    },
+    {
+      "number": 15,
+      "short": "SMMBench",
+      "title": "SMMBench: A Benchmark for Source-Distributed Multimodal Agent Memory",
+      "url": "https://arxiv.org/html/2605.15710v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 16,
+      "short": "EvalMem",
+      "title": "EvalMem: An Operation-Level Diagnostic Framework for Long-Term Memory Systems",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1134.pdf#page=4",
+      "venue": "Findings of EMNLP 2026",
+      "doi": "10.18653/2026.findings-emnlp.1134"
+    },
+    {
+      "number": 17,
+      "short": "OmniMemBench",
+      "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+      "url": "https://arxiv.org/html/2611.41580v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 18,
+      "short": "CrossModalQA",
+      "title": "CrossModalQA: A Cross-modal and Multi-hop Benchmark for Multimodal Retrieval-augmented Generation",
+      "url": "https://arxiv.org/html/2609.05518v1",
+      "venue": "预印本 2026"
+    },
+    {
+      "number": 19,
+      "short": "mtRAG",
+      "title": "mtRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems",
+      "url": "https://aclanthology.org/2025.tacl-1.36.pdf#page=18",
+      "venue": "TACL 2025",
+      "doi": "10.1162/tacl.a.19"
+    },
+    {
+      "number": 20,
+      "short": "MQuAKE",
+      "title": "MQuAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions",
+      "url": "https://aclanthology.org/2023.emnlp-main.971/",
+      "venue": "EMNLP 2023 主会",
+      "doi": "10.18653/v1/2023.emnlp-main.971"
+    },
+    {
+      "number": 21,
+      "short": "TACR",
+      "title": "TACR: A Table Alignment-based Cell Selection Method for HybridQA",
+      "url": "https://aclanthology.org/2023.findings-acl.409/",
+      "venue": "Findings of ACL 2023",
+      "doi": "10.18653/v1/2023.findings-acl.409"
+    },
+    {
+      "number": 22,
+      "short": "VisProg",
+      "title": "Visual Programming: Compositional Visual Reasoning Without Training",
+      "url": "https://arxiv.org/abs/2211.11559",
+      "venue": "CVPR 2023"
+    },
+    {
+      "number": 23,
+      "short": "MMA",
+      "title": "MMA: Multimodal Memory Agent",
+      "url": "https://aclanthology.org/2026.aacl-long.85.pdf#page=4",
+      "venue": "AACL-IJCNLP 2026",
+      "doi": "10.18653/2026.aacl-long.85"
+    },
+    {
+      "number": 24,
+      "short": "TIGER",
+      "title": "Self-Correction Can Amplify Hallucinations: Fact-Level Repair with Graph-Based Evidence Routing in Multimodal Generation",
+      "url": "https://aclanthology.org/2026.emnlp-main.641/",
+      "venue": "EMNLP 2026 主会",
+      "doi": "10.18653/2026.emnlp-main.641"
+    },
+    {
+      "number": 25,
+      "short": "MemGov",
+      "title": "Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents",
+      "url": "https://aclanthology.org/2026.aacl-long.246.pdf#page=3",
+      "venue": "AACL-IJCNLP 2026",
+      "doi": "10.18653/2026.aacl-long.246"
+    },
+    {
+      "number": 26,
+      "short": "视觉定位中的组合性",
+      "title": "Investigating Compositional Challenges in Vision-Language Models for Visual Grounding",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Zeng_Investigating_Compositional_Challenges_in_Vision-Language_Models_for_Visual_Grounding_CVPR_2024_paper.pdf",
+      "venue": "CVPR 2024"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "10.1109/TPAMI.2025.3580090": {
+    "title": "FineCops-Ref",
+    "references": [
+      {
+        "id": "https://arxiv.org/abs/2104.12763",
+        "context": "视觉定位先例，相关工作及比较方法 [29]"
+      }
+    ],
+    "cited_by": []
+  },
+  "https://arxiv.org/abs/2104.12763": {
+    "title": "MDETR",
+    "references": [],
+    "cited_by": [
+      {
+        "id": "10.1109/TPAMI.2025.3580090",
+        "context": "视觉定位先例，相关工作及比较方法 [29]"
+      }
+    ]
+  },
+  "https://arxiv.org/html/2611.40794v1": {
+    "title": "MemRR",
+    "references": [
+      {
+        "id": "10.18653/v1/2026.acl-long.1892",
+        "context": "基准对比，表 1 与图 2 [6]"
+      }
+    ],
+    "cited_by": []
+  },
+  "10.18653/v1/2026.acl-long.1892": {
+    "title": "Mem-Gallery",
+    "references": [],
+    "cited_by": [
+      {
+        "id": "https://arxiv.org/html/2611.40794v1",
+        "context": "基准对比，表 1 与图 2 [6]"
+      },
+      {
+        "id": "https://arxiv.org/html/2610.29995v1",
+        "context": "使用该基准评测，表 1"
+      },
+      {
+        "id": "https://arxiv.org/html/2608.26983v1",
+        "context": "使用该基准评测，实验设置"
+      }
+    ]
+  },
+  "https://arxiv.org/html/2610.29995v1": {
+    "title": "MHG-Mem",
+    "references": [
+      {
+        "id": "10.18653/v1/2026.acl-long.1892",
+        "context": "使用该基准评测，表 1"
+      }
+    ],
+    "cited_by": []
+  },
+  "https://arxiv.org/html/2608.26983v1": {
+    "title": "GraphMemix",
+    "references": [
+      {
+        "id": "10.18653/v1/2026.acl-long.1892",
+        "context": "使用该基准评测，实验设置"
+      }
+    ],
+    "cited_by": []
+  }
+}

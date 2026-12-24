@@ -1,0 +1,31 @@
+Only new files under runs/round_0296 are included.
+The 19-slide deck and PDF with personal cover details remain local. Their exact revisions are in source/deck_edits.json.
+All eight local outputs hash-match verified exports.
+
+A  evidence/citations/citation-graph.json
+A  evidence/data_check.py
+A  evidence/initial-search-results.json
+A  evidence/papers-reviewed.json
+A  evidence/relevant-papers.json
+A  evidence/SUMMARY.md
+A  evidence/text_check.json
+A  evidence/答辩随身卡.md
+A  materials/extra.pdf
+A  materials/extra.pptx
+A  materials/oral.docx
+A  materials/oral.pdf
+A  materials/writing.docx
+A  materials/writing.pdf
+A  README.md
+A  source/build.py
+A  source/check.py
+A  source/checkextra.py
+A  source/deck_edits.json
+A  source/exdoc.py
+A  source/export.py
+A  source/extra.py
+A  source/handbook.json
+A  source/make.cjs
+A  run_summary.json
+A  file_change.txt
+A  diff.txt
