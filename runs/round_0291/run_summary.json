@@ -1,0 +1,22 @@
+{
+  "round": "round_0291",
+  "task": "Create editable slides on subject and attribute alignment and cross-modal memory collaboration.",
+  "result": "Two standalone slides with a shared worked example, plus a three-slide bundle that preserves the existing text-memory slide.",
+  "verification": "WPS render and text completeness checks passed. Source slide and notes preserved byte for byte, unchanged source slide rendering. New slides match their standalone versions.",
+  "scope": "New presentations only. No existing files modified.",
+  "project_files_changed": [],
+  "outputs": [
+    "B1_跨模态记忆的主体与属性对齐方法.pptx",
+    "B2_跨模态记忆协作方法.pptx",
+    "技术路线三页合辑_文本记忆使用与跨模态对齐及协作.pptx",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "sha256": {
+    "B1_跨模态记忆的主体与属性对齐方法.pptx": "c733afd3ed8acc435b60d6a66d32caef2bdcf16e5cbd30bd9b1bcda91dcec73e",
+    "B2_跨模态记忆协作方法.pptx": "dce8da8b2095ba0af0bbca7752f5f1109f562a95ec2febf60076f58e5d067488",
+    "技术路线三页合辑_文本记忆使用与跨模态对齐及协作.pptx": "7dd126d8b2413a10f84a4cee45c0babe60617467dae61785641e97226ecb9d1f"
+  },
+  "time_utc": "2026-12-24T14:43:24.775389+00:00"
+}

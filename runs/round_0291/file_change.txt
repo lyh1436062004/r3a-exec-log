@@ -1,0 +1,6 @@
+A	runs/round_0291/B1_跨模态记忆的主体与属性对齐方法.pptx
+A	runs/round_0291/B2_跨模态记忆协作方法.pptx
+A	runs/round_0291/技术路线三页合辑_文本记忆使用与跨模态对齐及协作.pptx
+A	runs/round_0291/file_change.txt
+A	runs/round_0291/run_summary.json
+A	runs/round_0291/diff.txt
