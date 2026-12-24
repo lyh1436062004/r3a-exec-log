@@ -1,0 +1,11 @@
+{
+  "round": "round_0301",
+  "task": "Integrate the relationships among the three research questions into the overview and objectives section.",
+  "scope": "Chat draft only. No changes to existing slides, proposal or research code.",
+  "deliverable": "framework_and_objectives.md",
+  "checks": [
+    "Keep the supplied overall objective verbatim.",
+    "Separate the three process stages from the three research objectives.",
+    "Explain how cross-modal alignment supports cooperation in the unified framework."
+  ]
+}
