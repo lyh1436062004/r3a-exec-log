@@ -1,0 +1,18 @@
+{
+  "round": "round_0292",
+  "date": "2026-12-24",
+  "task": "Draft two short labels distinguishing false conflict from cross-modal alignment ambiguity",
+  "project_files_added": [],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " D": 29,
+    " M": 9,
+    "??": 178
+  },
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}
