@@ -1,0 +1,4 @@
+- Previous organization of the methods and evaluation section
++ Integrated methods and evaluation of their interaction
++ Four supplied figures and a check of pagination
++ Preserved the latest plan, annotations and original document

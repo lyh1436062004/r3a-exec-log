@@ -1,0 +1,24 @@
+{
+  "round": "round_0297",
+  "date": "2026-12-25",
+  "task": "Revise methodology and clarify integrated evaluation in a local research document",
+  "status": "completed",
+  "verification": {
+    "rendered_with": "WPS",
+    "sections_checked": 7,
+    "figures": 4,
+    "comment_anchors_preserved": true,
+    "original_document_retained": true,
+    "other_prose_unchanged": true
+  },
+  "workspace_status_counts": {
+    " M": 9,
+    " D": 29,
+    "??": 178
+  },
+  "project_files_modified": [],
+  "project_files_added": [],
+  "private_local_outputs": [
+    "Updated DOCX retained locally"
+  ]
+}
