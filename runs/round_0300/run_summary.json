@@ -1,0 +1,11 @@
+{
+  "round": "round_0300",
+  "task": "Draft the three key scientific questions for a research proposal in Chinese.",
+  "scope": "Chat text only. The report and slides remain unchanged.",
+  "deliverable": "scientific_questions.md",
+  "checks": [
+    "Separate evidence use and answer scope from constraints on multimodal composition.",
+    "Address entity correspondence and attribute ownership together.",
+    "Preserve the connection from alignment to joint reasoning in a unified framework."
+  ]
+}
