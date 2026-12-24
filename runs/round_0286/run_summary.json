@@ -1,0 +1,29 @@
+{
+  "round": "round_0286",
+  "date": "2026-12-24",
+  "task": "Revise the proposal around a unified memory use framework, cross-modal entity and attribute alignment, and joint reasoning",
+  "review_comments_mapped": 22,
+  "rendered_pages": 39,
+  "figures": 8,
+  "numbered_tables": 4,
+  "references_linked": 76,
+  "project_files_added": [
+    "开题研究主线.md"
+  ],
+  "project_files_modified": [],
+  "workspace_status_counts": {
+    " D": 29,
+    " M": 9,
+    "??": 178
+  },
+  "private_local_outputs": [
+    "Revised proposal DOCX",
+    "Review mapping and terminology notes"
+  ],
+  "outputs": [
+    "SUMMARY.md",
+    "run_summary.json",
+    "file_change.txt",
+    "diff.txt"
+  ]
+}

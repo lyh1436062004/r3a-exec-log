@@ -1,0 +1,4 @@
+Added a project note for the revised research direction.
+Created a separate revised proposal and comment mapping in the local proposal folder.
+Source document unchanged. Personal manuscript and reviewer annotations remain local.
+No benchmark, implementation, memory store, or retrieval changes.

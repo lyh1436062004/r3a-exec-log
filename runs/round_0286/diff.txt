@@ -1,0 +1,7 @@
+Proposal structure and verification
+- Separate single-modal and multimodal research tracks
++ Unified problem setting with early text feasibility checks
++ Shared three-stage framework, entity and attribute alignment, and joint reasoning
++ Conditional conflict handling after alignment and plugin-level validation
++ Matched three scientific questions to three technical challenges and three contributions
++ Checked 22 comment actions, rendered pages, references and numbered diagrams
