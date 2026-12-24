@@ -1,0 +1,11 @@
+{
+  "round": "round_0299",
+  "task": "Draft the proposal section on practical difficulties and core challenges in Chinese.",
+  "scope": "Chat draft and execution log only. No changes to the proposal, slides or project source.",
+  "deliverable": "challenges.md",
+  "checks": [
+    "Three sections covering the common memory-use problem, cross-modal alignment, and cooperation.",
+    "One shared illustrative example distinguishes an attribution mistake from a joint inference error.",
+    "No claims of experimental results or technical implementation."
+  ]
+}
