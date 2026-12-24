@@ -1,0 +1,64 @@
+diff --git a/runs/round_0253/file_change.txt b/runs/round_0253/file_change.txt
+new file mode 100644
+index 0000000..c4a40c6
+--- /dev/null
++++ b/runs/round_0253/file_change.txt
+@@ -0,0 +1,6 @@
++A	runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx
++A	runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf
++A	runs/round_0253/多模态记忆使用幻觉缓解_技术路线总图.png
++A	runs/round_0253/file_change.txt
++A	runs/round_0253/run_summary.json
++A	runs/round_0253/diff.txt
+diff --git a/runs/round_0253/run_summary.json b/runs/round_0253/run_summary.json
+new file mode 100644
+index 0000000..d40181c
+--- /dev/null
++++ b/runs/round_0253/run_summary.json
+@@ -0,0 +1,34 @@
++{
++  "round": "round_0253",
++  "task": "Build a multimodal technical roadmap and editable evidence graph covering B1 conflict handling and B2 joint reasoning.",
++  "scope": "New presentation, its PDF preview and a high-resolution overview. Existing project files, proposal drafts, code and data unmodified.",
++  "project_files_changed": [],
++  "outputs": [
++    "基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx",
++    "基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf",
++    "多模态记忆使用幻觉缓解_技术路线总图.png",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "verification": {
++    "wps_rendered": true,
++    "slides": 4,
++    "native_shapes": 319,
++    "connectors": 119,
++    "groups": 32,
++    "embedded_slide_images": 0,
++    "rendered_text_matches": true,
++    "overview_pixels": [
++      3840,
++      2160
++    ],
++    "examples": "C17, session correction and withdrawal cases, four joint-evidence conditions checked against the revised proposal."
++  },
++  "sha256": {
++    "基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx": "bd00b943bbf5fb95cff02f1b6e0605e8afee53b511be334856575cf9d42f7fd9",
++    "基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf": "17b37e6112aed3f469782ac86e798a12f604fd8ad3ee1e40b2dcd7b05eeed3aa",
++    "多模态记忆使用幻觉缓解_技术路线总图.png": "326b3796cdac73edfa9b91efd0fe21fac97fb6cab023c67793db433a17845179"
++  },
++  "time_utc": "2026-12-24T00:32:14.740193+00:00"
++}
+diff --git a/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf b/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf
+new file mode 100644
+index 0000000..2d48a37
+Binary files /dev/null and b/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pdf differ
+diff --git a/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx b/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx
+new file mode 100644
+index 0000000..99a518e
+Binary files /dev/null and b/runs/round_0253/基于证据图的多模态记忆使用幻觉缓解_B1与B2技术路线.pptx differ
+diff --git a/runs/round_0253/多模态记忆使用幻觉缓解_技术路线总图.png b/runs/round_0253/多模态记忆使用幻觉缓解_技术路线总图.png
+new file mode 100644
+index 0000000..4a6e6b4
+Binary files /dev/null and b/runs/round_0253/多模态记忆使用幻觉缓解_技术路线总图.png differ
