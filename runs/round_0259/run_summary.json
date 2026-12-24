@@ -1,0 +1,35 @@
+{
+  "round": "round_0259",
+  "task": "Explain graph construction, distinguish extraction arrows from candidate links and show how to verify a cross-modal match.",
+  "scope": "New two-slide presentation, revised five-slide copy and two 4K previews. Original files unchanged.",
+  "project_files_changed": [],
+  "outputs": [
+    "图文证据图构建_总体路线与建图详解.pptx",
+    "多模态记忆使用幻觉缓解技术路线_证据图构建修订版.pptx",
+    "图文证据图构建_总体技术路线.png",
+    "图文证据图构建_节点与连边示意.png",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "verification": {
+    "wps_rendered": true,
+    "standalone_slides": 2,
+    "full_slides": 5,
+    "embedded_images": 0,
+    "prior_slides_2_3_4_and_notes_unchanged": true,
+    "standalone_equals_first_two_slides": true,
+    "rendered_text_checked": true,
+    "preview_pixels": [
+      3840,
+      2160
+    ]
+  },
+  "sha256": {
+    "图文证据图构建_总体路线与建图详解.pptx": "8b7d176cd3462d5ada996b5a2ff9622d22ebb010ce4628b0e31e448843df51b7",
+    "多模态记忆使用幻觉缓解技术路线_证据图构建修订版.pptx": "48f7e1a14384e71642178261c21a16352f5e225679aee3363438919cbc235a4f",
+    "图文证据图构建_总体技术路线.png": "5bca0ffd069b12cffce6ed8b91b673512807f7b28aeade38544a0ca20379722c",
+    "图文证据图构建_节点与连边示意.png": "4a19d46dbbf280dfbbd0baa565879b8aa5c5c57dbe270d9325aa42f72b24c5b5"
+  },
+  "time_utc": "2026-12-24T03:15:39.330701+00:00"
+}
