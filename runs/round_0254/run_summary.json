@@ -1,0 +1,35 @@
+{
+  "round": "round_0254",
+  "task": "Redraw B1 as an editable three-column method diagram aligned with the overview, without examples on the B1 slide.",
+  "scope": "New one-slide deck, its 4K preview and a revised full copy with slide 3 and its speaker notes replaced. No prior files changed.",
+  "project_files_changed": [],
+  "outputs": [
+    "B1_跨模态记忆冲突消除与证据准入_技术路线图.pptx",
+    "B1_跨模态记忆冲突消除与证据准入_技术路线图.png",
+    "多模态记忆使用幻觉缓解技术路线_B1重绘版.pptx",
+    "file_change.txt",
+    "run_summary.json",
+    "diff.txt"
+  ],
+  "verification": {
+    "wps_rendered": true,
+    "standalone_slides": 1,
+    "full_slides": 4,
+    "b1_native_shapes": 98,
+    "b1_connectors": 61,
+    "b1_embedded_images": 0,
+    "full_pages_1_2_4_unchanged": true,
+    "standalone_equals_slide_3": true,
+    "rendered_text_matches": true,
+    "preview_pixels": [
+      3840,
+      2160
+    ]
+  },
+  "sha256": {
+    "B1_跨模态记忆冲突消除与证据准入_技术路线图.pptx": "56b9934238a13f527d27cb1b6f36c4a5914580e37a12dcc9b211dd953c8b72be",
+    "B1_跨模态记忆冲突消除与证据准入_技术路线图.png": "22d1908ec7bb25dd1e99b3da961d1d14f4a603d69e52d39b28dc28116ec3686c",
+    "多模态记忆使用幻觉缓解技术路线_B1重绘版.pptx": "dab557f34b048751d0cc58335b7fa416701c4e39a051bb867d1a54271e1c4d8d"
+  },
+  "time_utc": "2026-12-24T00:49:53.274159+00:00"
+}
