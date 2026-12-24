@@ -1,0 +1,11 @@
+{
+  "round": "round_0302",
+  "task": "Targeted edits to research significance, expected results, academic and application value for the unified framework and cross-modal alignment and cooperation.",
+  "scope": "Chat text only. No edits to original proposal, slides or research code.",
+  "deliverable": "significance_and_value.md",
+  "checks": [
+    "Retain significance paragraphs 1 and 3.",
+    "Describe text memories as initial validation of the unified framework.",
+    "Differentiate mismatched entity or attribute attribution from incorrect composition of aligned information."
+  ]
+}
