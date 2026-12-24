@@ -1,0 +1,41 @@
+diff --git a/runs/round_0295/file_change.txt b/runs/round_0295/file_change.txt
+new file mode 100644
+index 0000000..e50ffe7
+--- /dev/null
++++ b/runs/round_0295/file_change.txt
+@@ -0,0 +1,4 @@
++A	runs/round_0295/技术路线合辑.pptx
++A	runs/round_0295/file_change.txt
++A	runs/round_0295/run_summary.json
++A	runs/round_0295/diff.txt
+diff --git a/runs/round_0295/run_summary.json b/runs/round_0295/run_summary.json
+new file mode 100644
+index 0000000..caed9e2
+--- /dev/null
++++ b/runs/round_0295/run_summary.json
+@@ -0,0 +1,21 @@
++{
++  "round": "round_0295",
++  "task": "Revise slides 4 and 5 and condense them on slide 1 of the existing presentation.",
++  "result": "Slide 4 isolates subject and attribute alignment. Slide 5 diagrams chaining and intersection as composable operations. The overview links 1, 2, 3 to the plugin and both cross-modal methods.",
++  "verification": "WPS render and PDF text extraction passed. Original slide 2 and 3 XML, notes and rendered pixels unchanged. Only the three requested slides, their speaker notes and the thumbnail changed. Backup SHA-256 checked. The saved WPS presentation was reopened at its prior page.",
++  "scope": "In-place presentation update with local backup only, no changes to source code or experiments.",
++  "backup_sha256": "2ea75f2883c9c197432de318c3ac7725eec7f7a2b56cba63e2dd5c7a32d2eeca",
++  "project_files_changed": [
++    "技术路线合辑.pptx"
++  ],
++  "outputs": [
++    "技术路线合辑.pptx",
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "sha256": {
++    "技术路线合辑.pptx": "af42de11904429ed9b938aeccbffd0895519e04dbd73537d034f06aa6720c4df"
++  },
++  "time_utc": "2026-12-24T16:10:08.002876+00:00"
++}
+diff --git a/runs/round_0295/技术路线合辑.pptx b/runs/round_0295/技术路线合辑.pptx
+new file mode 100644
+index 0000000..c4aecf0
+Binary files /dev/null and b/runs/round_0295/技术路线合辑.pptx differ
