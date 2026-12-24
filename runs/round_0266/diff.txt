@@ -1,0 +1,28 @@
+diff --git a/runs/round_0266/file_change.txt b/runs/round_0266/file_change.txt
+new file mode 100644
+index 0000000..9073eb6
+--- /dev/null
++++ b/runs/round_0266/file_change.txt
+@@ -0,0 +1,3 @@
++A	runs/round_0266/file_change.txt
++A	runs/round_0266/run_summary.json
++A	runs/round_0266/diff.txt
+diff --git a/runs/round_0266/run_summary.json b/runs/round_0266/run_summary.json
+new file mode 100644
+index 0000000..6c20556
+--- /dev/null
++++ b/runs/round_0266/run_summary.json
+@@ -0,0 +1,13 @@
++{
++  "round": "round_0266",
++  "task": "Explain the link between evidence and retrieved materials.",
++  "result": "Describe source node references, extraction edges, evidence scope and provenance lookup for a proposed graph design.",
++  "scope": "Conceptual clarification only. No changes to research files or presentations.",
++  "project_files_changed": [],
++  "outputs": [
++    "file_change.txt",
++    "run_summary.json",
++    "diff.txt"
++  ],
++  "time_utc": "2026-12-24T04:40:40.773053+00:00"
++}
