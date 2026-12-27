@@ -1,0 +1,6 @@
+A  research-sessions/2026-12-27-ccf-a/CCF-A.pdf
+A  research-sessions/2026-12-27-ccf-a/CCF-A.md
+A  research-sessions/2026-12-27-ccf-a/papers.json
+A  research-sessions/2026-12-27-ccf-a/make_guide.py
+Added round metadata: run_summary.json, diff.txt and file_change.txt.
+No edits to prior files.

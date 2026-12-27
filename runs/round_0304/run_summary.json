@@ -1,0 +1,41 @@
+{
+  "round": "round_0304",
+  "date": "2026-12-27",
+  "task": "Summarize prior CCF A conference papers on reliable agent memory use, cross-modal alignment, and evidence composition.",
+  "scope": "Prior discussion, 26-item defense list, proposal 9.0 bibliography and slide 7. The original report, presentation and experiments are unchanged.",
+  "catalog": "CCF seventh edition; full conference papers only. NeurIPS Evaluations and Datasets papers are marked E&D throughout.",
+  "artifact_folder": "research-sessions/2026-12-27-ccf-a/",
+  "checks": {
+    "selected_papers": 37,
+    "main_track": 34,
+    "neurips_ed": 3,
+    "previous_list_26": {
+      "main": [
+        2,
+        3,
+        7,
+        11,
+        12,
+        22,
+        26
+      ],
+      "ed": [
+        15,
+        17
+      ]
+    },
+    "slide7_count": 6,
+    "pdf_pages": 7,
+    "pdf_bookmarks": 44,
+    "pdf_link_annotations": 167,
+    "all_titles_descriptions_and_notes_crosschecked": true
+  },
+  "files": [
+    "CCF-A.pdf",
+    "CCF-A.md",
+    "papers.json",
+    "make_guide.py"
+  ],
+  "references": "Source URLs and prior identifiers are recorded in papers.json. Results reflect selected work, not a systematic review.",
+  "rebuild": "python make_guide.py (PyMuPDF, fontTools and system Microsoft YaHei/Arial fonts on Windows)"
+}
