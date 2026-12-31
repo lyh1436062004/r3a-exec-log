@@ -1,0 +1,8 @@
+{
+  "round": "round_0306",
+  "task": "Explain multimodal evidence representation and scope of HiVe-Mem.",
+  "scope": "Chat response. No modifications to source, thesis or presentation.",
+  "deliverable": "response.md",
+  "source": "https://arxiv.org/abs/2611.12872",
+  "checked": "HiVe-Mem sections on representation, evidence composition and Table 2."
+}
