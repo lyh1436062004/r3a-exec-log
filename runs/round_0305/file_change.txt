@@ -1,0 +1,12 @@
+Local outputs
+A  11.0 literature revision.docx (descriptive name)
+A  12.0 template revision.docx (descriptive name)
+Original report and institutional template unchanged.
+
+Repository additions under runs/round_0305
+A  run_summary.json
+A  file_change.txt
+A  diff.txt
+A  chinese_sources.md
+A  verification.json
+A  check_transfer.py

@@ -1,0 +1,26 @@
+{
+  "template_sections": 3,
+  "retained_headers_footers_and_logo": true,
+  "assistant_supervisor_and_rank_blank": true,
+  "signature_and_date_placeholders_kept": true,
+  "advisor_text_retained": true,
+  "text_and_equation_transfer": "pass",
+  "plan_stages": 9,
+  "research_diagrams": 5,
+  "math_objects": 14,
+  "numbered_equations": 4,
+  "original_bibliography_entries_retained": 76,
+  "new_chinese_papers_cited_in_text": 17,
+  "literature_revision": {
+    "pages": 41,
+    "bibliography_links_found": 93,
+    "internal_citation_targets_in_bibliography": 80,
+    "continuous_page_numbers": true
+  },
+  "template_revision": {
+    "pages": 40,
+    "bibliography_links_found": 93,
+    "internal_citation_targets_in_bibliography": 80,
+    "continuous_page_numbers": true
+  }
+}

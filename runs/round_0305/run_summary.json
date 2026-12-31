@@ -1,0 +1,44 @@
+{
+  "round": "round_0305",
+  "date": "2026-12-31",
+  "task": "Expand the domestic literature review and transfer the complete revised proposal to the supplied institutional template.",
+  "outputs": [
+    "11.0 literature revision, local DOCX",
+    "12.0 template revision, local DOCX"
+  ],
+  "checks": {
+    "template_sections": 3,
+    "retained_headers_footers_and_logo": true,
+    "assistant_supervisor_and_rank_blank": true,
+    "signature_and_date_placeholders_kept": true,
+    "advisor_text_retained": true,
+    "text_and_equation_transfer": "pass",
+    "plan_stages": 9,
+    "research_diagrams": 5,
+    "math_objects": 14,
+    "numbered_equations": 4,
+    "original_bibliography_entries_retained": 76,
+    "new_chinese_papers_cited_in_text": 17,
+    "literature_revision": {
+      "pages": 41,
+      "bibliography_links_found": 93,
+      "internal_citation_targets_in_bibliography": 80,
+      "continuous_page_numbers": true
+    },
+    "template_revision": {
+      "pages": 40,
+      "bibliography_links_found": 93,
+      "internal_citation_targets_in_bibliography": 80,
+      "continuous_page_numbers": true
+    }
+  },
+  "artifacts": [
+    "chinese_sources.md",
+    "check_transfer.py",
+    "verification.json",
+    "file_change.txt",
+    "diff.txt"
+  ],
+  "privacy": "The two reports, template, local paths, personal details, review comments and renderings remain local. The bibliography lists public sources.",
+  "experiment_changes": false
+}

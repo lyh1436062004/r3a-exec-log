@@ -1,0 +1,10 @@
+Aggregate changes, excluding the source documents and personal information
+- 76 references including 2 Chinese scholarly publications and 2 policy texts
++ 93 references including 19 Chinese scholarly publications and 2 policy texts
++ 17 new publications cited in the review, covering memory use, evidence checking, visual grounding, multimodal reasoning and dialogue.
++ Corrected internal reference links in two DOCX revisions.
++ Moved the revised text and illustrations into a converted copy of the provided template.
++ Preserved all nine planning periods and the original advisor assessment. Kept blank assistant supervisor and title fields and signature area.
++ Expanded the reference table to 93 rows plus its repeated header.
++ Compared the rendered pages and checked internal and external link destinations.
+No model, experiment or memory-store changes.
